@@ -22,6 +22,8 @@
 			content="Mohammad Javad Zare, محمدجواد زارع, AI Researcher, AI Software Engineer, Soft Computing and Artificial Intelligence, محاسبات نرم و هوش مصنوعی, Computer Vision, Medical Imaging, Vision-Language Models, Agentic AI, University of Tehran, PyTorch, Django, Docker"
 		/>
 		<meta name="author" content="Mohammad Javad Zare" />
+		<meta name="color-scheme" content="dark light" />
+		<meta name="theme-color" content="#091413" />
 		<link rel="canonical" href="https://mjavadzare.github.io/" />
 
 		<!-- Open Graph / Social Media Meta Tags -->
@@ -173,6 +175,11 @@
 				letter-spacing: 0;
 			}
 
+			html[dir="rtl"] #about h1 {
+				line-height: 1.3;
+				padding-bottom: 0.08em;
+			}
+
 			/* Subtle Dot Matrix Background */
 			.bg-dot-matrix {
 				background-size: 32px 32px;
@@ -209,13 +216,17 @@
 					border-color 0.25s ease, background-color 0.25s ease;
 			}
 
-			.lab-card:hover {
+			.lab-card:focus-within {
 				border-color: var(--border-hover);
 				box-shadow: var(--shadow-card-hover);
 			}
 
-			.card-lift:hover {
-				transform: translateY(-3px);
+			@media (hover: hover) and (pointer: fine) {
+				.lab-card:hover {
+					border-color: var(--border-hover);
+					box-shadow: var(--shadow-card-hover);
+				}
+				.card-lift:hover { transform: translateY(-3px); }
 			}
 
 			/* Precision Corner Brackets for Flagship & Technical Panels */
@@ -271,12 +282,17 @@
 				);
 				border: 1px dashed rgba(176, 228, 204, 0.3);
 			}
-			.research-card:hover {
+			.research-card:focus-within {
 				border-color: #408a71;
 				box-shadow: var(--shadow-card-hover);
 			}
-			html.dark .research-card:hover {
-				border-color: rgba(176, 228, 204, 0.55);
+			html.dark .research-card:focus-within { border-color: rgba(176, 228, 204, 0.55); }
+			@media (hover: hover) and (pointer: fine) {
+				.research-card:hover {
+					border-color: #408a71;
+					box-shadow: var(--shadow-card-hover);
+				}
+				html.dark .research-card:hover { border-color: rgba(176, 228, 204, 0.55); }
 			}
 
 			/* Cursor-Tracking Spotlight */
@@ -298,8 +314,9 @@
 				pointer-events: none;
 				z-index: 0;
 			}
-			.spotlight-card:hover::before {
-				opacity: 1;
+			.spotlight-card:focus-within::before { opacity: 0.65; }
+			@media (hover: hover) and (pointer: fine) {
+				.spotlight-card:hover::before { opacity: 1; }
 			}
 			.spotlight-card > * {
 				position: relative;
@@ -362,19 +379,32 @@
 				transform: scale(0.98) translateY(6px);
 			}
 
-			/* Scroll Reveal */
+			/* Reveal is progressive enhancement: content stays visible if JS fails. */
 			.reveal {
-				opacity: 0;
-				transform: translateY(16px);
+				opacity: 1;
+				transform: none;
 				transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
 					transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 			}
-			.reveal.is-visible {
+			html.reveal-enabled .reveal {
+				opacity: 0;
+				transform: translateY(16px);
+			}
+			html.reveal-enabled .reveal.is-visible {
 				opacity: 1;
 				transform: translateY(0);
 			}
 
 			@media (prefers-reduced-motion: reduce) {
+				html { scroll-behavior: auto !important; }
+				*,
+				*::before,
+				*::after {
+					animation-duration: 0.01ms !important;
+					animation-iteration-count: 1 !important;
+					transition-duration: 0.01ms !important;
+					scroll-behavior: auto !important;
+				}
 				.reveal {
 					opacity: 1 !important;
 					transform: none !important;
@@ -420,11 +450,18 @@
 				background: #408a71;
 			}
 
+			html[dir="rtl"] #readingProgressBar { left: auto; right: 0; }
+			html[dir="rtl"] .skip-link:focus { left: auto; right: 0.75rem; }
+
 			/* Keyboard Focus Accessibility */
 			a:focus-visible,
 			button:focus-visible {
-				outline: 2px solid #408a71;
-				outline-offset: 2px;
+				outline: 3px solid #408a71;
+				outline-offset: 3px;
+			}
+			html.dark a:focus-visible,
+			html.dark button:focus-visible {
+				outline-color: #b0e4cc;
 			}
 		</style>
 	</head>
@@ -432,6 +469,11 @@
 	<body
 		class="w-full max-w-full overflow-x-hidden transition-colors duration-300 selection:bg-[#408A71] selection:text-white relative"
 	>
+		<a
+			href="#about"
+			data-i18n="skip_main"
+			class="skip-link sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-xl focus:bg-white focus:px-4 focus:py-3 focus:text-[#091413] focus:shadow-xl"
+		>Skip to main content</a>
 		<!-- Fixed 2px Top Reading Progress Bar -->
 		<div
 			id="readingProgressBar"
@@ -498,6 +540,7 @@
 				<nav
 					id="desktopNav"
 					aria-label="Primary Navigation"
+					data-i18n-aria-label="primary_nav_label"
 					class="hidden lg:flex items-center justify-center gap-0.5 xl:gap-1.5 text-[13px] font-medium flex-1 px-2"
 				>
 					<a
@@ -559,7 +602,7 @@
 						type="button"
 						onclick="toggleLanguage()"
 						class="shrink-0 h-9 sm:h-10 px-2.5 sm:px-3 rounded-xl border border-[#285A48]/20 dark:border-[#285A48]/60 bg-white dark:bg-[#0d1d1b] hover:border-[#408A71] text-xs font-semibold text-[#091413] dark:text-[#B0E4CC] flex items-center gap-1.5 transition-all"
-						aria-label="Switch Language"
+						aria-label="Switch to Persian"
 					>
 						<i
 							class="fa-solid fa-earth-americas text-[#408A71] dark:text-[#B0E4CC]"
@@ -569,6 +612,8 @@
 
 					<!-- Theme Toggle -->
 					<button
+						aria-label="Dark theme"
+						aria-pressed="true"
 						id="themeToggleBtn"
 						type="button"
 						onclick="toggleTheme()"
@@ -954,6 +999,7 @@
 								>
 									<canvas
 										id="neuralCanvas"
+										aria-hidden="true"
 										class="absolute inset-0 w-full h-full"
 									></canvas>
 									<div
@@ -963,8 +1009,7 @@
 											>RESNET50 · FOCAL_LOSS ·
 											DR_5CLS</span
 										>
-										<span class="text-[#B0E4CC]"
-											>HiDPI LIVE</span
+										<span class="text-[#B0E4CC]" data-i18n="canvas_visualization">MODEL VISUALIZATION</span>
 										>
 									</div>
 									<div
@@ -979,6 +1024,9 @@
 								<!-- Interactive Calibration Mode Switch & Real Experimental Telemetry -->
 								<div
 									class="rounded-2xl bg-[#0d1d1b] border border-[#285A48]/60 p-3.5 space-y-3"
+					role="group"
+					aria-label="Calibration mode"
+					data-i18n-aria-label="calibration_mode_label"
 								>
 									<div
 										class="flex flex-wrap items-center justify-between gap-2"
@@ -995,6 +1043,7 @@
 											<button
 												type="button"
 												id="calibRawBtn"
+												aria-pressed="false"
 												onclick="setCalibrationMode('raw')"
 												class="px-2.5 py-1 rounded-md text-[#88a99b] hover:text-[#B0E4CC] transition-all"
 											>
@@ -1003,6 +1052,7 @@
 											<button
 												type="button"
 												id="calibScaledBtn"
+												aria-pressed="true"
 												onclick="setCalibrationMode('scaled')"
 												class="px-2.5 py-1 rounded-md bg-[#408A71] text-white font-semibold transition-all"
 											>
@@ -1353,12 +1403,15 @@
 					<div
 						class="flex flex-wrap gap-2"
 						id="projectFilters"
-						role="tablist"
+						role="group"
 						aria-label="Filter projects by category"
+						data-i18n-aria-label="project_filter_label"
 					>
 						<button
 							type="button"
 							onclick="filterProjects('all')"
+							aria-pressed="true"
+							aria-controls="projectsGrid"
 							data-filter="all"
 							class="proj-filter-btn active inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#408A71] text-white shadow-sm transition-all"
 						>
@@ -1372,6 +1425,8 @@
 						<button
 							type="button"
 							onclick="filterProjects('medical-ai')"
+							aria-pressed="false"
+							aria-controls="projectsGrid"
 							data-filter="medical-ai"
 							class="proj-filter-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold lab-card text-slate-700 dark:text-slate-200 hover:border-[#408A71] transition-all"
 						>
@@ -1387,6 +1442,8 @@
 						<button
 							type="button"
 							onclick="filterProjects('agentic-ai')"
+							aria-pressed="false"
+							aria-controls="projectsGrid"
 							data-filter="agentic-ai"
 							class="proj-filter-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold lab-card text-slate-700 dark:text-slate-200 hover:border-[#408A71] transition-all"
 						>
@@ -1400,6 +1457,8 @@
 						<button
 							type="button"
 							onclick="filterProjects('ml')"
+							aria-pressed="false"
+							aria-controls="projectsGrid"
 							data-filter="ml"
 							class="proj-filter-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold lab-card text-slate-700 dark:text-slate-200 hover:border-[#408A71] transition-all"
 						>
@@ -1413,6 +1472,8 @@
 						<button
 							type="button"
 							onclick="filterProjects('backend')"
+							aria-pressed="false"
+							aria-controls="projectsGrid"
 							data-filter="backend"
 							class="proj-filter-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold lab-card text-slate-700 dark:text-slate-200 hover:border-[#408A71] transition-all"
 						>
@@ -1429,6 +1490,7 @@
 				</div>
 
 				<!-- Projects Grid -->
+				<p id="projectFilterStatus" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
 				<div
 					class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
 					id="projectsGrid"
@@ -3319,8 +3381,9 @@
 		<button
 			id="floatingBackToTop"
 			type="button"
-			onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
+			onclick="scrollToTop()"
 			aria-label="Back to top"
+			data-i18n-aria-label="back_to_top_label"
 			class="fixed bottom-6 ltr:right-5 rtl:left-5 z-40 w-11 h-11 rounded-2xl bg-[#285A48] hover:bg-[#408A71] text-[#B0E4CC] hover:text-white border border-[#B0E4CC]/30 shadow-xl flex items-center justify-center opacity-0 translate-y-4 pointer-events-none transition-all duration-300"
 		>
 			<i class="fa-solid fa-arrow-up text-sm"></i>
@@ -3331,6 +3394,7 @@
 			id="toastNotification"
 			role="status"
 			aria-live="polite"
+			aria-atomic="true"
 			class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 transform translate-y-16 opacity-0 pointer-events-none transition-all duration-300 bg-[#091413] dark:bg-[#B0E4CC] text-white dark:text-[#091413] border border-[#408A71] px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-2.5 text-xs sm:text-sm font-semibold whitespace-nowrap"
 		>
 			<i
@@ -3346,6 +3410,19 @@
          ===================================================================== */
 			const translations = {
 				en: {
+					skip_main: "Skip to main content",
+					primary_nav_label: "Primary navigation",
+					project_filter_label: "Filter projects by category",
+					calibration_mode_label: "Calibration mode",
+					back_to_top_label: "Back to top",
+					canvas_visualization: "MODEL VISUALIZATION",
+					language_to_fa: "Switch to Persian",
+					language_to_en: "Switch to English",
+					mobile_menu_open: "Open navigation menu",
+					mobile_menu_close: "Close navigation menu",
+					theme_label: "Dark theme",
+					filter_results: "{count} projects shown",
+					toast_copy_failed: "Could not copy email. Please copy it manually.",
 					nav_name: "Mohammad Javad Zare",
 					nav_role: "AI Researcher • University of Tehran",
 					nav_about: "About",
@@ -3507,6 +3584,19 @@
 					toast_copied: "Email copied to clipboard!",
 				},
 				fa: {
+					skip_main: "رفتن به محتوای اصلی",
+					primary_nav_label: "ناوبری اصلی",
+					project_filter_label: "فیلتر پروژه‌ها بر اساس دسته‌بندی",
+					calibration_mode_label: "حالت کالیبراسیون",
+					back_to_top_label: "بازگشت به بالا",
+					canvas_visualization: "نمایش گرافیکی مدل",
+					language_to_fa: "تغییر زبان به فارسی",
+					language_to_en: "تغییر زبان به انگلیسی",
+					mobile_menu_open: "باز کردن فهرست ناوبری",
+					mobile_menu_close: "بستن فهرست ناوبری",
+					theme_label: "حالت تیره",
+					filter_results: "نمایش {count} پروژه",
+					toast_copy_failed: "کپی ایمیل انجام نشد؛ لطفاً آن را دستی کپی کنید.",
 					nav_name: "محمدجواد زارع",
 					nav_role: "پژوهشگر هوش مصنوعی • دانشگاه تهران",
 					nav_about: "درباره من",
@@ -3670,23 +3760,33 @@
 				},
 			};
 
-			let currentLang = localStorage.getItem("mjz_lang") || "en";
+			function readPreference(key) {
+				try { return window.localStorage.getItem(key); } catch (error) { return null; }
+			}
+			function savePreference(key, value) {
+				try { window.localStorage.setItem(key, value); } catch (error) {}
+			}
+			let currentLang = readPreference("mjz_lang") === "fa" ? "fa" : "en";
 
 			function applyLanguage(lang) {
+				lang = translations[lang] ? lang : "en";
 				currentLang = lang;
-				localStorage.setItem("mjz_lang", lang);
+				savePreference("mjz_lang", lang);
 
 				const htmlEl = document.documentElement;
 				const toggleText = document.getElementById("langToggleText");
+				const languageButton = document.getElementById("langToggleBtn");
 
 				if (lang === "fa") {
 					htmlEl.setAttribute("lang", "fa");
 					htmlEl.setAttribute("dir", "rtl");
 					if (toggleText) toggleText.textContent = "English";
+					if (languageButton) languageButton.setAttribute("aria-label", translations.fa.language_to_en);
 				} else {
 					htmlEl.setAttribute("lang", "en");
 					htmlEl.setAttribute("dir", "ltr");
 					if (toggleText) toggleText.textContent = "فارسی";
+					if (languageButton) languageButton.setAttribute("aria-label", translations.en.language_to_fa);
 				}
 
 				const dict = translations[lang];
@@ -3694,6 +3794,13 @@
 					const key = el.getAttribute("data-i18n");
 					if (dict[key]) el.innerHTML = dict[key];
 				});
+				document.querySelectorAll("[data-i18n-aria-label]").forEach((el) => {
+					const key = el.getAttribute("data-i18n-aria-label");
+					if (dict[key]) el.setAttribute("aria-label", dict[key]);
+				});
+				updateThemeButton(document.documentElement.classList.contains("dark"));
+				updateMobileMenuButton(document.getElementById("mobileMenuBtn")?.getAttribute("aria-expanded") === "true");
+				updateProjectCounts();
 			}
 
 			function toggleLanguage() {
@@ -3704,20 +3811,28 @@
          2. DARK / LIGHT THEME PERSISTENCE (DEFAULT DARK)
          ===================================================================== */
 			function initTheme() {
-				const savedTheme = localStorage.getItem("mjz_theme");
+				const savedTheme = readPreference("mjz_theme");
 				const htmlEl = document.documentElement;
 				const icon = document.getElementById("themeIcon");
+				const isDark = savedTheme !== "light";
+				htmlEl.classList.toggle("dark", isDark);
+				if (icon) icon.className = isDark
+					? "fa-solid fa-sun text-[#B0E4CC] text-sm"
+					: "fa-solid fa-moon text-[#285A48] text-sm";
+				updateThemeButton(isDark);
+			}
 
-				if (savedTheme === "light") {
-					htmlEl.classList.remove("dark");
-					if (icon)
-						icon.className =
-							"fa-solid fa-moon text-[#285A48] text-sm";
-				} else {
-					htmlEl.classList.add("dark");
-					if (icon)
-						icon.className =
-							"fa-solid fa-sun text-[#B0E4CC] text-sm";
+			function updateThemeButton(isDark) {
+				const button = document.getElementById("themeToggleBtn");
+				if (!button) return;
+				button.setAttribute("aria-pressed", String(isDark));
+				button.setAttribute(
+					"aria-label",
+					translations[currentLang].theme_label
+				);
+				const themeColor = document.querySelector("[name=theme-color]");
+				if (themeColor) {
+					themeColor.setAttribute("content", isDark ? "#091413" : "#f4f9f6");
 				}
 			}
 
@@ -3725,14 +3840,13 @@
 				const htmlEl = document.documentElement;
 				const icon = document.getElementById("themeIcon");
 				const isDark = htmlEl.classList.toggle("dark");
-
-				localStorage.setItem("mjz_theme", isDark ? "dark" : "light");
-				if (icon) {
-					icon.className = isDark
-						? "fa-solid fa-sun text-[#B0E4CC] text-sm"
-						: "fa-solid fa-moon text-[#285A48] text-sm";
-				}
+				savePreference("mjz_theme", isDark ? "dark" : "light");
+				updateThemeButton(isDark);
+				if (icon) icon.className = isDark
+					? "fa-solid fa-sun text-[#B0E4CC] text-sm"
+					: "fa-solid fa-moon text-[#285A48] text-sm";
 			}
+
 
 			/* =====================================================================
          3. CALIBRATION MODE TOGGLE (REAL RESNET50 EXPERIMENTAL TELEMETRY)
@@ -3744,6 +3858,11 @@
 				const valEceSub = document.getElementById("valEceSub");
 				const triageStatus = document.getElementById("triageStatus");
 				const triageBar = document.getElementById("triageBar");
+				if (!rawBtn || !scaledBtn || !valEce || !valEceSub || !triageStatus || !triageBar) {
+					return;
+				}
+				rawBtn.setAttribute("aria-pressed", String(mode === "raw"));
+				scaledBtn.setAttribute("aria-pressed", String(mode !== "raw"));
 
 				if (mode === "raw") {
 					rawBtn.className =
@@ -3786,24 +3905,25 @@
 			let projFilterTimer = null;
 
 			function updateProjectCounts() {
-				const cards = Array.from(
-					document.querySelectorAll(".project-card")
-				);
+				const cards = Array.from(document.querySelectorAll(".project-card"));
 				document.querySelectorAll(".proj-filter-btn").forEach((btn) => {
-					const cat = btn.getAttribute("data-filter");
+					const category = btn.getAttribute("data-filter");
 					const countEl = btn.querySelector(".filter-count");
 					if (!countEl) return;
-					if (cat === "all") {
-						countEl.textContent = cards.length;
-					} else {
-						const count = cards.filter((c) =>
-							(c.getAttribute("data-categories") || "")
-								.split(/\s+/)
-								.includes(cat)
-						).length;
-						countEl.textContent = count;
-					}
+					const count = category === "all" ? cards.length : cards.filter((card) =>
+						(card.getAttribute("data-categories") || "").split(/\s+/).includes(category)
+					).length;
+					countEl.textContent = count;
 				});
+
+				const activeFilter = document.querySelector('.proj-filter-btn[aria-pressed="true"]')?.getAttribute("data-filter") || "all";
+				const visibleCount = activeFilter === "all" ? cards.length : cards.filter((card) =>
+					(card.getAttribute("data-categories") || "").split(/\s+/).includes(activeFilter)
+				).length;
+				const status = document.getElementById("projectFilterStatus");
+				if (status) {
+					status.textContent = translations[currentLang].filter_results.replace("{count}", visibleCount);
+				}
 			}
 
 			function filterProjects(category) {
@@ -3813,6 +3933,7 @@
 				buttons.forEach((btn) => {
 					const isMatch =
 						btn.getAttribute("data-filter") === category;
+					btn.setAttribute("aria-pressed", String(isMatch));
 					const badge = btn.querySelector(".filter-count");
 					if (isMatch) {
 						btn.className =
@@ -3835,6 +3956,7 @@
 				cards.forEach((c) => c.classList.add("is-filtering-out"));
 
 				projFilterTimer = setTimeout(() => {
+					let visibleCount = 0;
 					cards.forEach((card) => {
 						const cats = (
 							card.getAttribute("data-categories") || ""
@@ -3842,7 +3964,12 @@
 						const show =
 							category === "all" || cats.includes(category);
 						card.style.display = show ? "flex" : "none";
+						if (show) visibleCount += 1;
 					});
+					const status = document.getElementById("projectFilterStatus");
+					if (status) status.textContent = translations[currentLang].filter_results.replace(
+						"{count}", visibleCount
+					);
 					requestAnimationFrame(() => {
 						cards.forEach((card) => {
 							if (card.style.display !== "none") {
@@ -3856,33 +3983,39 @@
 			/* =====================================================================
          5. MOBILE DRAWER, CLIPBOARD COPY, SCROLLSPY, REVEAL & SPOTLIGHT
          ===================================================================== */
+			function updateMobileMenuButton(isOpen) {
+				const icon = document.getElementById("mobileMenuIcon");
+				const button = document.getElementById("mobileMenuBtn");
+				if (icon) icon.className = isOpen ? "fa-solid fa-xmark text-base" : "fa-solid fa-bars text-sm";
+				if (button) {
+					button.setAttribute("aria-expanded", String(isOpen));
+					button.setAttribute("aria-label", translations[currentLang][isOpen ? "mobile_menu_close" : "mobile_menu_open"]);
+				}
+			}
+
 			function closeMobileMenu() {
 				const menu = document.getElementById("mobileMenu");
-				const icon = document.getElementById("mobileMenuIcon");
-				const btn = document.getElementById("mobileMenuBtn");
-				if (!menu || menu.classList.contains("hidden")) return;
+				if (!menu) return;
 				menu.classList.add("hidden");
-				if (icon) icon.className = "fa-solid fa-bars text-sm";
-				if (btn) btn.setAttribute("aria-expanded", "false");
+				updateMobileMenuButton(false);
 			}
 
 			function toggleMobileMenu() {
 				const menu = document.getElementById("mobileMenu");
-				const icon = document.getElementById("mobileMenuIcon");
-				const btn = document.getElementById("mobileMenuBtn");
 				if (!menu) return;
-				const isHidden = menu.classList.toggle("hidden");
-				if (icon) {
-					icon.className = isHidden
-						? "fa-solid fa-bars text-sm"
-						: "fa-solid fa-xmark text-base";
-				}
-				if (btn) btn.setAttribute("aria-expanded", String(!isHidden));
+				const isOpen = menu.classList.toggle("hidden") === false;
+				updateMobileMenuButton(isOpen);
 			}
 
 			document.addEventListener("keydown", (e) => {
-				if (e.key === "Escape") closeMobileMenu();
+				if (e.key !== "Escape") return;
+				const wasOpen = document.getElementById("mobileMenuBtn")?.getAttribute("aria-expanded") === "true";
+				closeMobileMenu();
+				if (wasOpen) document.getElementById("mobileMenuBtn")?.focus();
 			});
+			window.addEventListener("resize", () => {
+				if (window.innerWidth >= 1024) closeMobileMenu();
+			}, { passive: true });
 
 			document.addEventListener("click", (e) => {
 				const header = document.getElementById("siteHeader");
@@ -3898,42 +4031,74 @@
 			});
 
 			let toastTimeout = null;
-			function copyText(textToCopy, triggerBtn) {
-				const tempInput = document.createElement("textarea");
-				tempInput.value = textToCopy;
-				tempInput.style.position = "fixed";
-				tempInput.style.opacity = "0";
-				document.body.appendChild(tempInput);
-				tempInput.select();
-				try {
-					document.execCommand("copy");
-				} catch (err) {}
-				document.body.removeChild(tempInput);
+			async function copyText(textToCopy, triggerBtn) {
+				let copied = false;
+				if (navigator.clipboard && window.isSecureContext) {
+					try {
+						await navigator.clipboard.writeText(textToCopy);
+						copied = true;
+					} catch (error) {
+						// Fall through to the legacy copy method for restricted contexts.
+					}
+				}
 
-				if (triggerBtn) {
+				if (!copied) {
+					const tempInput = document.createElement("textarea");
+					tempInput.value = textToCopy;
+					tempInput.setAttribute("readonly", "");
+					tempInput.setAttribute("aria-hidden", "true");
+					tempInput.style.position = "fixed";
+					tempInput.style.opacity = "0";
+					tempInput.style.left = "-9999px";
+					document.body.appendChild(tempInput);
+					tempInput.focus();
+					tempInput.select();
+					try { copied = document.execCommand("copy"); } catch (error) { copied = false; }
+					tempInput.remove();
+				}
+
+				if (copied && triggerBtn) {
 					const iconEl = triggerBtn.querySelector("[data-copy-icon]");
 					if (iconEl) {
-						const orig = iconEl.className;
-						iconEl.className =
-							"fa-solid fa-check text-[#408A71] dark:text-[#B0E4CC] shrink-0";
+						const originalClass = iconEl.dataset.originalClass || iconEl.className;
+						iconEl.dataset.originalClass = originalClass;
+						iconEl.className = "fa-solid fa-check text-[#408A71] dark:text-[#B0E4CC] shrink-0";
 						clearTimeout(triggerBtn._copyTimer);
 						triggerBtn._copyTimer = setTimeout(() => {
-							iconEl.className = orig;
+							iconEl.className = originalClass;
+							delete iconEl.dataset.originalClass;
 						}, 2000);
 					}
 				}
 
 				const toast = document.getElementById("toastNotification");
 				const toastMsg = document.getElementById("toastMessage");
+				const toastIcon = toast?.querySelector("i");
 				if (toast && toastMsg) {
-					toastMsg.textContent =
-						translations[currentLang].toast_copied;
+					toastMsg.textContent = translations[currentLang][copied ? "toast_copied" : "toast_copy_failed"];
+					if (toastIcon) toastIcon.className = copied
+						? "fa-solid fa-circle-check text-[#408A71] dark:text-[#285A48] text-base shrink-0"
+						: "fa-solid fa-circle-exclamation text-[#408A71] dark:text-[#285A48] text-base shrink-0";
 					toast.classList.remove("translate-y-16", "opacity-0");
 					clearTimeout(toastTimeout);
-					toastTimeout = setTimeout(() => {
-						toast.classList.add("translate-y-16", "opacity-0");
-					}, 2600);
+					toastTimeout = setTimeout(() => toast.classList.add("translate-y-16", "opacity-0"), 3200);
 				}
+				return copied;
+			}
+
+
+			function scrollToTop() {
+				const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+				window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+			}
+
+			let scrollUIFrame = null;
+			function scheduleScrollUI() {
+				if (scrollUIFrame !== null) return;
+				scrollUIFrame = requestAnimationFrame(() => {
+					scrollUIFrame = null;
+					handleScrollUI();
+				});
 			}
 
 			function handleScrollUI() {
@@ -4010,6 +4175,7 @@
 					return;
 				}
 
+				document.documentElement.classList.add("reveal-enabled");
 				const obs = new IntersectionObserver(
 					(entries, observer) => {
 						entries.forEach((entry) => {
@@ -4045,122 +4211,79 @@
          ===================================================================== */
 			function initNeuralCanvas() {
 				const canvas = document.getElementById("neuralCanvas");
-				const container = document.getElementById(
-					"neuralCanvasContainer"
-				);
+				const container = document.getElementById("neuralCanvasContainer");
 				if (!canvas || !container) return;
 
 				const ctx = canvas.getContext("2d");
+				if (!ctx) return;
 				const layersConfig = [4, 6, 6, 5];
+				const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+				let reducedMotion = motionPreference.matches;
+				const pointer = { x: null, y: null, active: false };
 				let nodes = [];
 				let edges = [];
 				let pulses = [];
-				const pointer = { x: null, y: null, active: false };
+				let frameId = null;
+				let isInView = !("IntersectionObserver" in window);
+				let graphWidth = 0;
+				let graphHeight = 0;
+				let tick = 0;
 
 				function buildGraph() {
 					const rect = container.getBoundingClientRect();
 					const w = rect.width;
 					const h = rect.height;
+					if (!w || !h || (w === graphWidth && h === graphHeight)) return false;
+					graphWidth = w;
+					graphHeight = h;
 					const dpr = Math.min(window.devicePixelRatio || 1, 2);
-					canvas.width = w * dpr;
-					canvas.height = h * dpr;
+					canvas.width = Math.round(w * dpr);
+					canvas.height = Math.round(h * dpr);
 					ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
 					nodes = [];
 					edges = [];
 					pulses = [];
-
 					const padX = w * 0.13;
 					const padYTop = 34;
 					const padYBottom = 26;
 					const usableW = w - padX * 2;
-					const usableH = h - padYTop - padYBottom;
-
+					const usableH = Math.max(0, h - padYTop - padYBottom);
 					const layerNodes = [];
-					layersConfig.forEach((count, lIdx) => {
-						const x =
-							padX + (usableW / (layersConfig.length - 1)) * lIdx;
-						const col = [];
+
+					layersConfig.forEach((count, layerIndex) => {
+						const x = padX + (usableW / (layersConfig.length - 1)) * layerIndex;
+						const column = [];
 						for (let i = 0; i < count; i++) {
-							const y =
-								count === 1
-									? padYTop + usableH / 2
-									: padYTop + (usableH / (count - 1)) * i;
-							const node = {
-								x,
-								y,
-								baseY: y,
-								phase: Math.random() * Math.PI * 2,
-								r: lIdx === layersConfig.length - 1 ? 3.5 : 3,
-							};
+							const y = count === 1 ? padYTop + usableH / 2 : padYTop + (usableH / (count - 1)) * i;
+							const node = { x, y, baseY: y, phase: Math.random() * Math.PI * 2, r: layerIndex === layersConfig.length - 1 ? 3.5 : 3 };
 							nodes.push(node);
-							col.push(node);
+							column.push(node);
 						}
-						layerNodes.push(col);
+						layerNodes.push(column);
 					});
 
-					for (let l = 0; l < layerNodes.length - 1; l++) {
-						layerNodes[l].forEach((a) => {
-							layerNodes[l + 1].forEach((b) =>
-								edges.push({ a, b })
-							);
+					for (let layer = 0; layer < layerNodes.length - 1; layer++) {
+						layerNodes[layer].forEach((a) => {
+							layerNodes[layer + 1].forEach((b) => edges.push({ a, b }));
 						});
 					}
-
 					for (let i = 0; i < 14; i++) {
-						const edge =
-							edges[Math.floor(Math.random() * edges.length)];
-						pulses.push({
-							edge,
-							t: Math.random(),
-							speed: 0.008 + Math.random() * 0.011,
-						});
+						pulses.push({ edge: edges[Math.floor(Math.random() * edges.length)], t: Math.random(), speed: 0.008 + Math.random() * 0.011 });
 					}
+					return true;
 				}
 
-				container.addEventListener("mousemove", (e) => {
-					const rect = container.getBoundingClientRect();
-					pointer.x = e.clientX - rect.left;
-					pointer.y = e.clientY - rect.top;
-					pointer.active = true;
-				});
-				container.addEventListener("mouseleave", () => {
-					pointer.active = false;
-				});
-				container.addEventListener(
-					"touchmove",
-					(e) => {
-						if (e.touches.length > 0) {
-							const rect = container.getBoundingClientRect();
-							pointer.x = e.touches[0].clientX - rect.left;
-							pointer.y = e.touches[0].clientY - rect.top;
-							pointer.active = true;
-						}
-					},
-					{ passive: true }
-				);
-				container.addEventListener("touchend", () => {
-					pointer.active = false;
-				});
-
-				let tick = 0;
-				function animate() {
-					const rect = container.getBoundingClientRect();
-					ctx.clearRect(0, 0, rect.width, rect.height);
-					tick += 0.02;
-
-					nodes.forEach((n) => {
-						n.y = n.baseY + Math.sin(tick + n.phase) * 2;
-					});
+				function drawFrame(animateMotion) {
+					if (!graphWidth || !graphHeight) return;
+					ctx.clearRect(0, 0, graphWidth, graphHeight);
+					if (animateMotion) tick += 0.02;
+					nodes.forEach((node) => { node.y = node.baseY + (animateMotion ? Math.sin(tick + node.phase) * 2 : 0); });
 
 					edges.forEach(({ a, b }) => {
 						let alpha = 0.17;
 						if (pointer.active && pointer.x !== null) {
-							const d = Math.hypot(
-								(a.x + b.x) / 2 - pointer.x,
-								(a.y + b.y) / 2 - pointer.y
-							);
-							if (d < 85) alpha = 0.17 + (1 - d / 85) * 0.45;
+							const distance = Math.hypot((a.x + b.x) / 2 - pointer.x, (a.y + b.y) / 2 - pointer.y);
+							if (distance < 85) alpha = 0.17 + (1 - distance / 85) * 0.45;
 						}
 						ctx.strokeStyle = `rgba(64, 138, 113, ${alpha})`;
 						ctx.lineWidth = 1;
@@ -4170,52 +4293,103 @@
 						ctx.stroke();
 					});
 
-					pulses.forEach((p) => {
-						p.t += p.speed;
-						if (p.t >= 1) {
-							p.t = 0;
-							p.edge =
-								edges[Math.floor(Math.random() * edges.length)];
+					pulses.forEach((pulse) => {
+						if (animateMotion) {
+							pulse.t += pulse.speed;
+							if (pulse.t >= 1) {
+								pulse.t = 0;
+								pulse.edge = edges[Math.floor(Math.random() * edges.length)];
+							}
 						}
-						const px = p.edge.a.x + (p.edge.b.x - p.edge.a.x) * p.t;
-						const py = p.edge.a.y + (p.edge.b.y - p.edge.a.y) * p.t;
+						const x = pulse.edge.a.x + (pulse.edge.b.x - pulse.edge.a.x) * pulse.t;
+						const y = pulse.edge.a.y + (pulse.edge.b.y - pulse.edge.a.y) * pulse.t;
 						ctx.fillStyle = "rgba(176, 228, 204, 0.95)";
 						ctx.beginPath();
-						ctx.arc(px, py, 2, 0, Math.PI * 2);
+						ctx.arc(x, y, 2, 0, Math.PI * 2);
 						ctx.fill();
 					});
 
-					nodes.forEach((n) => {
-						let glow =
-							pointer.active &&
-							pointer.x !== null &&
-							Math.hypot(n.x - pointer.x, n.y - pointer.y) < 55;
+					nodes.forEach((node) => {
+						const glow = pointer.active && pointer.x !== null && Math.hypot(node.x - pointer.x, node.y - pointer.y) < 55;
 						ctx.fillStyle = glow ? "#B0E4CC" : "#408A71";
 						ctx.beginPath();
-						ctx.arc(
-							n.x,
-							n.y,
-							glow ? n.r + 1.2 : n.r,
-							0,
-							Math.PI * 2
-						);
+						ctx.arc(node.x, node.y, glow ? node.r + 1.2 : node.r, 0, Math.PI * 2);
 						ctx.fill();
-
 						ctx.fillStyle = "#B0E4CC";
 						ctx.beginPath();
-						ctx.arc(n.x, n.y, 1.25, 0, Math.PI * 2);
+						ctx.arc(node.x, node.y, 1.25, 0, Math.PI * 2);
 						ctx.fill();
 					});
-
-					requestAnimationFrame(animate);
 				}
 
-				buildGraph();
-				animate();
-				window.addEventListener("resize", buildGraph);
+				function stopAnimation() {
+					if (frameId !== null) cancelAnimationFrame(frameId);
+					frameId = null;
+				}
+
+				function startAnimation() {
+					if (reducedMotion || document.hidden || !isInView || frameId !== null) return;
+					frameId = requestAnimationFrame(() => {
+						frameId = null;
+						drawFrame(true);
+						startAnimation();
+					});
+				}
+
+				function refreshGraph() {
+					if (buildGraph()) drawFrame(false);
+					startAnimation();
+				}
+
+				if (motionPreference.addEventListener) {
+					motionPreference.addEventListener("change", (event) => {
+						reducedMotion = event.matches;
+						if (reducedMotion) {
+							stopAnimation();
+							drawFrame(false);
+						} else {
+							startAnimation();
+						}
+					});
+				}
+
+				container.addEventListener("pointermove", (event) => {
+					const rect = container.getBoundingClientRect();
+					pointer.x = event.clientX - rect.left;
+					pointer.y = event.clientY - rect.top;
+					pointer.active = true;
+					if (reducedMotion) drawFrame(false);
+				});
+				container.addEventListener("pointerleave", () => {
+					pointer.active = false;
+					if (reducedMotion) drawFrame(false);
+				});
+				document.addEventListener("visibilitychange", () => {
+					if (document.hidden) stopAnimation();
+					else startAnimation();
+				});
+
+				if ("IntersectionObserver" in window) {
+					const visibilityObserver = new IntersectionObserver(([entry]) => {
+						isInView = entry.isIntersecting;
+						if (isInView) startAnimation();
+						else stopAnimation();
+					});
+					visibilityObserver.observe(container);
+				}
+
+				if ("ResizeObserver" in window) {
+					const resizeObserver = new ResizeObserver(refreshGraph);
+					resizeObserver.observe(container);
+				} else {
+					window.addEventListener("resize", refreshGraph, { passive: true });
+				}
+
+				refreshGraph();
 			}
 
-			window.onload = function () {
+
+			document.addEventListener("DOMContentLoaded", () => {
 				initTheme();
 				applyLanguage(currentLang);
 				updateProjectCounts();
@@ -4224,10 +4398,9 @@
 				initScrollReveal();
 				initCardSpotlights();
 				handleScrollUI();
-				window.addEventListener("scroll", handleScrollUI, {
-					passive: true,
-				});
-			};
+				window.addEventListener("scroll", scheduleScrollUI, { passive: true });
+			}, { once: true });
+
 		</script>
 	</body>
 </html>
