@@ -3,7 +3,7 @@
 ### MSc in Computer Science - Soft Computing and Artificial Intelligence @ University of Tehran
 
 [![Portfolio Website](https://img.shields.io/badge/🌐_Live_Portfolio-mjavadzare.github.io-4f46e5?style=for-the-badge)](https://mjavadzare.github.io/)
-[![Download CV](https://img.shields.io/badge/📄_Curriculum_Vitae-Download_PDF-0284c7?style=for-the-badge)](https://mjavadzare.github.io/Main_CV.pdf)
+[![Download CV](https://img.shields.io/badge/📄_Curriculum_Vitae-Download_PDF-0284c7?style=for-the-badge)](https://mjavadzare.github.io/Mohammad-Javad-Zare-CV.pdf)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-mohammad-javad-zare-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/mohammad-javad-zare)
 [![Email](https://img.shields.io/badge/Email-mjz589.2018%40gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:mjz589.2018@gmail.com)
 
@@ -31,27 +31,28 @@ I am a Master's student in **Computer Science - Soft Computing and Artificial In
 
 ## 🚀 Featured Projects
 
-| Project                                 | Domain                          | Tech Stack                                                    | Key Highlights                                                                                                                                         |
-| :-------------------------------------- | :------------------------------ | :------------------------------------------------------------ | :----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Medical AI Platform** _(In Progress)_ | Medical Imaging & Deep Learning | `PyTorch` `Pandas` `Matplotlib`                               | Modular deep learning platform for medical imaging featuring an end-to-end Diabetic Retinopathy detection pipeline and reusable core components.       |
-| **Credit Card Fraud Detection**         | Machine Learning                | `Scikit-Learn` `LightGBM` `NumPy` `Pandas`                    | Imbalanced classification pipeline with threshold optimization via Precision-Recall trade-offs, comparing ElasticNet Logistic Regression and LightGBM. |
-| **Blog Platform with Django & DRF**     | Backend & DevOps                | `Django` `DRF` `PostgreSQL` `Redis` `Celery` `Docker` `Nginx` | Containerized RESTful web platform orchestrated with Docker Compose and asynchronous background task processing via Celery & Redis.                    |
+| Project                                                                                          | Domain                                    | Tech Stack                                                                            | Key Highlights                                                                                                                                                                                                    |
+| :----------------------------------------------------------------------------------------------- | :---------------------------------------- | :------------------------------------------------------------------------------------ | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [**Medical AI Platform**](https://github.com/mjavadzare/medical-ai-platform)                     | Medical Imaging & Calibration             | `PyTorch` `Grad-CAM++` `Docker`                                                       | 5-class Diabetic Retinopathy grading across 9 ablations (0.898 QWK, 95.6% non-ref precision, 93.6% recall), Temperature Scaling calibration (-8.88% ECE) and counterfactual Grad-CAM++ explainability.            |
+| [**Resolve**](https://github.com/mjavadzare/technical-support-resolution-agent)                  | Clinical AI, Agentic Systems & Backend    | `Python` `Django/DRF` `TypeScript/Zod` `FHIR R4` `PostgreSQL` `Celery` `Ollama` `Docker` | Six-language bounded support & synthetic clinical referral workflow, AST-verified ISO 14971 hazard register (`HAZ-01`–`HAZ-12`), live TCP FHIR R4 crash-safe reconciliation, and zero-cost `qwen2.5:1.5b` ablation. |
+| **Credit Card Fraud Detection**                                                                  | Machine Learning                          | `Scikit-Learn` `LightGBM` `NumPy` `Pandas`                                            | Imbalanced classification pipeline with threshold optimization via Precision-Recall trade-offs, comparing ElasticNet Logistic Regression and LightGBM.                                                            |
+| **Blog Platform with Django & DRF**                                                              | Backend & DevOps                          | `Django` `DRF` `PostgreSQL` `Redis` `Celery` `Docker` `Nginx`                         | Containerized RESTful web platform orchestrated with Docker Compose and asynchronous background task processing via Celery & Redis.                                                                               |
 
 ---
 
 ## 🛠️ Technical Skills
 
-- **Programming:** `Python`, `C++`
-- **Machine Learning & AI:** `PyTorch`, `OpenCV`, `Scikit-learn`, `NumPy`, `Pandas`
-- **Backend & Database:** `Django`, `Django REST Framework (DRF)`, `SQL (PostgreSQL)`, `Redis`, `Celery`
-- **Tools & Environment:** `Docker`, `Git`, `Linux`, `LaTeX`
+- **Programming:** `Python`, `TypeScript`, `C++`
+- **Machine Learning & AI:** `PyTorch`, `OpenCV`, `Scikit-learn`, `LightGBM`, `NumPy`, `Pandas`, `MCP`, `Ollama / Local LLMs`
+- **Backend & Data Systems:** `Django`, `Django REST Framework (DRF)`, `PostgreSQL / SQL`, `Redis`, `Celery`, `FHIR R4`, `Zod`
+- **Tools & Environment:** `Docker`, `Git`, `GitHub Actions`, `Linux`, `LaTeX`
 
 ---
 
 ## 📫 Contact & Links
 
 - 🌐 **Website:** [https://mjavadzare.github.io/](https://mjavadzare.github.io/)
-- 📄 **Resume (PDF):** [Main_CV.pdf](https://mjavadzare.github.io/Main_CV.pdf)
+- 📄 **Resume (PDF):** [Mohammad-Javad-Zare-CV.pdf](https://mjavadzare.github.io/Mohammad-Javad-Zare-CV.pdf)
 - 📧 **Email:** [mjz589.2018@gmail.com](mailto:mjz589.2018@gmail.com)
 - 💼 **LinkedIn:** [linkedin.com/in/mohammad-javad-zare](https://www.linkedin.com/in/mohammad-javad-zare)
 - 💻 **GitHub:** [github.com/mjavadzare](https://github.com/mjavadzare)
