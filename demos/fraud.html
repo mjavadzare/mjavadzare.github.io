@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en" dir="ltr" class="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Credit card fraud detection | Mohammad Javad Zare</title>
+  <meta name="description" content="Compare two classifiers on 56,962 test transactions, including 98 fraudulent transactions. Try different costs for missed fraud and false alarms.">
+  <link rel="stylesheet" href="../styles/utilities.css">
+  <link rel="stylesheet" href="../styles/navigation.css">
+  <!-- Soft, Rounded & Modern Typography: Outfit, Plus Jakarta Sans, DM Mono, Vazirmatn & Shabnam -->
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Vazirmatn:wght@300;400;500;600;700&display=swap"
+			rel="stylesheet"
+		/>
+		<link
+			href="https://cdn.jsdelivr.net/gh/rastikerdar/shabnam-font@v5.0.1/dist/font-face.css"
+			rel="stylesheet"
+			type="text/css"
+		/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script>
+    try {
+      document.documentElement.classList.toggle("dark",localStorage.getItem("mjz_theme")!=="light");
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="demo.css">
+  <script defer src="common.js"></script>
+  <script defer src="fraud.js"></script>
+</head>
+<body>
+<div class="contours" aria-hidden="true"></div>
+<header
+			id="siteHeader"
+			class="sticky top-0 z-40 w-full border-b border-[#285A48]/15 dark:border-[#285A48]/45 bg-[#f4f9f6]/85 dark:bg-[#091413]/85 glass-surface transition-colors duration-300"
+		 data-demo><a href="../index.html">Mohammad Javad Zare</a></header>
+<script src="../styles/navigation.js"></script>
+<main class="wrap">
+  <a class="back" href="../index.html#project-fraud"><span data-fa="→ بازگشت به پروژه‌ها">← Back to projects</span></a>
+  <div class="intro"><div>
+    <div class="label"><span data-fa="دموی تعاملی  /  ۴">Interactive demo  /  04</span></div>
+    <h1><span data-fa="تشخیص تقلب در کارت‌های اعتباری">Credit card fraud detection</span></h1>
+    <p><span data-fa="دو مدل، ۵۶٬۹۶۲ تراکنش شامل ۹۸ مورد تقلب را بررسی کردند. یک مدل را انتخاب کنید و برای هر نوع خطا هزینه‌ای در نظر بگیرید.">Two models checked 56,962 transactions, including 98 fraud cases. Select a model, then set a cost for each type of mistake.</span></p>
+  </div>
+    <div class="readout"><strong id="liveValue"></strong><span id="liveLabel"></span></div>
+  </div>
+  <noscript>Enable JavaScript to interact with this demo. برای اجرای دمو جاوااسکریپت را فعال کنید.</noscript>
+<div class="grid">
+    <section class="panel">
+      <h2><span data-fa="عملکرد مدل">Model performance</span></h2>
+      <div class="tabs"><button id="gbm">LightGBM</button><button id="lr"><span data-fa="رگرسیون لجستیک">Logistic regression</span></button></div>
+      <div id="stats" aria-live="polite"></div>
+      <div class="note" id="counts"></div>
+      <p class="hint"><span data-fa="دقت پیش‌بینی مثبت نشان می‌دهد چه سهمی از هشدارها درست بود. بازیابی سهم تقلب‌های شناسایی‌شده را نشان می‌دهد. معیار F1 میانگین هارمونیک این دو است.">Precision asks how many alerts were correct. Recall asks how many fraud cases were caught. F1 combines both.</span></p>
+    </section>
+    <section class="panel">
+      <h2><span data-fa="هزینهٔ فرضی خطاها">Estimated error costs</span></h2>
+      <div class="row"><label for="miss"><span data-fa="هزینهٔ هر تقلب شناسایی‌نشده">Cost per missed fraud</span></label><output id="missVal"></output></div>
+      <input type="range" dir="ltr" min="0" max="1000" value="250" step="10" id="miss">
+      <div class="row"><label for="alarm"><span data-fa="هزینهٔ هر هشدار اشتباه">Cost per false alarm</span></label><output id="alarmVal"></output></div>
+      <input type="range" dir="ltr" min="0" max="100" value="10" id="alarm">
+      <div id="costs" class="divider"></div><div id="difference" class="note" aria-live="polite"></div>
+      <p class="hint"><span data-fa="هزینه‌های فرضی برای هر دو مدل یکسان‌اند. هزینهٔ کل از جمع هزینهٔ تقلب‌های شناسایی‌نشده و هشدارهای اشتباه به دست می‌آید.">Both models use the same hypothetical costs. Each total adds the cost of missed fraud to the cost of false alarms.</span></p>
+    </section>
+  </div>
+  <footer><nav><a href="resolve.html"><span data-fa="Resolve">Resolve</span></a><a href="agents.html"><span data-fa="عامل‌های هوش مصنوعی">AI agents</span></a><a href="medical.html"><span data-fa="هوش مصنوعی پزشکی">Medical AI</span></a><a href="fraud.html" aria-current="page"><span data-fa="کشف تقلب">Fraud detection</span></a><a href="blog.html"><span data-fa="وبلاگ">Blog API</span></a></nav><a href="https://github.com/mjavadzare/credit-card-fraud-detection" target="_blank" rel="noopener noreferrer">GitHub ↗</a></footer>
+</main>
+</body>
+</html>

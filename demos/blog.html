@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en" dir="ltr" class="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Blog publishing workflow | Mohammad Javad Zare</title>
+  <meta name="description" content="Draft a post, preview it and process a queued background job. This browser simulation keeps posts in memory until you reload the page.">
+  <link rel="stylesheet" href="../styles/utilities.css">
+  <link rel="stylesheet" href="../styles/navigation.css">
+  <!-- Soft, Rounded & Modern Typography: Outfit, Plus Jakarta Sans, DM Mono, Vazirmatn & Shabnam -->
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Vazirmatn:wght@300;400;500;600;700&display=swap"
+			rel="stylesheet"
+		/>
+		<link
+			href="https://cdn.jsdelivr.net/gh/rastikerdar/shabnam-font@v5.0.1/dist/font-face.css"
+			rel="stylesheet"
+			type="text/css"
+		/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script>
+    try {
+      document.documentElement.classList.toggle("dark",localStorage.getItem("mjz_theme")!=="light");
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="demo.css">
+  <script defer src="common.js"></script>
+  <script defer src="blog.js"></script>
+</head>
+<body>
+<div class="contours" aria-hidden="true"></div>
+<header
+			id="siteHeader"
+			class="sticky top-0 z-40 w-full border-b border-[#285A48]/15 dark:border-[#285A48]/45 bg-[#f4f9f6]/85 dark:bg-[#091413]/85 glass-surface transition-colors duration-300"
+		 data-demo><a href="../index.html">Mohammad Javad Zare</a></header>
+<script src="../styles/navigation.js"></script>
+<main class="wrap">
+  <a class="back" href="../index.html#project-blog"><span data-fa="→ بازگشت به پروژه‌ها">← Back to projects</span></a>
+  <div class="intro"><div>
+    <div class="label"><span data-fa="دموی تعاملی  /  ۵">Interactive demo  /  05</span></div>
+    <h1><span data-fa="گردش کار انتشار وبلاگ">Blog publishing workflow</span></h1>
+    <p><span data-fa="یک پیش‌نویس را به صف اضافه کنید و کار بعدی را اجرا کنید تا نوشته در فهرست محلی نمایش داده شود. با بارگذاری مجدد، نوشته‌ها پاک می‌شوند.">Queue a draft, then run the next job to see the post appear in the feed. Everything stays in this tab and clears on reload.</span></p>
+  </div>
+    <div class="readout"><strong id="liveValue"></strong><span id="liveLabel"></span></div>
+  </div>
+  <noscript>Enable JavaScript to interact with this demo. برای اجرای دمو جاوااسکریپت را فعال کنید.</noscript>
+<div class="grid">
+    <section class="panel">
+      <h2><span data-fa="۱. آماده‌سازی نوشته">1. Draft a post</span></h2>
+      <label for="title"><span data-fa="عنوان">Title</span></label>
+      <input id="title" dir="auto" maxlength="95">
+      <label for="content"><span data-fa="متن">Body</span></label>
+      <textarea id="content" dir="auto" maxlength="1500" rows="5"></textarea>
+      <div class="actions"><button class="primary" id="queue" aria-describedby="limit"><span data-fa="افزودن به صف">Add to queue</span></button><button id="example"><span data-fa="نمونهٔ آماده">Load example</span></button></div>
+      <p class="hint" id="limit"><span data-fa="ظرفیت صف و فهرست محلی در مجموع ۱۰ نوشته است. هیچ مطلبی آنلاین منتشر نمی‌شود.">The queue and feed hold 10 posts in total. Nothing is published online.</span></p>
+    </section>
+    <section class="panel">
+      <h2><span data-fa="پیش‌نمایش نوشته">Live preview</span></h2>
+      <article class="note"><h3 dir="auto" class="post" id="previewTitle"></h3><p dir="auto" class="post" id="previewBody"></p></article>
+      <div class="row divider"><h3><span data-fa="۲. صف انتشار">2. Publishing queue</span></h3><output id="pending" aria-live="polite"></output></div>
+      <ol id="queueList"></ol>
+      <p class="hint" id="event" aria-live="polite"></p>
+      <div class="actions"><button id="run" class="primary"><span data-fa="اجرای کار بعدی">Run next job</span></button><button id="undo"><span data-fa="لغو آخرین کار">Cancel last job</span></button></div>
+      <h3 class="divider"><span data-fa="۳. نوشته‌های منتشرشده در این صفحه">3. Local feed</span></h3>
+      <div id="feed" aria-live="polite"></div>
+    </section>
+  </div>
+  <footer><nav><a href="resolve.html"><span data-fa="Resolve">Resolve</span></a><a href="agents.html"><span data-fa="عامل‌های هوش مصنوعی">AI agents</span></a><a href="medical.html"><span data-fa="هوش مصنوعی پزشکی">Medical AI</span></a><a href="fraud.html"><span data-fa="کشف تقلب">Fraud detection</span></a><a href="blog.html" aria-current="page"><span data-fa="وبلاگ">Blog API</span></a></nav><a href="https://github.com/mjavadzare/Django-Blog-CBV-DRF" target="_blank" rel="noopener noreferrer">GitHub ↗</a></footer>
+</main>
+</body>
+</html>

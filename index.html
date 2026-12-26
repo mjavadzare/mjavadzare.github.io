@@ -2,7 +2,7 @@
 <html
 	lang="en"
 	dir="ltr"
-	class="dark scroll-smooth overflow-x-hidden max-w-full"
+	class="dark scroll-smooth max-w-full"
 >
 	<head>
 		<meta charset="UTF-8" />
@@ -11,15 +11,15 @@
 			content="width=device-width, initial-scale=1.0, maximum-scale=5.0"
 		/>
 		<title>
-			Mohammad Javad Zare | AI Researcher &amp; AI Software Engineer
+			Mohammad Javad Zare | AI Researcher
 		</title>
 		<meta
 			name="description"
-			content="Official Academic &amp; Engineering Portfolio of Mohammad Javad Zare - MSc in Computer Science - Soft Computing and Artificial Intelligence at University of Tehran. Researching Computer Vision, Medical Imaging, Vision-Language Models (VLMs), and Agentic AI."
+			content="Mohammad Javad Zare, MSc student in Computer Science (Soft Computing and Artificial Intelligence) at the University of Tehran. Research and interactive project demos."
 		/>
 		<meta
 			name="keywords"
-			content="Mohammad Javad Zare, محمدجواد زارع, AI Researcher, AI Software Engineer, Soft Computing and Artificial Intelligence, محاسبات نرم و هوش مصنوعی, Computer Vision, Medical Imaging, Vision-Language Models, Agentic AI, FHIR R4, University of Tehran, PyTorch, Django, TypeScript, Docker"
+			content="Mohammad Javad Zare, محمدجواد زارع, AI Researcher, Soft Computing, محاسبات نرم, Knowledge Distillation, Anomaly Detection, Efficient ML, هوش مصنوعی, Computer Vision, Medical Imaging, Vision-Language Models, Agentic AI, FHIR R4, University of Tehran, PyTorch, Django, TypeScript, Docker"
 		/>
 		<meta name="author" content="Mohammad Javad Zare" />
 		<meta name="color-scheme" content="dark light" />
@@ -29,11 +29,11 @@
 		<!-- Open Graph / Social Media Meta Tags -->
 		<meta
 			property="og:title"
-			content="Mohammad Javad Zare | AI Researcher &amp; AI Software Engineer"
+			content="Mohammad Javad Zare | AI Researcher"
 		/>
 		<meta
 			property="og:description"
-			content="MSc in Computer Science - Soft Computing and Artificial Intelligence @ University of Tehran | Computer Vision, Medical Imaging, VLMs &amp; Agentic AI"
+			content="Reliable and efficient machine learning, medical imaging and multimodal learning at the University of Tehran. Research, projects and interactive demos."
 		/>
 		<meta property="og:url" content="https://mjavadzare.github.io/" />
 		<meta property="og:type" content="website" />
@@ -46,8 +46,14 @@
 			href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23285A48'/><text x='50%' y='54%' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='bold' font-size='42' fill='%23B0E4CC'>MZ</text></svg>"
 		/>
 
-		<!-- Tailwind CSS CDN -->
-		<script src="https://cdn.tailwindcss.com"></script>
+		<script>
+			try {
+				const root = document.documentElement;
+				root.classList.toggle("dark", localStorage.getItem("mjz_theme") !== "light");
+			} catch { /* Use defaults if browser storage is unavailable. */ }
+		</script>
+		<link rel="stylesheet" href="./styles/utilities.css" />
+		<link rel="stylesheet" href="./styles/navigation.css" />
 
 		<!-- Soft, Rounded & Modern Typography: Outfit, Plus Jakarta Sans, DM Mono, Vazirmatn & Shabnam -->
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -67,43 +73,6 @@
 			rel="stylesheet"
 			href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
 		/>
-
-		<script>
-			tailwind.config = {
-				darkMode: "class",
-				theme: {
-					extend: {
-						fontFamily: {
-							sans: [
-								"Plus Jakarta Sans",
-								"Shabnam",
-								"Vazirmatn",
-								"sans-serif",
-							],
-							display: [
-								"Outfit",
-								"Shabnam",
-								"Vazirmatn",
-								"sans-serif",
-							],
-							mono: ["DM Mono", "monospace"],
-							persian: [
-								"Shabnam",
-								"Vazirmatn",
-								"Plus Jakarta Sans",
-								"sans-serif",
-							],
-						},
-						colors: {
-							obsidian: "#091413",
-							pine: "#285A48",
-							jade: "#408A71",
-							mint: "#B0E4CC",
-						},
-					},
-				},
-			};
-		</script>
 
 		<style>
 			/* =====================================================================
@@ -142,7 +111,7 @@
 			html,
 			body {
 				max-width: 100%;
-				overflow-x: hidden;
+				overflow-x: clip;
 				background-color: var(--bg-canvas);
 				color: var(--ink-primary);
 				-webkit-font-smoothing: antialiased;
@@ -345,29 +314,6 @@
 				-webkit-text-fill-color: transparent;
 			}
 
-			/* ScrollSpy Active Nav Link */
-			.nav-link {
-				color: var(--ink-muted);
-				border: 1px solid transparent;
-				transition: color 0.2s ease, background-color 0.2s ease,
-					border-color 0.2s ease;
-			}
-			.nav-link:hover {
-				color: var(--ink-primary);
-				background-color: rgba(64, 138, 113, 0.1);
-			}
-			.nav-link.active {
-				color: #091413;
-				background-color: #e9f5ef;
-				border-color: rgba(40, 90, 72, 0.22);
-				font-weight: 600;
-			}
-			html.dark .nav-link.active {
-				color: #b0e4cc;
-				background-color: rgba(40, 90, 72, 0.45);
-				border-color: rgba(176, 228, 204, 0.24);
-			}
-
 			/* Smooth Filtering Transition */
 			.project-card {
 				transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
@@ -463,11 +409,83 @@
 			html.dark button:focus-visible {
 				outline-color: #b0e4cc;
 			}
+
+			.demo-link {
+				display: flex;
+				width: fit-content;
+				align-items: center;
+				gap: 0.6rem;
+				border: 1px solid var(--border-hover);
+				border-radius: 0.75rem;
+				background-color: #285a48;
+				color: #fff;
+				font-size: 0.8125rem;
+				font-weight: 600;
+				padding: 0.65rem 1rem;
+				transition: background-color 0.2s;
+			}
+			.demo-link:hover { background-color: #1e4236; }
+			.dark .demo-link { background: #b0e4cc; color: #091413; }
+			.dark .demo-link:hover { background: #d5f7e7; }
+			.demo-link i { font-size: 0.65rem; }
+			.project-card { scroll-margin-top: 7rem; }
+			#about [data-i18n="hero_badge"] { text-wrap: balance; }
+			#about [data-i18n="hero_bio"] strong { color: var(--ink-primary); }
+
+			/* Keep the navigation and model preview usable on narrow screens. */
+			#top { scroll-margin-top: 6rem; }
+			#toastNotification { max-width: 90vw; white-space: normal; }
+			#floatingBackToTop { bottom: max(1rem, env(safe-area-inset-bottom)); }
+			#about .program-strip { grid-template-columns: 1fr 1fr minmax(max-content, 1.15fr); }
+			#about .program-strip > div { min-width: 0; }
+			#about .program-strip [dir=ltr] { text-align: start; white-space: nowrap; }
+			[dir=rtl] #about .program-strip [dir=ltr] { text-align:right; }
+			[dir=rtl] .font-mono { font-family: Shabnam, Vazirmatn, sans-serif; letter-spacing: 0; }
+			[dir=rtl] [dir=ltr].font-mono { font-family: "DM Mono", Shabnam, monospace; }
+			[dir=rtl] .project-card li { line-height: 1.95; }
+			[dir=rtl] .project-card [data-i18n], [dir=rtl] #research [data-i18n] { letter-spacing: 0; }
+			html:not(.dark) :is(.text-slate-500, .text-slate-400) { color:#4b6063; }
+			html:not(.dark) [class~="text-[#408A71]"]:not(i) { color:#28624f; }
+			html :is(.proj-filter-btn.active, main a[download], [class~="bg-[#408A71]"].text-white) { background-color:#28634e; }
+			html .proj-filter-btn.active .filter-count { background-color:#164737; }
+			html main a[download]:hover { background-color:#1c493b; }
+			.dark .proj-filter-btn.active { background:#b0e4cc; color:#091413; }
+
+			#projectFilters { align-items:center; }
+			.project-card .demo-link { justify-content:center; text-align:center; }
+			#projects article ul { font-size:14px; }
+			@media (max-width: 639px) {
+				#about .program-strip { grid-template-columns:repeat(2,minmax(0,1fr)); }
+				.program-strip > :first-child { grid-column:span 2; }
+				@media (max-width: 519px) {
+					.program-strip > :first-child { grid-column:auto; }
+					.program-strip > :last-child { grid-column:1 / -1; }
+				}
+				.program-strip > div { padding:12px; }
+				#about .program-strip > div > div { overflow-wrap:anywhere; }
+				#about .program-strip > div > div:last-child { font-size:13px; }
+				#about > div > div:first-child > * + * { margin-top:18px; }
+				#projects .demo-link { width:100%; }
+				#projects .flex:has(> .demo-link) { width:100%; }
+				#projects .flex:has(> .demo-link) > a:last-child { justify-content:center; width:100%; }
+				#projectFilters { gap:7px; }
+				#projectFilters button { font-size:12px; padding:8px 10px; }
+				#siteHeader #langToggleBtn { padding-inline:8px; }
+			}
+
+			[dir=rtl] #projects :is(.grid-cols-2 [dir=ltr], [data-i18n^=sec_]) { text-align:right; }
+			[dir=rtl] :is(#research,#projects) [data-i18n^=sec_] { direction: rtl; }
+			#siteHeader .nav-link {font-size:13px}
+			@media(max-width:639px) {
+				#siteHeader [data-i18n="nav_name"]{font-size:13px}
+				body #floatingBackToTop {width:38px;height:38px}
+				#siteHeader [data-i18n="nav_role"]{display:none}
+			}
 		</style>
 	</head>
 
 	<body
-		class="w-full max-w-full overflow-x-hidden transition-colors duration-300 selection:bg-[#408A71] selection:text-white relative"
+		class="w-full max-w-full transition-colors duration-300 selection:bg-[#408A71] selection:text-white relative"
 	>
 		<a
 			href="#about"
@@ -500,238 +518,20 @@
 				class="absolute -bottom-44 left-1/3 w-72 sm:w-96 h-72 sm:h-96 bg-[#B0E4CC]/15 dark:bg-[#B0E4CC]/8 rounded-full blur-3xl"
 			></div>
 			<div class="absolute inset-0 bg-dot-matrix opacity-70"></div>
+			<div class="contours"></div>
 		</div>
 
 		<!-- ================= STICKY GLASSMORPHISM HEADER ================= -->
 		<header
 			id="siteHeader"
 			class="sticky top-0 z-40 w-full border-b border-[#285A48]/15 dark:border-[#285A48]/45 bg-[#f4f9f6]/85 dark:bg-[#091413]/85 glass-surface transition-colors duration-300"
-		>
-			<div
-				class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 lg:h-20 flex items-center justify-between gap-2 sm:gap-4"
-			>
-				<!-- Brand Identity -->
-				<a
-					href="#top"
-					class="flex items-center gap-2.5 sm:gap-3 group focus:outline-none min-w-0 lg:shrink-0 py-1"
-				>
-					<div
-						class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-[#285A48] to-[#408A71] border border-[#B0E4CC]/30 flex items-center justify-center text-[#B0E4CC] font-display font-semibold text-sm sm:text-base shadow-md shadow-[#285A48]/20 group-hover:scale-105 transition-transform shrink-0"
-					>
-						MZ
-					</div>
-					<div class="flex flex-col justify-center min-w-0">
-						<span
-							class="font-display font-semibold text-sm sm:text-base lg:text-[17px] text-[#091413] dark:text-[#f2faf6] truncate lg:whitespace-nowrap leading-snug"
-							data-i18n="nav_name"
-						>
-							Mohammad Javad Zare
-						</span>
-						<span
-							class="hidden sm:block text-[11px] text-[#285A48] dark:text-[#B0E4CC]/80 font-mono truncate lg:whitespace-nowrap leading-normal"
-							data-i18n="nav_role"
-						>
-							AI Researcher • University of Tehran
-						</span>
-					</div>
-				</a>
-
-				<!-- Desktop ScrollSpy Navigation Links (7 Clean Sections, Single-Line Guaranteed) -->
-				<nav
-					id="desktopNav"
-					aria-label="Primary Navigation"
-					data-i18n-aria-label="primary_nav_label"
-					class="hidden lg:flex items-center justify-center gap-0.5 xl:gap-1.5 text-[13px] font-medium flex-1 px-2"
-				>
-					<a
-						href="#about"
-						data-section="about"
-						class="nav-link active lg:whitespace-nowrap shrink-0 px-2.5 xl:px-3 py-1.5 rounded-full"
-						data-i18n="nav_about"
-						>About</a
-					>
-					<a
-						href="#research"
-						data-section="research"
-						class="nav-link lg:whitespace-nowrap shrink-0 px-2.5 xl:px-3 py-1.5 rounded-full"
-						data-i18n="nav_research"
-						>Research</a
-					>
-					<a
-						href="#projects"
-						data-section="projects"
-						class="nav-link lg:whitespace-nowrap shrink-0 px-2.5 xl:px-3 py-1.5 rounded-full"
-						data-i18n="nav_projects"
-						>Projects</a
-					>
-					<a
-						href="#skills"
-						data-section="skills"
-						class="nav-link lg:whitespace-nowrap shrink-0 px-2.5 xl:px-3 py-1.5 rounded-full"
-						data-i18n="nav_skills"
-						>Skills</a
-					>
-					<a
-						href="#education"
-						data-section="education"
-						class="nav-link lg:whitespace-nowrap shrink-0 px-2.5 xl:px-3 py-1.5 rounded-full"
-						data-i18n="nav_education"
-						>Education</a
-					>
-					<a
-						href="#certifications"
-						data-section="certifications"
-						class="nav-link lg:whitespace-nowrap shrink-0 px-2.5 xl:px-3 py-1.5 rounded-full"
-						data-i18n="nav_certs"
-						>Volunteering &amp; Certs</a
-					>
-					<a
-						href="#contact"
-						data-section="contact"
-						class="nav-link lg:whitespace-nowrap shrink-0 px-2.5 xl:px-3 py-1.5 rounded-full"
-						data-i18n="nav_contact"
-						>Contact</a
-					>
-				</nav>
-
-				<!-- Action Controls -->
-				<div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-					<!-- Language Toggle (EN / FA) -->
-					<button
-						id="langToggleBtn"
-						type="button"
-						onclick="toggleLanguage()"
-						class="shrink-0 h-9 sm:h-10 px-2.5 sm:px-3 rounded-xl border border-[#285A48]/20 dark:border-[#285A48]/60 bg-white dark:bg-[#0d1d1b] hover:border-[#408A71] text-xs font-semibold text-[#091413] dark:text-[#B0E4CC] flex items-center gap-1.5 transition-all"
-						aria-label="Switch to Persian"
-					>
-						<i
-							class="fa-solid fa-earth-americas text-[#408A71] dark:text-[#B0E4CC]"
-						></i>
-						<span id="langToggleText">فارسی</span>
-					</button>
-
-					<!-- Theme Toggle -->
-					<button
-						aria-label="Dark theme"
-						aria-pressed="true"
-						id="themeToggleBtn"
-						type="button"
-						onclick="toggleTheme()"
-						class="shrink-0 w-9 h-9 sm:w-10 sm:h-10 rounded-xl border border-[#285A48]/20 dark:border-[#285A48]/60 bg-white dark:bg-[#0d1d1b] hover:border-[#408A71] text-[#091413] dark:text-[#B0E4CC] flex items-center justify-center transition-all"
-						aria-label="Toggle Dark or Light Mode"
-					>
-						<i
-							id="themeIcon"
-							class="fa-solid fa-sun text-[#B0E4CC] text-sm"
-						></i>
-					</button>
-
-					<!-- Resume PDF CTA (Desktop & Tablet) -->
-					<a
-						href="./Mohammad-Javad-Zare-CV.pdf"
-						target="_blank"
-						download
-						class="hidden sm:inline-flex items-center gap-2 lg:whitespace-nowrap shrink-0 h-9 sm:h-10 px-3.5 lg:px-4 rounded-xl bg-[#408A71] hover:bg-[#285A48] text-white text-xs font-semibold shadow-sm shadow-[#285A48]/25 transition-all"
-					>
-						<i class="fa-solid fa-file-pdf text-[#B0E4CC]"></i>
-						<span data-i18n="nav_cv_btn">Resume (PDF)</span>
-					</a>
-
-					<!-- Mobile Drawer Trigger -->
-					<button
-						id="mobileMenuBtn"
-						type="button"
-						onclick="toggleMobileMenu()"
-						aria-expanded="false"
-						aria-controls="mobileMenu"
-						class="lg:hidden shrink-0 w-9 h-9 sm:w-10 sm:h-10 rounded-xl border border-[#285A48]/20 dark:border-[#285A48]/60 bg-white dark:bg-[#0d1d1b] text-[#091413] dark:text-[#B0E4CC] flex items-center justify-center transition-all"
-						aria-label="Open Navigation Menu"
-					>
-						<i
-							id="mobileMenuIcon"
-							class="fa-solid fa-bars text-sm"
-						></i>
-					</button>
-				</div>
-			</div>
-
-			<!-- Mobile & Tablet Dropdown Drawer -->
-			<div
-				id="mobileMenu"
-				class="hidden lg:hidden w-full border-t border-[#285A48]/15 dark:border-[#285A48]/45 bg-white/95 dark:bg-[#0d1d1b]/95 glass-surface px-4 pt-3 pb-5 space-y-1 shadow-2xl"
-			>
-				<a
-					href="#about"
-					onclick="closeMobileMenu()"
-					class="block px-3.5 py-2.5 rounded-xl text-sm font-medium text-[#1e4236] dark:text-slate-200 hover:bg-[#e9f5ef] dark:hover:bg-[#102420]"
-					data-i18n="nav_about"
-					>About</a
-				>
-				<a
-					href="#research"
-					onclick="closeMobileMenu()"
-					class="block px-3.5 py-2.5 rounded-xl text-sm font-medium text-[#1e4236] dark:text-slate-200 hover:bg-[#e9f5ef] dark:hover:bg-[#102420]"
-					data-i18n="nav_research"
-					>Research</a
-				>
-				<a
-					href="#projects"
-					onclick="closeMobileMenu()"
-					class="block px-3.5 py-2.5 rounded-xl text-sm font-medium text-[#1e4236] dark:text-slate-200 hover:bg-[#e9f5ef] dark:hover:bg-[#102420]"
-					data-i18n="nav_projects"
-					>Projects</a
-				>
-				<a
-					href="#skills"
-					onclick="closeMobileMenu()"
-					class="block px-3.5 py-2.5 rounded-xl text-sm font-medium text-[#1e4236] dark:text-slate-200 hover:bg-[#e9f5ef] dark:hover:bg-[#102420]"
-					data-i18n="nav_skills"
-					>Skills</a
-				>
-				<a
-					href="#education"
-					onclick="closeMobileMenu()"
-					class="block px-3.5 py-2.5 rounded-xl text-sm font-medium text-[#1e4236] dark:text-slate-200 hover:bg-[#e9f5ef] dark:hover:bg-[#102420]"
-					data-i18n="nav_education"
-					>Education</a
-				>
-				<a
-					href="#certifications"
-					onclick="closeMobileMenu()"
-					class="block px-3.5 py-2.5 rounded-xl text-sm font-medium text-[#1e4236] dark:text-slate-200 hover:bg-[#e9f5ef] dark:hover:bg-[#102420]"
-					data-i18n="nav_certs"
-					>Volunteering &amp; Certs</a
-				>
-				<a
-					href="#contact"
-					onclick="closeMobileMenu()"
-					class="block px-3.5 py-2.5 rounded-xl text-sm font-medium text-[#1e4236] dark:text-slate-200 hover:bg-[#e9f5ef] dark:hover:bg-[#102420]"
-					data-i18n="nav_contact"
-					>Contact</a
-				>
-				<div class="pt-3">
-					<a
-						href="./Mohammad-Javad-Zare-CV.pdf"
-						target="_blank"
-						download
-						onclick="closeMobileMenu()"
-						class="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#408A71] hover:bg-[#285A48] text-white text-xs font-semibold shadow-sm"
-					>
-						<i
-							class="fa-solid fa-file-arrow-down text-[#B0E4CC]"
-						></i>
-						<span data-i18n="btn_download_cv"
-							>Download CV (PDF)</span
-						>
-					</a>
-				</div>
-			</div>
-		</header>
+		><a href="#top">Mohammad Javad Zare</a></header>
+		<script src="./styles/navigation.js"></script>
 
 		<!-- ================= MAIN CONTENT ================= -->
 		<main
 			id="top"
-			class="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 lg:pt-20 pb-20 sm:pb-28 space-y-20 sm:space-y-28"
+			class="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 lg:pt-14 pb-20 sm:pb-28 space-y-20 sm:space-y-28"
 		>
 			<!-- ================= HERO / ABOUT SECTION (#about) ================= -->
 			<section id="about" class="scroll-mt-28 w-full">
@@ -757,9 +557,7 @@
 							<span
 								class="leading-snug break-words"
 								data-i18n="hero_badge"
-								>MSc in Computer Science - Soft Computing and
-								Artificial Intelligence @ University of
-								Tehran</span
+								>MSc in Computer Science - Soft Computing and Artificial Intelligence @ University of Tehran</span
 							>
 						</div>
 
@@ -778,7 +576,7 @@
 								class="font-display text-lg sm:text-xl lg:text-[1.35rem] font-medium text-[#285A48] dark:text-[#B0E4CC]/90 leading-snug"
 								data-i18n="hero_subtitle"
 							>
-								AI Researcher &amp; AI Software Engineer
+								AI Researcher
 							</p>
 						</div>
 
@@ -786,51 +584,19 @@
 						<p
 							class="text-slate-600 dark:text-slate-300 leading-relaxed text-[15px] sm:text-base lg:text-[16.5px] max-w-2xl break-words"
 							data-i18n="hero_bio"
-						>
-							I am a Master's student in
-							<strong
-								class="text-[#091413] dark:text-white font-semibold"
-								>Computer Science - Soft Computing and
-								Artificial Intelligence</strong
-							>
-							at the
-							<strong
-								class="text-[#091413] dark:text-white font-semibold"
-								>University of Tehran</strong
-							>. My research and engineering work bridge
-							calibrated deep learning in
-							<strong
-								class="text-[#285A48] dark:text-[#B0E4CC] font-semibold"
-								>Computer Vision &amp; Medical Imaging</strong
-							>,
-							<strong
-								class="text-[#408A71] dark:text-[#B0E4CC] font-semibold"
-								>Vision-Language Models (VLMs)</strong
-							>, and
-							<strong
-								class="text-[#285A48] dark:text-[#B0E4CC] font-semibold"
-								>Agentic AI</strong
-							>
-							with scalable production architectures in Python and
-							Django.
-						</p>
+						>I specialize in <strong>Soft Computing and Artificial Intelligence</strong> at the University of Tehran. My research focuses on making machine learning models more reliable and efficient, from detecting anomalies in tabular data to reducing unnecessary calls to language models. I also build software for medical image analysis and tool-using AI agents.</p>
 
 						<!-- Unified 3-Stat Bento Strip (Core Stack: Python · PyTorch · Django) -->
-						<div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+						<div class="program-strip grid grid-cols-1 sm:grid-cols-3 gap-3">
 							<div class="lab-card rounded-2xl p-3.5 sm:p-4">
 								<div
 									class="text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400"
 									data-i18n="stat_degree_label"
-								>
-									Current Program
-								</div>
+								>Current program</div>
 								<div
 									class="text-sm font-bold text-[#091413] dark:text-white mt-1 leading-snug"
 									data-i18n="stat_degree_val"
-								>
-									MSc Soft Computing &amp; Artificial
-									Intelligence
-								</div>
+								>Master of Science - CS</div>
 							</div>
 							<div class="lab-card rounded-2xl p-3.5 sm:p-4">
 								<div
@@ -842,17 +608,13 @@
 								<div
 									class="text-sm font-bold text-[#285A48] dark:text-[#B0E4CC] mt-1 leading-snug"
 									data-i18n="stat_focus_val"
-								>
-									Medical AI, CV &amp; VLMs
-								</div>
+								>Reliable &amp; Efficient ML</div>
 							</div>
 							<div class="lab-card rounded-2xl p-3.5 sm:p-4">
 								<div
 									class="text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400"
 									data-i18n="stat_stack_label"
-								>
-									Core Stack
-								</div>
+								>Core tools</div>
 								<div
 									class="text-sm font-bold text-[#408A71] dark:text-[#B0E4CC] mt-1 font-mono"
 									dir="ltr"
@@ -899,7 +661,7 @@
 						>
 							<button
 								type="button"
-								onclick="copyText('mjz589.2018@gmail.com', this)"
+								onclick="copyText('mjz589.2018@gmail.com', this)" data-i18n-aria-label="copy_personal"
 								class="group max-w-full inline-flex items-center gap-2 px-3.5 py-2 rounded-xl lab-card hover:bg-[#e9f5ef] dark:hover:bg-[#102420] text-slate-700 dark:text-slate-200 transition-all"
 							>
 								<i
@@ -1010,7 +772,6 @@
 											DR_5CLS</span
 										>
 										<span class="text-[#B0E4CC]" data-i18n="canvas_visualization">MODEL VISUALIZATION</span>
-										>
 									</div>
 									<div
 										class="absolute bottom-2 left-3 right-3 flex items-center justify-between pointer-events-none font-mono text-[9.5px] text-[#88a99b]/85"
@@ -1192,11 +953,10 @@
 									class="pt-2 border-t border-[#285A48]/50 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-[#88a99b]"
 								>
 									<span
-										>University of Tehran · Soft Computing
-										&amp; AI</span
+										 data-i18n="academic_info">University of Tehran · Soft Computing and Artificial Intelligence</span
 									>
 									<span class="text-[#B0E4CC]"
-										>Persian (Native) · English (B2)</span
+										 data-i18n="lang_info">Persian (Native) · English (B2)</span
 									>
 								</div>
 							</div>
@@ -1220,24 +980,18 @@
 						<h2
 							class="text-2xl sm:text-3xl font-bold text-[#091413] dark:text-[#f2faf6] mt-1.5"
 							data-i18n="sec_research_title"
-						>
-							Research Directions
-						</h2>
+						>Research Interests</h2>
 					</div>
 					<p
 						class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-md leading-relaxed"
 						data-i18n="sec_research_desc"
-					>
-						Investigating intelligent visual perception, clinical
-						decision support systems, multimodal representation
-						learning, and autonomous reasoning agents.
-					</p>
+					>How can we make models smaller and faster while keeping their predictions reliable?</p>
 				</div>
 
 				<div
 					class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"
 				>
-					<!-- 01. Computer Vision -->
+					<!-- 01. Reliable ML -->
 					<div
 						class="lab-card card-lift spotlight-card group rounded-2xl p-6 flex flex-col justify-between"
 					>
@@ -1246,7 +1000,7 @@
 								<div
 									class="w-11 h-11 rounded-xl bg-[#408A71]/15 dark:bg-[#285A48]/45 text-[#285A48] dark:text-[#B0E4CC] flex items-center justify-center text-lg group-hover:scale-105 transition-transform"
 								>
-									<i class="fa-solid fa-eye"></i>
+									<i class="fa-solid fa-gauge-high"></i>
 								</div>
 								<span
 									class="font-mono text-xs font-semibold text-slate-400 dark:text-[#88a99b]"
@@ -1257,21 +1011,15 @@
 							<h3
 								class="text-base sm:text-lg font-bold text-[#091413] dark:text-white mb-2"
 								data-i18n="res_1_title"
-							>
-								Computer Vision
-							</h3>
+							>Reliable and Efficient Machine Learning</h3>
 							<p
 								class="text-xs sm:text-[13.5px] text-slate-600 dark:text-slate-300 leading-relaxed"
 								data-i18n="res_1_desc"
-							>
-								Deep visual representation learning, object
-								detection, semantic segmentation, and robust
-								feature extraction for real-world visual data.
-							</p>
+							>Measuring the trade-offs between model accuracy, computational cost and reliability as conditions change.</p>
 						</div>
 					</div>
 
-					<!-- 02. Medical Imaging -->
+					<!-- 02. Anomaly Detection -->
 					<div
 						class="lab-card card-lift spotlight-card group rounded-2xl p-6 flex flex-col justify-between"
 					>
@@ -1280,7 +1028,7 @@
 								<div
 									class="w-11 h-11 rounded-xl bg-[#408A71]/15 dark:bg-[#285A48]/45 text-[#285A48] dark:text-[#B0E4CC] flex items-center justify-center text-lg group-hover:scale-105 transition-transform"
 								>
-									<i class="fa-solid fa-microscope"></i>
+									<i class="fa-solid fa-chart-line"></i>
 								</div>
 								<span
 									class="font-mono text-xs font-semibold text-slate-400 dark:text-[#88a99b]"
@@ -1291,21 +1039,15 @@
 							<h3
 								class="text-base sm:text-lg font-bold text-[#091413] dark:text-white mb-2"
 								data-i18n="res_2_title"
-							>
-								Medical Imaging
-							</h3>
+							>Anomaly Detection and Knowledge Distillation</h3>
 							<p
 								class="text-xs sm:text-[13.5px] text-slate-600 dark:text-slate-300 leading-relaxed"
 								data-i18n="res_2_desc"
-							>
-								Automated diagnostic pipelines, retinal image
-								analysis (diabetic retinopathy detection), and
-								reliable deep learning models for healthcare.
-							</p>
+							>Studying how compact models learn to identify unusual patterns in tabular data.</p>
 						</div>
 					</div>
 
-					<!-- 03. Vision-Language Models -->
+					<!-- 03. Medical Imaging -->
 					<div
 						class="lab-card card-lift spotlight-card group rounded-2xl p-6 flex flex-col justify-between"
 					>
@@ -1315,7 +1057,7 @@
 									class="w-11 h-11 rounded-xl bg-[#408A71]/15 dark:bg-[#285A48]/45 text-[#285A48] dark:text-[#B0E4CC] flex items-center justify-center text-lg group-hover:scale-105 transition-transform"
 								>
 									<i
-										class="fa-solid fa-wand-magic-sparkles"
+										class="fa-solid fa-eye"
 									></i>
 								</div>
 								<span
@@ -1327,22 +1069,15 @@
 							<h3
 								class="text-base sm:text-lg font-bold text-[#091413] dark:text-white mb-2"
 								data-i18n="res_3_title"
-							>
-								Vision-Language Models
-							</h3>
+							>Computer Vision and Medical Image Analysis</h3>
 							<p
 								class="text-xs sm:text-[13.5px] text-slate-600 dark:text-slate-300 leading-relaxed"
 								data-i18n="res_3_desc"
-							>
-								Multimodal alignment connecting visual
-								perception with natural language understanding
-								for grounded visual question answering and
-								medical reporting.
-							</p>
+							>Grading diabetic retinopathy from retinal images and checking how well model confidence matches accuracy.</p>
 						</div>
 					</div>
 
-					<!-- 04. Agentic AI -->
+					<!-- 04. Multimodal Learning -->
 					<div
 						class="lab-card card-lift spotlight-card group rounded-2xl p-6 flex flex-col justify-between"
 					>
@@ -1351,7 +1086,7 @@
 								<div
 									class="w-11 h-11 rounded-xl bg-[#408A71]/15 dark:bg-[#285A48]/45 text-[#285A48] dark:text-[#B0E4CC] flex items-center justify-center text-lg group-hover:scale-105 transition-transform"
 								>
-									<i class="fa-solid fa-diagram-project"></i>
+									<i class="fa-solid fa-images"></i>
 								</div>
 								<span
 									class="font-mono text-xs font-semibold text-slate-400 dark:text-[#88a99b]"
@@ -1362,21 +1097,31 @@
 							<h3
 								class="text-base sm:text-lg font-bold text-[#091413] dark:text-white mb-2"
 								data-i18n="res_4_title"
-							>
-								Agentic AI
-							</h3>
+							>Multimodal Learning and Vision-Language Models</h3>
 							<p
 								class="text-xs sm:text-[13.5px] text-slate-600 dark:text-slate-300 leading-relaxed"
 								data-i18n="res_4_desc"
-							>
-								Autonomous AI workflows, multi-step planning,
-								tool-using LLM agents, and collaborative
-								intelligent systems capable of complex problem
-								solving.
-							</p>
+							>Exploring how models connect visual evidence with text to interpret images and answer questions.</p>
 						</div>
 					</div>
 				</div>
+			<article class="research-card corner-brackets rounded-2xl p-6 sm:p-8 grid lg:grid-cols-5 gap-6 items-center" id="research-study">
+					<div class="lg:col-span-3 space-y-3">
+						<span class="text-xs font-mono text-[#285A48] dark:text-[#B0E4CC]" data-i18n="study_badge">Manuscript in preparation</span>
+						<h3 class="text-xl sm:text-2xl font-bold" data-i18n="study_title">Knowledge Distillation for Tabular Anomaly Detection</h3>
+						<p class="text-sm leading-relaxed text-slate-600 dark:text-slate-300" data-i18n="study_desc">I compared two models on 16 ODDS datasets using 10 random seeds per dataset. Relative to a published baseline, my model improved average precision on 13 datasets and ROC-AUC on 14.</p>
+					</div>
+					<div class="lg:col-span-2 grid grid-cols-2 gap-3">
+						<div class="lab-card rounded-xl p-4">
+							<strong dir="ltr" class="block font-mono text-xl sm:text-2xl text-[#285A48] dark:text-[#B0E4CC]">+35.4%</strong>
+							<span class="text-xs" data-i18n="study_ap">Relative gain in macro AP</span>
+						</div>
+						<div class="lab-card rounded-xl p-4">
+							<strong dir="ltr" class="block font-mono text-xl sm:text-2xl text-[#285A48] dark:text-[#B0E4CC]">+9.6%</strong>
+							<span class="text-xs" data-i18n="study_auc">Relative gain in macro ROC-AUC</span>
+						</div>
+					</div>
+				</article>
 			</section>
 
 			<!-- ================= 02. FEATURED AI SYSTEMS & PROJECTS (#projects) ================= -->
@@ -1394,9 +1139,7 @@
 						<h2
 							class="text-2xl sm:text-3xl font-bold text-[#091413] dark:text-[#f2faf6] mt-1.5"
 							data-i18n="sec_proj_title"
-						>
-							Featured AI Systems &amp; Projects
-						</h2>
+						>Projects &amp; demos</h2>
 					</div>
 
 					<!-- Multi-Category Filter Bar with Live Count Pills -->
@@ -1415,7 +1158,7 @@
 							data-filter="all"
 							class="proj-filter-btn active inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#408A71] text-white shadow-sm transition-all"
 						>
-							<span data-i18n="filter_all">All Systems</span>
+							<span data-i18n="filter_all">All projects</span>
 							<span
 								class="filter-count px-1.5 py-0.5 rounded-md bg-white/20 text-white font-mono text-[10px]"
 								dir="ltr"
@@ -1496,7 +1239,7 @@
 					id="projectsGrid"
 				>
 					<!-- CARD 1 (Flagship Full-Width): Medical AI Platform -->
-					<article
+					<article id="project-medical"
 						data-categories="medical-ai ml"
 						class="project-card lab-card corner-brackets md:col-span-2 lg:col-span-3 rounded-2xl p-6 sm:p-8 flex flex-col justify-between"
 					>
@@ -1522,7 +1265,7 @@
 													class="fa-solid fa-star text-[9px]"
 												></i>
 												<span data-i18n="proj1_badge"
-													>Medical AI · v1.1.0</span
+													>Medical AI · Computer Vision</span
 												>
 											</span>
 										</div>
@@ -1542,13 +1285,15 @@
 										<p
 											class="text-xs sm:text-sm font-mono text-[#285A48] dark:text-[#B0E4CC]/85 mt-1"
 											data-i18n="proj1_sub"
-										>
-											5-Class Diabetic Retinopathy
-											Grading, Calibration &amp; XAI
-										</p>
+										>Five-class diabetic retinopathy grading</p>
 									</div>
 								</div>
 
+								<div class="flex flex-wrap gap-3 items-center">
+								<a href="./demos/medical.html" class="demo-link">
+									<i class="fa-solid fa-play" aria-hidden="true"></i>
+									<span data-i18n="demo_medical">Explore predictions</span>
+								</a>
 								<a
 									href="https://github.com/mjavadzare/medical-ai-platform"
 									target="_blank"
@@ -1557,12 +1302,13 @@
 								>
 									<i class="fa-brands fa-github text-sm"></i>
 									<span data-i18n="proj_repo_link"
-										>View Repository on GitHub</span
+										>GitHub</span
 									>
 									<i
 										class="fa-solid fa-arrow-up-right-from-square text-[10px]"
 									></i>
 								</a>
+							</div>
 							</div>
 
 							<!-- 5-Stage Clinical Pipeline Diagram -->
@@ -1623,9 +1369,9 @@
 									</div>
 									<div
 										class="text-[11px] font-mono text-slate-500 dark:text-slate-400 mt-1"
-										dir="ltr"
+										data-i18n="qwk"
 									>
-										QWK · 84.17% Acc
+										Weighted kappa
 									</div>
 								</div>
 								<div
@@ -1639,9 +1385,9 @@
 									</div>
 									<div
 										class="text-[11px] font-mono text-slate-500 dark:text-slate-400 mt-1"
-										dir="ltr"
+										data-i18n="sensitivity"
 									>
-										Recall · 94.7% Spec
+										Referral sensitivity
 									</div>
 								</div>
 								<div
@@ -1656,9 +1402,7 @@
 									<div
 										class="text-[11px] font-mono text-slate-500 dark:text-slate-400 mt-1"
 										data-i18n="metric_precision"
-									>
-										Non-Ref Precision
-									</div>
+									>Non-referral precision</div>
 								</div>
 								<div
 									class="rounded-xl bg-[#f4f9f6] dark:bg-[#102420] border border-[#285A48]/15 dark:border-[#285A48]/60 p-4"
@@ -1671,9 +1415,9 @@
 									</div>
 									<div
 										class="text-[11px] font-mono text-slate-500 dark:text-slate-400 mt-1"
-										dir="ltr"
+										data-i18n="error"
 									>
-										ECE · -8.88% (T=0.9196)
+										Calibration error
 									</div>
 								</div>
 							</div>
@@ -1689,13 +1433,7 @@
 										class="fa-solid fa-check text-[#408A71] dark:text-[#B0E4CC] text-xs mt-1 shrink-0"
 									></i>
 									<span data-i18n="proj1_b1"
-										>Built a modular PyTorch platform for
-										5-class Diabetic Retinopathy grading
-										across 9 controlled ablations (ResNet50,
-										DenseNet121, EfficientNet-B0); best
-										ResNet50 (Focal Loss) achieved 0.898
-										QWK, 95.6% non-referable precision, and
-										93.6% referable DR recall.</span
+										>Compared nine model configurations. ResNet-50 achieved a quadratic weighted kappa of 0.898 on 733 held-out retinal images.</span
 									>
 								</li>
 								<li
@@ -1705,12 +1443,7 @@
 										class="fa-solid fa-check text-[#408A71] dark:text-[#B0E4CC] text-xs mt-1 shrink-0"
 									></i>
 									<span data-i18n="proj1_b2"
-										>Calibrated the model's confidence
-										scores (using Temperature Scaling),
-										reducing probability error by 8.88% on
-										unseen test scans so uncertain or
-										high-risk cases are automatically
-										flagged for specialist review.</span
+										>Flagged 279 of 298 referable cases, with 93.6% sensitivity and 94.7% specificity.</span
 									>
 								</li>
 								<li
@@ -1720,11 +1453,7 @@
 										class="fa-solid fa-check text-[#408A71] dark:text-[#B0E4CC] text-xs mt-1 shrink-0"
 									></i>
 									<span data-i18n="proj1_b3"
-										>Implemented reusable Grad-CAM /
-										Grad-CAM++ counterfactual explainability
-										engines, clinical error auditing
-										reports, and Dockerized deployment with
-										automated tests.</span
+										>Reduced expected calibration error by 8.9% with temperature scaling and added Grad-CAM++ heatmaps for error analysis.</span
 									>
 								</li>
 							</ul>
@@ -1745,7 +1474,7 @@
 							>
 							<span
 								class="px-2.5 py-1 rounded-lg bg-[#e9f5ef] dark:bg-[#102420] text-slate-700 dark:text-slate-200"
-								>Medical Imaging</span
+								>FastAPI</span
 							>
 							<span
 								class="px-2.5 py-1 rounded-lg bg-[#e9f5ef] dark:bg-[#102420] text-slate-700 dark:text-slate-200"
@@ -1759,7 +1488,7 @@
 					</article>
 
 					<!-- CARD 1B (Flagship Full-Width): Resolve: Evidence-Grounded Support & Clinical Referral Agent -->
-					<article
+					<article id="project-resolve"
 						data-categories="medical-ai agentic-ai backend"
 						class="project-card lab-card corner-brackets md:col-span-2 lg:col-span-3 rounded-2xl p-6 sm:p-8 flex flex-col justify-between"
 					>
@@ -1785,7 +1514,7 @@
 													class="fa-solid fa-shield-halved text-[9px]"
 												></i>
 												<span data-i18n="resv_badge"
-													>Clinical AI &amp; Agentic · Open Source</span
+													>Agentic AI · Open source</span
 												>
 											</span>
 										</div>
@@ -1798,19 +1527,20 @@
 												rel="noopener noreferrer"
 												class="hover:text-[#408A71] dark:hover:text-[#B0E4CC] transition-colors"
 												data-i18n="resv_title"
-											>
-												Resolve: Evidence-Grounded Support &amp; Clinical Referral Agent
-											</a>
+											>Resolve: Support Automation &amp; Clinical Referrals</a>
 										</h3>
 										<p
 											class="text-xs sm:text-sm font-mono text-[#285A48] dark:text-[#B0E4CC]/85 mt-1"
 											data-i18n="resv_sub"
-										>
-											Neuro-Symbolic Cascade, Token Logprobs &amp; Conformal Risk Control, FHIR R4 Lease/CAS Outbox &amp; Hash-Chained Audit
-										</p>
+										>Operator-approved fixes and a separate workflow for synthetic referrals</p>
 									</div>
 								</div>
 
+								<div class="flex flex-wrap gap-3 items-center">
+								<a href="./demos/resolve.html" class="demo-link">
+									<i class="fa-solid fa-play" aria-hidden="true"></i>
+									<span data-i18n="demo_resolve">Review a CSV fix</span>
+								</a>
 								<a
 									href="https://github.com/mjavadzare/technical-support-resolution-agent"
 									target="_blank"
@@ -1819,12 +1549,13 @@
 								>
 									<i class="fa-brands fa-github text-sm"></i>
 									<span data-i18n="proj_repo_link"
-										>View Repository on GitHub</span
+										>GitHub</span
 									>
 									<i
 										class="fa-solid fa-arrow-up-right-from-square text-[10px]"
 									></i>
 								</a>
+							</div>
 							</div>
 
 							<!-- 5-Stage Bounded Workflow Pipeline Diagram -->
@@ -1881,13 +1612,13 @@
 										class="font-mono text-xl sm:text-2xl font-bold text-[#285A48] dark:text-[#B0E4CC]"
 										dir="ltr"
 									>
-										18 → 0
+										99.1%
 									</div>
 									<div
 										class="text-[11px] font-mono text-slate-500 dark:text-slate-400 mt-1"
-										dir="ltr"
+										data-i18n="precision"
 									>
-										C4 v1 Critical · 96 Cases
+										Precision · 96 cases
 									</div>
 								</div>
 								<div
@@ -1897,13 +1628,13 @@
 										class="font-mono text-xl sm:text-2xl font-bold text-[#285A48] dark:text-[#B0E4CC]"
 										dir="ltr"
 									>
-										83.0% · 100%
+										83.0%
 									</div>
 									<div
 										class="text-[11px] font-mono text-slate-500 dark:text-slate-400 mt-1"
-										dir="ltr"
+										data-i18n="recall"
 									>
-										c4_v1 Recall · Safe Abstain
+										Recall · 96 cases
 									</div>
 								</div>
 								<div
@@ -1913,13 +1644,13 @@
 										class="font-mono text-xl sm:text-2xl font-bold text-[#285A48] dark:text-[#B0E4CC]"
 										dir="ltr"
 									>
-										6 Langs
+										80%
 									</div>
 									<div
 										class="text-[11px] font-mono text-slate-500 dark:text-slate-400 mt-1"
-										dir="ltr"
+										data-i18n="calls"
 									>
-										EN·FA·NL·DE·JA·AR · RTL
+										Fewer calls · 36 cases
 									</div>
 								</div>
 								<div
@@ -1929,13 +1660,13 @@
 										class="font-mono text-xl sm:text-2xl font-bold text-[#408A71] dark:text-[#B0E4CC]"
 										dir="ltr"
 									>
-										400 + 11
+										411
 									</div>
 									<div
 										class="text-[11px] font-mono text-slate-500 dark:text-slate-400 mt-1"
-										dir="ltr"
+										data-i18n="tests"
 									>
-										PG/TS CI · SAST + Audit
+										Automated tests
 									</div>
 								</div>
 							</div>
@@ -1951,7 +1682,7 @@
 										class="fa-solid fa-check text-[#408A71] dark:text-[#B0E4CC] text-xs mt-1 shrink-0"
 									></i>
 									<span data-i18n="resv_b1"
-										>Built a bounded support-automation agent and a separate synthetic six-language clinical referral workflow (EN/FA/NL/DE/JA/AR with RTL, Unicode code-point citations &amp; symmetric Python/TS Cf anti-bypass hardening), strict TypeScript/Zod/SHA-256 contracts (455 UI keys) and an AST-verified ISO 14971-style hazard register (HAZ-01 to HAZ-12, 29 code controls, 40 verified tests).</span
+										>Built an agent that investigates failed CSV uploads and proposes fixes for approval. A separate workflow handles synthetic clinical referrals in six languages.</span
 									>
 								</li>
 								<li
@@ -1961,7 +1692,7 @@
 										class="fa-solid fa-check text-[#408A71] dark:text-[#B0E4CC] text-xs mt-1 shrink-0"
 									></i>
 									<span data-i18n="resv_b2"
-										>Engineered a disjoint-span neuro-symbolic cascade with token-level logprobs, exact 2^G cluster permutation and Split Conformal Risk Control on local Qwen2.5-1.5B: eliminated 5/5 role-swap criticals on c4_v1 (100% safe abstention, 99.1% precision, 83.0% recall +28/-0, neural NLL -78.9%, Split CRC bound 0.0204) and cut challenge_v2 LLM calls 80%, while honestly keeping HTTP runtime zero-model.</span
+										>Combined rules and a local language model to extract referral details. Offline tests on 96 cases yielded 99.1% precision and 83.0% recall. On 36 adversarial cases, model calls fell from 30 to 6.</span
 									>
 								</li>
 								<li
@@ -1971,7 +1702,7 @@
 										class="fa-solid fa-check text-[#408A71] dark:text-[#B0E4CC] text-xs mt-1 shrink-0"
 									></i>
 									<span data-i18n="resv_b3"
-										>Implemented pinned FHIR R4 (4.0.1) export, bounded-lease &amp; fencing-token CAS outbox over an LRU-bounded loopback TCP sandbox (25-check drill), per-org SHA-256 hash-chained audit logs with PostgreSQL triggers &amp; browser TS verification, Redis-backed DRF throttling with anti-XFF defense, and a 4-job GitHub Actions DevSecOps suite (400 PG + 11 Node tests, 46 Docker/TLS checks, Ruff SAST, pip-audit, npm audit).</span
+										>Added FHIR R4 exports, tamper-evident audit logs and 411 automated tests in GitHub Actions.</span
 									>
 								</li>
 							</ul>
@@ -2010,7 +1741,7 @@
 					</article>
 
 					<!-- CARD 2: Reliable AI Agent Execution Framework -->
-					<article
+					<article id="project-agents"
 						data-categories="agentic-ai ml"
 						class="project-card research-card card-lift flex flex-col justify-between rounded-2xl p-6"
 					>
@@ -2044,42 +1775,7 @@
 							<p
 								class="text-xs font-mono text-[#285A48] dark:text-[#B0E4CC]/85 mb-4"
 								data-i18n="agent_sub"
-							>
-								Modular Runtime Validation &amp; Safe Tool-Use
-								Orchestration
-							</p>
-
-							<!-- Compact Architecture Flow Strip -->
-							<div
-								class="mb-4 p-2.5 rounded-xl bg-[#e9f5ef] dark:bg-[#091413] border border-[#285A48]/15 dark:border-[#285A48]/55 flex flex-wrap items-center gap-1.5 font-mono text-[10.5px]"
-								dir="ltr"
-							>
-								<span
-									class="px-2 py-0.5 rounded bg-white dark:bg-[#102420] text-[#091413] dark:text-white"
-									>LLM Agent</span
-								>
-								<i
-									class="fa-solid fa-arrow-right text-[#408A71] text-[9px]"
-								></i>
-								<span
-									class="px-2 py-0.5 rounded bg-white dark:bg-[#102420] text-[#285A48] dark:text-[#B0E4CC] font-semibold"
-									>Runtime Validator</span
-								>
-								<i
-									class="fa-solid fa-arrow-right text-[#408A71] text-[9px]"
-								></i>
-								<span
-									class="px-2 py-0.5 rounded bg-white dark:bg-[#102420] text-[#091413] dark:text-white"
-									>Edge-Case Gate</span
-								>
-								<i
-									class="fa-solid fa-arrow-right text-[#408A71] text-[9px]"
-								></i>
-								<span
-									class="px-2 py-0.5 rounded bg-[#285A48] text-[#B0E4CC] font-medium"
-									>Verified Execution</span
-								>
-							</div>
+							>Fewer model calls in multi-step workflows</p>
 
 							<ul
 								class="space-y-2.5 text-xs sm:text-[13.5px] text-slate-600 dark:text-slate-300 leading-relaxed mb-6"
@@ -2089,10 +1785,7 @@
 										class="fa-solid fa-check text-[#408A71] dark:text-[#B0E4CC] text-xs mt-1 shrink-0"
 									></i>
 									<span data-i18n="agent_b1"
-										>Designed a modular Python framework for
-										tool-using LLM agents focused on
-										improving efficiency and reliability
-										across multi-step workflows.</span
+										>Tested multi-step agents on refund decisions, support ticket routing and inventory dispatch.</span
 									>
 								</li>
 								<li class="flex items-start gap-2">
@@ -2100,10 +1793,7 @@
 										class="fa-solid fa-check text-[#408A71] dark:text-[#B0E4CC] text-xs mt-1 shrink-0"
 									></i>
 									<span data-i18n="agent_b2"
-										>Implemented automated runtime
-										validation and safety mechanisms to
-										detect uncertain or unexpected inputs
-										and handle edge cases safely.</span
+										>Achieved 96.6% task accuracy on 180,000 simulated requests with 36% fewer LLM calls than calling the model on every request.</span
 									>
 								</li>
 								<li class="flex items-start gap-2">
@@ -2111,11 +1801,7 @@
 										class="fa-solid fa-check text-[#408A71] dark:text-[#B0E4CC] text-xs mt-1 shrink-0"
 									></i>
 									<span data-i18n="agent_b3"
-										>Benchmarked across multi-domain agent
-										scenarios and external datasets with
-										automated testing, significantly
-										reducing LLM usage while maintaining
-										high execution reliability.</span
+										>After abrupt policy changes, the rate of undetected errors fell by 58% relative to a static baseline.</span
 									>
 								</li>
 							</ul>
@@ -2156,14 +1842,18 @@
 									class="fa-solid fa-lock text-[11px] text-[#408A71]"
 								></i>
 								<span data-i18n="agent_status"
-									>Private Repository</span
+									>Research in progress</span
 								>
 							</div>
+						<a href="./demos/agents.html" class="demo-link">
+									<i class="fa-solid fa-play" aria-hidden="true"></i>
+									<span data-i18n="demo_agents">Estimate call savings</span>
+								</a>
 						</div>
 					</article>
 
 					<!-- CARD 3: Credit Card Fraud Detection (Logistic Regression vs. LightGBM) -->
-					<article
+					<article id="project-fraud"
 						data-categories="ml"
 						class="project-card lab-card card-lift flex flex-col justify-between rounded-2xl p-6"
 					>
@@ -2187,7 +1877,7 @@
 										target="_blank"
 										rel="noopener noreferrer"
 										class="w-8 h-8 rounded-lg bg-[#e9f5ef] dark:bg-[#102420] hover:bg-[#408A71] text-[#285A48] dark:text-[#B0E4CC] hover:text-white flex items-center justify-center transition-colors"
-										aria-label="View Credit Card Fraud Detection on GitHub"
+										aria-label="View Credit Card Fraud Detection on GitHub" data-i18n-aria-label="fraud_repo"
 									>
 										<i
 											class="fa-brands fa-github text-sm"
@@ -2212,35 +1902,7 @@
 							<p
 								class="text-xs font-mono text-[#285A48] dark:text-[#B0E4CC]/85 mb-4"
 								data-i18n="proj2_sub"
-							>
-								Imbalanced Classification &amp; Threshold
-								Optimization
-							</p>
-
-							<!-- Compact Architecture Flow Strip -->
-							<div
-								class="mb-4 p-2.5 rounded-xl bg-[#e9f5ef] dark:bg-[#091413] border border-[#285A48]/15 dark:border-[#285A48]/55 flex flex-wrap items-center gap-1.5 font-mono text-[10.5px]"
-								dir="ltr"
-							>
-								<span
-									class="px-2 py-0.5 rounded bg-white dark:bg-[#102420] text-[#091413] dark:text-white"
-									>Feature Eng.</span
-								>
-								<i
-									class="fa-solid fa-arrow-right text-[#408A71] text-[9px]"
-								></i>
-								<span
-									class="px-2 py-0.5 rounded bg-white dark:bg-[#102420] text-[#285A48] dark:text-[#B0E4CC] font-semibold"
-									>Logistic Regression vs. LightGBM</span
-								>
-								<i
-									class="fa-solid fa-arrow-right text-[#408A71] text-[9px]"
-								></i>
-								<span
-									class="px-2 py-0.5 rounded bg-[#285A48] text-[#B0E4CC] font-medium"
-									>PR Threshold Opt.</span
-								>
-							</div>
+							>Finding rare cases in 56,962 test transactions</p>
 
 							<ul
 								class="space-y-2 text-xs sm:text-[13.5px] text-slate-600 dark:text-slate-300 leading-relaxed mb-6"
@@ -2250,10 +1912,7 @@
 										class="fa-solid fa-check text-[#408A71] dark:text-[#B0E4CC] text-xs mt-1 shrink-0"
 									></i>
 									<span data-i18n="proj2_b1"
-										>Developed ML pipelines for credit card
-										fraud detection using feature
-										engineering and classification
-										models.</span
+										>LightGBM detected 81 of 98 fraud cases and raised 10 false alarms.</span
 									>
 								</li>
 								<li class="flex items-start gap-2">
@@ -2261,8 +1920,7 @@
 										class="fa-solid fa-check text-[#408A71] dark:text-[#B0E4CC] text-xs mt-1 shrink-0"
 									></i>
 									<span data-i18n="proj2_b2"
-										>Optimized decision thresholds based on
-										precision-recall trade-offs.</span
+										>Logistic regression detected 76 cases and raised 26 false alarms.</span
 									>
 								</li>
 								<li class="flex items-start gap-2">
@@ -2270,9 +1928,7 @@
 										class="fa-solid fa-check text-[#408A71] dark:text-[#B0E4CC] text-xs mt-1 shrink-0"
 									></i>
 									<span data-i18n="proj2_b3"
-										>Compared Logistic Regression and
-										LightGBM using F1-score, ROC-AUC,
-										precision, and recall.</span
+										>Compared decision thresholds using precision, recall, F1 and ROC-AUC.</span
 									>
 								</li>
 								<li class="flex items-start gap-2">
@@ -2280,9 +1936,7 @@
 										class="fa-solid fa-check text-[#408A71] dark:text-[#B0E4CC] text-xs mt-1 shrink-0"
 									></i>
 									<span data-i18n="proj2_b4"
-										>Visualized model performance using
-										ROC/PR curves and confusion
-										matrices.</span
+										>Plotted error counts and precision–recall curves to compare trade-offs.</span
 									>
 								</li>
 							</ul>
@@ -2324,17 +1978,21 @@
 							>
 								<i class="fa-brands fa-github"></i>
 								<span data-i18n="proj_repo_link"
-									>View Repository on GitHub</span
+									>GitHub</span
 								>
 								<i
 									class="fa-solid fa-arrow-up-right-from-square text-[10px]"
 								></i>
 							</a>
+						<a href="./demos/fraud.html" class="demo-link">
+									<i class="fa-solid fa-play" aria-hidden="true"></i>
+									<span data-i18n="demo_fraud">Compare error costs</span>
+								</a>
 						</div>
 					</article>
 
 					<!-- CARD 4: Blog Platform with Django & DRF -->
-					<article
+					<article id="project-blog"
 						data-categories="backend"
 						class="project-card lab-card card-lift flex flex-col justify-between rounded-2xl p-6"
 					>
@@ -2358,7 +2016,7 @@
 										target="_blank"
 										rel="noopener noreferrer"
 										class="w-8 h-8 rounded-lg bg-[#e9f5ef] dark:bg-[#102420] hover:bg-[#408A71] text-[#285A48] dark:text-[#B0E4CC] hover:text-white flex items-center justify-center transition-colors"
-										aria-label="View Blog Platform with Django &amp; DRF on GitHub"
+										aria-label="View Blog Platform with Django &amp; DRF on GitHub" data-i18n-aria-label="blog_repo"
 									>
 										<i
 											class="fa-brands fa-github text-sm"
@@ -2383,42 +2041,7 @@
 							<p
 								class="text-xs font-mono text-[#285A48] dark:text-[#B0E4CC]/85 mb-4"
 								data-i18n="proj3_sub"
-							>
-								Containerized RESTful Architecture with Async
-								Task Queues
-							</p>
-
-							<!-- Compact Topology Flow -->
-							<div
-								class="mb-4 p-2.5 rounded-xl bg-[#e9f5ef] dark:bg-[#091413] border border-[#285A48]/15 dark:border-[#285A48]/55 flex flex-wrap items-center gap-1.5 font-mono text-[10.5px]"
-								dir="ltr"
-							>
-								<span
-									class="px-2 py-0.5 rounded bg-white dark:bg-[#102420] text-[#091413] dark:text-white"
-									>Nginx</span
-								>
-								<i
-									class="fa-solid fa-arrow-right text-[#408A71] text-[9px]"
-								></i>
-								<span
-									class="px-2 py-0.5 rounded bg-white dark:bg-[#102420] text-[#091413] dark:text-white"
-									>Gunicorn</span
-								>
-								<i
-									class="fa-solid fa-arrow-right text-[#408A71] text-[9px]"
-								></i>
-								<span
-									class="px-2 py-0.5 rounded bg-white dark:bg-[#102420] text-[#285A48] dark:text-[#B0E4CC] font-semibold"
-									>Django/DRF</span
-								>
-								<i
-									class="fa-solid fa-arrow-right text-[#408A71] text-[9px]"
-								></i>
-								<span
-									class="px-2 py-0.5 rounded bg-[#285A48] text-[#B0E4CC] font-medium"
-									>PostgreSQL + Redis/Celery</span
-								>
-							</div>
+							>A publishing API with background jobs</p>
 
 							<ul
 								class="space-y-2.5 text-xs sm:text-[13.5px] text-slate-600 dark:text-slate-300 leading-relaxed mb-6"
@@ -2428,9 +2051,7 @@
 										class="fa-solid fa-check text-[#408A71] dark:text-[#B0E4CC] text-xs mt-1 shrink-0"
 									></i>
 									<span data-i18n="proj3_b1"
-										>Developed a RESTful blog platform using
-										Django and Django REST Framework with
-										API-based data access.</span
+										>Built a blog API with Django REST Framework and PostgreSQL.</span
 									>
 								</li>
 								<li class="flex items-start gap-2">
@@ -2438,10 +2059,7 @@
 										class="fa-solid fa-check text-[#408A71] dark:text-[#B0E4CC] text-xs mt-1 shrink-0"
 									></i>
 									<span data-i18n="proj3_b2"
-										>Containerized the application with
-										Docker Compose, orchestrating
-										PostgreSQL, Redis, Gunicorn, and
-										Nginx.</span
+										>Deployed the API with Docker Compose, Gunicorn and Nginx.</span
 									>
 								</li>
 								<li class="flex items-start gap-2">
@@ -2449,10 +2067,7 @@
 										class="fa-solid fa-check text-[#408A71] dark:text-[#B0E4CC] text-xs mt-1 shrink-0"
 									></i>
 									<span data-i18n="proj3_b3"
-										>Configured Celery and Redis for
-										asynchronous background task execution,
-										enabling non-blocking processing of
-										long-running operations.</span
+										>Used Celery and Redis to run slow tasks in the background so requests can return sooner.</span
 									>
 								</li>
 							</ul>
@@ -2502,12 +2117,16 @@
 							>
 								<i class="fa-brands fa-github"></i>
 								<span data-i18n="proj_repo_link"
-									>View Repository on GitHub</span
+									>GitHub</span
 								>
 								<i
 									class="fa-solid fa-arrow-up-right-from-square text-[10px]"
 								></i>
 							</a>
+						<a href="./demos/blog.html" class="demo-link">
+									<i class="fa-solid fa-play" aria-hidden="true"></i>
+									<span data-i18n="demo_blog">Try the post queue</span>
+								</a>
 						</div>
 					</article>
 				</div>
@@ -2523,14 +2142,12 @@
 							class="text-xs font-mono uppercase tracking-widest text-[#408A71] dark:text-[#B0E4CC] font-semibold"
 							dir="ltr"
 							data-i18n="sec_skills_tag"
-							>03 // ENGINEERING_STACK_MATRIX</span
+							>03 // TECHNICAL_SKILLS</span
 						>
 						<h2
 							class="text-2xl sm:text-3xl font-bold text-[#091413] dark:text-[#f2faf6] mt-1.5"
 							data-i18n="sec_skills_title"
-						>
-							Engineering Stack Matrix
-						</h2>
+						>Technical skills</h2>
 					</div>
 					<p
 						class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-md leading-relaxed"
@@ -2548,9 +2165,9 @@
 				>
 					<!-- L1 -->
 					<div
-						class="p-5 sm:p-6 grid grid-cols-1 md:grid-cols-12 gap-4 items-center hover:bg-[#f4f9f6] dark:hover:bg-[#102420]/50 transition-colors"
+						class="p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-4 items-center hover:bg-[#f4f9f6] dark:hover:bg-[#102420]/50 transition-colors"
 					>
-						<div class="md:col-span-4 flex items-center gap-3.5">
+						<div class="lg:col-span-4 flex items-center gap-3.5">
 							<span
 								class="w-10 h-10 rounded-xl bg-[#e9f5ef] dark:bg-[#102420] border border-[#285A48]/20 dark:border-[#408A71]/35 text-[#285A48] dark:text-[#B0E4CC] font-mono text-xs font-bold flex items-center justify-center shrink-0"
 								dir="ltr"
@@ -2572,7 +2189,7 @@
 							</div>
 						</div>
 						<div
-							class="md:col-span-8 flex flex-wrap gap-2 font-mono text-xs"
+							class="lg:col-span-8 flex flex-wrap gap-2 font-mono text-xs"
 							dir="ltr"
 						>
 							<span
@@ -2594,9 +2211,9 @@
 
 					<!-- L2 -->
 					<div
-						class="p-5 sm:p-6 grid grid-cols-1 md:grid-cols-12 gap-4 items-center hover:bg-[#f4f9f6] dark:hover:bg-[#102420]/50 transition-colors"
+						class="p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-4 items-center hover:bg-[#f4f9f6] dark:hover:bg-[#102420]/50 transition-colors"
 					>
-						<div class="md:col-span-4 flex items-center gap-3.5">
+						<div class="lg:col-span-4 flex items-center gap-3.5">
 							<span
 								class="w-10 h-10 rounded-xl bg-[#e9f5ef] dark:bg-[#102420] border border-[#285A48]/20 dark:border-[#408A71]/35 text-[#285A48] dark:text-[#B0E4CC] font-mono text-xs font-bold flex items-center justify-center shrink-0"
 								dir="ltr"
@@ -2618,7 +2235,7 @@
 							</div>
 						</div>
 						<div
-							class="md:col-span-8 flex flex-wrap gap-2 font-mono text-xs"
+							class="lg:col-span-8 flex flex-wrap gap-2 font-mono text-xs"
 							dir="ltr"
 						>
 							<span
@@ -2658,9 +2275,9 @@
 
 					<!-- L3 -->
 					<div
-						class="p-5 sm:p-6 grid grid-cols-1 md:grid-cols-12 gap-4 items-center hover:bg-[#f4f9f6] dark:hover:bg-[#102420]/50 transition-colors"
+						class="p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-4 items-center hover:bg-[#f4f9f6] dark:hover:bg-[#102420]/50 transition-colors"
 					>
-						<div class="md:col-span-4 flex items-center gap-3.5">
+						<div class="lg:col-span-4 flex items-center gap-3.5">
 							<span
 								class="w-10 h-10 rounded-xl bg-[#e9f5ef] dark:bg-[#102420] border border-[#285A48]/20 dark:border-[#408A71]/35 text-[#285A48] dark:text-[#B0E4CC] font-mono text-xs font-bold flex items-center justify-center shrink-0"
 								dir="ltr"
@@ -2682,7 +2299,7 @@
 							</div>
 						</div>
 						<div
-							class="md:col-span-8 flex flex-wrap gap-2 font-mono text-xs"
+							class="lg:col-span-8 flex flex-wrap gap-2 font-mono text-xs"
 							dir="ltr"
 						>
 							<span
@@ -2718,9 +2335,9 @@
 
 					<!-- L4 -->
 					<div
-						class="p-5 sm:p-6 grid grid-cols-1 md:grid-cols-12 gap-4 items-center hover:bg-[#f4f9f6] dark:hover:bg-[#102420]/50 transition-colors"
+						class="p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-4 items-center hover:bg-[#f4f9f6] dark:hover:bg-[#102420]/50 transition-colors"
 					>
-						<div class="md:col-span-4 flex items-center gap-3.5">
+						<div class="lg:col-span-4 flex items-center gap-3.5">
 							<span
 								class="w-10 h-10 rounded-xl bg-[#e9f5ef] dark:bg-[#102420] border border-[#285A48]/20 dark:border-[#408A71]/35 text-[#285A48] dark:text-[#B0E4CC] font-mono text-xs font-bold flex items-center justify-center shrink-0"
 								dir="ltr"
@@ -2742,7 +2359,7 @@
 							</div>
 						</div>
 						<div
-							class="md:col-span-8 flex flex-wrap gap-2 font-mono text-xs"
+							class="lg:col-span-8 flex flex-wrap gap-2 font-mono text-xs"
 							dir="ltr"
 						>
 							<span
@@ -2855,11 +2472,7 @@
 										<h3
 											class="text-lg sm:text-xl font-bold text-[#091413] dark:text-white break-words"
 											data-i18n="edu_msc_degree"
-										>
-											MSc in Computer Science - Soft
-											Computing and Artificial
-											Intelligence
-										</h3>
+										>MSc in Computer Science (Soft Computing and Artificial Intelligence)</h3>
 										<p
 											class="text-sm sm:text-base font-medium text-[#408A71] dark:text-[#B0E4CC] mt-1"
 											data-i18n="edu_msc_uni"
@@ -2876,7 +2489,7 @@
 											class="fa-solid fa-building-columns text-[#408A71] dark:text-[#B0E4CC]"
 										></i>
 										<span data-i18n="edu_msc_badge"
-											>Graduate Researcher</span
+											>MSc student</span
 										>
 									</span>
 								</div>
@@ -3523,13 +3136,7 @@
 							<p
 								class="text-slate-200 text-xs sm:text-base leading-relaxed max-w-xl"
 								data-i18n="sec_contact_desc"
-							>
-								Whether you are interested in discussing
-								Computer Vision, Medical Imaging,
-								Vision-Language Models, Agentic AI, or backend
-								software engineering, feel free to reach out via
-								email, phone, or LinkedIn.
-							</p>
+							>Contact me about reliable machine learning, anomaly detection, medical imaging, multimodal models or AI engineering.</p>
 						</div>
 
 						<div class="lg:col-span-5 flex flex-col gap-3 min-w-0">
@@ -3552,7 +3159,7 @@
 									type="button"
 									onclick="copyText('mjz589.2018@gmail.com', this)"
 									class="py-3.5 px-4 rounded-2xl bg-[#091413]/80 hover:bg-[#408A71] border border-[#408A71]/50 text-[#B0E4CC] hover:text-white text-xs font-mono font-semibold shrink-0 flex items-center justify-center gap-1.5 transition-all"
-									aria-label="Copy Primary Email Address"
+									aria-label="Copy Primary Email Address" data-i18n-aria-label="copy_personal"
 								>
 									<i
 										data-copy-icon
@@ -3581,7 +3188,7 @@
 									type="button"
 									onclick="copyText('mjavadzare@ut.ac.ir', this)"
 									class="py-3 px-4 rounded-2xl bg-[#091413]/80 hover:bg-[#408A71] border border-[#408A71]/50 text-[#B0E4CC] hover:text-white text-xs font-mono font-semibold shrink-0 flex items-center justify-center gap-1.5 transition-all"
-									aria-label="Copy Academic Email Address"
+									aria-label="Copy Academic Email Address" data-i18n-aria-label="copy_academic"
 								>
 									<i
 										data-copy-icon
@@ -3682,6 +3289,29 @@
          ===================================================================== */
 			const translations = {
 				en: {
+					copy_personal: "Copy Primary Email Address",
+					copy_academic: "Copy Academic Email Address",
+					fraud_repo: "View Credit Card Fraud Detection on GitHub",
+					blog_repo: "View Blog Platform with Django & DRF on GitHub",
+					qwk: "Weighted kappa",
+					sensitivity: "Referral sensitivity",
+					error: "Calibration error",
+					precision: "Precision · 96 cases",
+					recall: "Recall · 96 cases",
+					calls: "Fewer calls · 36 cases",
+					tests: "Automated tests",
+					demo_medical: "Explore predictions",
+					demo_resolve: "Review a CSV fix",
+					demo_agents: "Estimate call savings",
+					demo_fraud: "Compare error costs",
+					demo_blog: "Try the post queue",
+					study_badge: "Manuscript in preparation",
+					study_title: "Knowledge Distillation for Tabular Anomaly Detection",
+					study_desc: "I compared two models on 16 ODDS datasets using 10 random seeds per dataset. Relative to a published baseline, my model improved average precision on 13 datasets and ROC-AUC on 14.",
+					study_ap: "Relative gain in macro AP",
+					study_auc: "Relative gain in macro ROC-AUC",
+					lang_info: "Persian (Native) · English (B2)",
+					academic_info: "University of Tehran · Soft Computing and Artificial Intelligence",
 					skip_main: "Skip to main content",
 					primary_nav_label: "Primary navigation",
 					project_filter_label: "Filter projects by category",
@@ -3708,100 +3338,100 @@
 					hero_badge:
 						"MSc in Computer Science - Soft Computing and Artificial Intelligence @ University of Tehran",
 					hero_name: "Mohammad Javad Zare",
-					hero_subtitle: "AI Researcher & AI Software Engineer",
+					hero_subtitle: "AI Researcher",
 					hero_bio:
-						"I am a Master's student in <strong class='text-[#091413] dark:text-white font-semibold'>Computer Science - Soft Computing and Artificial Intelligence</strong> at the <strong class='text-[#091413] dark:text-white font-semibold'>University of Tehran</strong>. My research and engineering work bridge calibrated deep learning in <strong class='text-[#285A48] dark:text-[#B0E4CC] font-semibold'>Computer Vision &amp; Medical Imaging</strong>, <strong class='text-[#408A71] dark:text-[#B0E4CC] font-semibold'>Vision-Language Models (VLMs)</strong>, and <strong class='text-[#285A48] dark:text-[#B0E4CC] font-semibold'>Agentic AI</strong> with scalable production architectures in Python and Django.",
-					stat_degree_label: "Current Program",
+						"I specialize in <strong>Soft Computing and Artificial Intelligence</strong> at the University of Tehran. My research focuses on making machine learning models more reliable and efficient, from detecting anomalies in tabular data to reducing unnecessary calls to language models. I also build software for medical image analysis and tool-using AI agents.",
+					stat_degree_label: "Current program",
 					stat_degree_val:
-						"MSc Soft Computing & Artificial Intelligence",
+						"Master of Science - CS",
 					stat_focus_label: "Research Focus",
-					stat_focus_val: "Medical AI, CV, VLMs & Agentic AI",
-					stat_stack_label: "Core Stack",
+					stat_focus_val: "Reliable & Efficient ML",
+					stat_stack_label: "Core tools",
 					btn_download_cv: "Download CV (PDF)",
 					btn_view_projects: "Explore Projects",
 					console_calib_title: "CALIBRATION MODE",
 					sec_research_tag: "01 // RESEARCH_DIRECTIONS",
-					sec_research_title: "Research Directions",
+					sec_research_title: "Research Interests",
 					sec_research_desc:
-						"Investigating intelligent visual perception, clinical decision support systems, multimodal representation learning, and autonomous reasoning agents.",
-					res_1_title: "Computer Vision",
+						"How can we make models smaller and faster while keeping their predictions reliable?",
+					res_1_title: "Reliable and Efficient Machine Learning",
 					res_1_desc:
-						"Deep visual representation learning, object detection, semantic segmentation, and robust feature extraction for real-world visual data.",
-					res_2_title: "Medical Imaging",
+						"Measuring the trade-offs between model accuracy, computational cost and reliability as conditions change.",
+					res_2_title: "Anomaly Detection and Knowledge Distillation",
 					res_2_desc:
-						"Automated diagnostic pipelines, retinal image analysis (diabetic retinopathy detection), and reliable deep learning models for healthcare.",
-					res_3_title: "Vision-Language Models",
+						"Studying how compact models learn to identify unusual patterns in tabular data.",
+					res_3_title: "Computer Vision and Medical Image Analysis",
 					res_3_desc:
-						"Multimodal alignment connecting visual perception with natural language understanding for grounded visual question answering and medical reporting.",
-					res_4_title: "Agentic AI",
+						"Grading diabetic retinopathy from retinal images and checking how well model confidence matches accuracy.",
+					res_4_title: "Multimodal Learning and Vision-Language Models",
 					res_4_desc:
-						"Autonomous AI workflows, multi-step planning, tool-using LLM agents, and collaborative intelligent systems capable of complex problem solving.",
+						"Exploring how models connect visual evidence with text to interpret images and answer questions.",
 					sec_proj_tag: "02 // FEATURED_SYSTEMS",
-					sec_proj_title: "Featured AI Systems & Projects",
-					filter_all: "All Systems",
+					sec_proj_title: "Projects & demos",
+					filter_all: "All projects",
 					filter_med: "Medical AI & CV",
 					filter_agentic: "Agentic AI",
 					filter_ml: "Machine Learning",
 					filter_backend: "Backend & DevOps",
 					proj_status_active: "In Progress",
-					proj_repo_link: "View Repository on GitHub",
-					proj1_badge: "Medical AI · v1.1.0",
+					proj_repo_link: "GitHub",
+					proj1_badge: "Medical AI · Computer Vision",
 					proj1_title: "Medical AI Platform",
 					proj1_sub:
-						"5-Class Diabetic Retinopathy Grading, Calibration & XAI",
-					metric_precision: "Non-Ref Precision",
+						"Five-class diabetic retinopathy grading",
+					metric_precision: "Non-referral precision",
 					proj1_b1:
-						"Built a modular PyTorch platform for 5-class Diabetic Retinopathy grading across 9 controlled ablations (ResNet50, DenseNet121, EfficientNet-B0); best ResNet50 (Focal Loss) achieved 0.898 QWK, 95.6% non-referable precision, and 93.6% referable DR recall.",
+						"Compared nine model configurations. ResNet-50 achieved a quadratic weighted kappa of 0.898 on 733 held-out retinal images.",
 					proj1_b2:
-						"Calibrated the model's confidence scores (using Temperature Scaling), reducing probability error by 8.88% on unseen test scans so uncertain or high-risk cases are automatically flagged for specialist review.",
+						"Flagged 279 of 298 referable cases, with 93.6% sensitivity and 94.7% specificity.",
 					proj1_b3:
-						"Implemented reusable Grad-CAM / Grad-CAM++ counterfactual explainability engines, clinical error auditing reports, and Dockerized deployment with automated tests.",
-					resv_badge: "Clinical AI & Agentic · Open Source",
+						"Reduced expected calibration error by 8.9% with temperature scaling and added Grad-CAM++ heatmaps for error analysis.",
+					resv_badge: "Agentic AI · Open source",
 					resv_title:
-						"Resolve: Evidence-Grounded Support & Clinical Referral Agent",
+						"Resolve: Support Automation & Clinical Referrals",
 					resv_sub:
-						"Neuro-Symbolic Cascade, Token Logprobs & Conformal Risk Control, FHIR R4 Lease/CAS Outbox & Hash-Chained Audit",
+						"Operator-approved fixes and a separate workflow for synthetic referrals",
 					resv_b1:
-						"Built a bounded support-automation agent and a separate synthetic six-language clinical referral workflow (EN/FA/NL/DE/JA/AR with RTL, Unicode code-point citations & symmetric Python/TS Cf anti-bypass hardening), strict TypeScript/Zod/SHA-256 contracts (455 UI keys) and an AST-verified ISO 14971-style hazard register (HAZ-01 to HAZ-12, 29 code controls, 40 verified tests).",
+						"Built an agent that investigates failed CSV uploads and proposes fixes for approval. A separate workflow handles synthetic clinical referrals in six languages.",
 					resv_b2:
-						"Engineered a disjoint-span neuro-symbolic cascade with token-level logprobs, exact 2^G cluster permutation and Split Conformal Risk Control on local Qwen2.5-1.5B: eliminated 5/5 role-swap criticals on c4_v1 (100% safe abstention, 99.1% precision, 83.0% recall +28/-0, neural NLL -78.9%, Split CRC bound 0.0204) and cut challenge_v2 LLM calls 80%, while honestly keeping HTTP runtime zero-model.",
+						"Combined rules and a local language model to extract referral details. Offline tests on 96 cases yielded 99.1% precision and 83.0% recall. On 36 adversarial cases, model calls fell from 30 to 6.",
 					resv_b3:
-						"Implemented pinned FHIR R4 (4.0.1) export, bounded-lease & fencing-token CAS outbox over an LRU-bounded loopback TCP sandbox (25-check drill), per-org SHA-256 hash-chained audit logs with PostgreSQL triggers & browser TS verification, Redis-backed DRF throttling with anti-XFF defense, and a 4-job GitHub Actions DevSecOps suite (400 PG + 11 Node tests, 46 Docker/TLS checks, Ruff SAST, pip-audit, npm audit).",
+						"Added FHIR R4 exports, tamper-evident audit logs and 411 automated tests in GitHub Actions.",
 					agent_badge: "Agentic AI · Ongoing",
 					agent_title: "Reliable AI Agent Execution Framework",
 					agent_sub:
-						"Modular Runtime Validation & Safe Tool-Use Orchestration",
+						"Fewer model calls in multi-step workflows",
 					agent_b1:
-						"Designed a modular Python framework for tool-using LLM agents focused on improving efficiency and reliability across multi-step workflows.",
+						"Tested multi-step agents on refund decisions, support ticket routing and inventory dispatch.",
 					agent_b2:
-						"Implemented automated runtime validation and safety mechanisms to detect uncertain or unexpected inputs and handle edge cases safely.",
+						"Achieved 96.6% task accuracy on 180,000 simulated requests with 36% fewer LLM calls than calling the model on every request.",
 					agent_b3:
-						"Benchmarked across multi-domain agent scenarios and external datasets with automated testing, significantly reducing LLM usage while maintaining high execution reliability.",
-					agent_status: "Private Repository",
+						"After abrupt policy changes, the rate of undetected errors fell by 58% relative to a static baseline.",
+					agent_status: "Research in progress",
 					proj2_badge: "ML Pipeline",
 					proj2_title: "Credit Card Fraud Detection",
 					proj2_sub:
-						"Imbalanced Classification & Threshold Optimization",
+						"Finding rare cases in 56,962 test transactions",
 					proj2_b1:
-						"Developed ML pipelines for credit card fraud detection using feature engineering and classification models.",
+						"LightGBM detected 81 of 98 fraud cases and raised 10 false alarms.",
 					proj2_b2:
-						"Optimized decision thresholds based on precision-recall trade-offs.",
+						"Logistic regression detected 76 cases and raised 26 false alarms.",
 					proj2_b3:
-						"Compared Logistic Regression and LightGBM using F1-score, ROC-AUC, precision, and recall.",
+						"Compared decision thresholds using precision, recall, F1 and ROC-AUC.",
 					proj2_b4:
-						"Visualized model performance using ROC/PR curves and confusion matrices.",
+						"Plotted error counts and precision–recall curves to compare trade-offs.",
 					proj3_badge: "Backend & Docker",
 					proj3_title: "Blog Platform with Django & DRF",
 					proj3_sub:
-						"Containerized RESTful Architecture with Async Task Queues",
+						"A publishing API with background jobs",
 					proj3_b1:
-						"Developed a RESTful blog platform using Django and Django REST Framework with API-based data access.",
+						"Built a blog API with Django REST Framework and PostgreSQL.",
 					proj3_b2:
-						"Containerized the application with Docker Compose, orchestrating PostgreSQL, Redis, Gunicorn, and Nginx.",
+						"Deployed the API with Docker Compose, Gunicorn and Nginx.",
 					proj3_b3:
-						"Configured Celery and Redis for asynchronous background task execution, enabling non-blocking processing of long-running operations.",
-					sec_skills_tag: "03 // ENGINEERING_STACK_MATRIX",
-					sec_skills_title: "Engineering Stack Matrix",
+						"Used Celery and Redis to run slow tasks in the background so requests can return sooner.",
+					sec_skills_tag: "03 // TECHNICAL_SKILLS",
+					sec_skills_title: "Technical skills",
 					sec_skills_desc:
 						"From deep learning experimentation and agentic frameworks to containerized, asynchronous backend systems.",
 					skill_l1: "Core Languages",
@@ -3812,9 +3442,9 @@
 					sec_edu_title: "Education",
 					edu_msc_date: "Oct 2026 – Present",
 					edu_msc_degree:
-						"MSc in Computer Science - Soft Computing and Artificial Intelligence",
+						"MSc in Computer Science (Soft Computing and Artificial Intelligence)",
 					edu_msc_uni: "University of Tehran, Tehran, Iran",
-					edu_msc_badge: "Graduate Researcher",
+					edu_msc_badge: "MSc student",
 					edu_bsc_date: "Oct 2021 – Sep 2025",
 					edu_bsc_degree: "BSc in Computer Science",
 					edu_bsc_uni: "University of Bojnord, Bojnord, Iran",
@@ -3858,7 +3488,7 @@
 					sec_contact_title:
 						"Open for Research Collaborations & AI Opportunities",
 					sec_contact_desc:
-						"Whether you are interested in discussing Computer Vision, Medical Imaging, Vision-Language Models, Agentic AI, or backend software engineering, feel free to reach out via email, phone, or LinkedIn.",
+						"Contact me about reliable machine learning, anomaly detection, medical imaging, multimodal models or AI engineering.",
 					btn_copy: "Copy",
 					btn_call: "Call",
 					footer_copy:
@@ -3867,6 +3497,29 @@
 					toast_copied: "Email copied to clipboard!",
 				},
 				fa: {
+					copy_personal: "کپی ایمیل شخصی",
+					copy_academic: "کپی ایمیل دانشگاهی",
+					fraud_repo: "مشاهدهٔ پروژهٔ تشخیص تقلب در گیت‌هاب",
+					blog_repo: "مشاهدهٔ پروژهٔ وبلاگ در گیت‌هاب",
+					qwk: "کاپای وزن‌دار",
+					sensitivity: "حساسیت تشخیص موارد ارجاع",
+					error: "خطای کالیبراسیون",
+					precision: "دقت پیش‌بینی مثبت در ۹۶ مورد",
+					recall: "بازیابی در ۹۶ مورد",
+					calls: "کاهش فراخوانی در ۳۶ مورد",
+					tests: "آزمون خودکار",
+					demo_medical: "بررسی پیش‌بینی‌ها",
+					demo_resolve: "بررسی اصلاح فایل CSV",
+					demo_agents: "برآورد کاهش فراخوانی‌ها",
+					demo_fraud: "مقایسهٔ هزینهٔ خطاها",
+					demo_blog: "آزمایش صف انتشار",
+					study_badge: "مقاله در حال آماده‌سازی",
+					study_title: "تقطیر دانش برای تشخیص ناهنجاری در داده‌های جدولی",
+					study_desc: "دو مدل را روی ۱۶ مجموعه‌دادهٔ ODDS با ۱۰ بذر تصادفی در هر مجموعه مقایسه کردم. در مقایسه با مدل پایهٔ منتشرشده، معیار AP در ۱۳ مجموعه و ROC-AUC در ۱۴ مجموعه بهبود یافت.",
+					study_ap: "بهبود نسبی میانگین AP",
+					study_auc: "بهبود نسبی میانگین ROC-AUC",
+					lang_info: "فارسی (زبان مادری) · انگلیسی (B2)",
+					academic_info: "دانشگاه تهران · محاسبات نرم و هوش مصنوعی",
 					skip_main: "رفتن به محتوای اصلی",
 					primary_nav_label: "ناوبری اصلی",
 					project_filter_label: "فیلتر پروژه‌ها بر اساس دسته‌بندی",
@@ -3891,105 +3544,105 @@
 					nav_contact: "تماس",
 					nav_cv_btn: "رزومه (PDF)",
 					hero_badge:
-						"کارشناسی ارشد علوم کامپیوتر - گرایش محاسبات نرم و هوش مصنوعی @ دانشگاه تهران",
+						"کارشناسی ارشد علوم کامپیوتر، گرایش محاسبات نرم و هوش مصنوعی در دانشگاه تهران",
 					hero_name: "محمدجواد زارع",
 					hero_subtitle:
-						"پژوهشگر هوش مصنوعی و مهندس نرم‌افزار هوش مصنوعی",
+						"پژوهشگر هوش مصنوعی",
 					hero_bio:
-						"دانشجوی <strong class='text-[#091413] dark:text-white font-semibold'>کارشناسی ارشد علوم کامپیوتر - گرایش محاسبات نرم و هوش مصنوعی</strong> در <strong class='text-[#091413] dark:text-white font-semibold'>دانشگاه تهران</strong> و فارغ‌التحصیل کارشناسی علوم کامپیوتر از <strong class='text-[#091413] dark:text-white font-semibold'>دانشگاه بجنورد</strong> هستم. تمرکز پژوهشی و مهندسی من بر تلاقی یادگیری عمیق کالیبره‌شده در <strong class='text-[#285A48] dark:text-[#B0E4CC] font-semibold'>بینایی ماشین و تصویربرداری پزشکی</strong>، <strong class='text-[#408A71] dark:text-[#B0E4CC] font-semibold'>مدل‌های بینایی-زبان (VLMs)</strong> و <strong class='text-[#285A48] dark:text-[#B0E4CC] font-semibold'>هوش مصنوعی عاملی (Agentic AI)</strong> به همراه معماری‌های عملیاتی در پایتون و جنگو است.",
-					stat_degree_label: "مقطع فعلی",
+						"دانشجوی گرایش <strong>محاسبات نرم و هوش مصنوعی</strong> دانشگاه تهران هستم. روی افزایش قابلیت اعتماد و کارایی مدل‌های یادگیری ماشین کار می‌کنم، از تشخیص ناهنجاری در داده‌های جدولی تا کاهش فراخوانی‌های غیرضروری مدل‌های زبانی. برای تحلیل تصاویر پزشکی و عامل‌های هوش مصنوعی هم نرم‌افزار می‌سازم.",
+					stat_degree_label: "مقطع تحصیلی",
 					stat_degree_val:
-						"ارشد محاسبات نرم و هوش مصنوعی - دانشگاه تهران",
+						"کارشناسی ارشد علوم کامپیوتر",
 					stat_focus_label: "تمرکز پژوهشی",
-					stat_focus_val: "هوش مصنوعی پزشکی، CV و VLM",
-					stat_stack_label: "تکنولوژی‌های اصلی",
+					stat_focus_val: "یادگیری ماشین قابل‌اعتماد و کارآمد",
+					stat_stack_label: "ابزارهای اصلی",
 					btn_download_cv: "دانلود رزومه (PDF)",
 					btn_view_projects: "مشاهده پروژه‌ها",
 					console_calib_title: "حالت کالیبراسیون",
 					sec_research_tag: "01 // حوزه‌های پژوهشی",
-					sec_research_title: "علاقه‌مندی‌های پژوهشی",
+					sec_research_title: "علایق پژوهشی",
 					sec_research_desc:
-						"پژوهش بر روی ادراک بصری هوشمند، سیستم‌های پشتیبان تصمیم‌گیری بالینی، یادگیری بازنمایی چندوجهی و عامل‌های خودمختار استدلال‌گر.",
-					res_1_title: "بینایی ماشین (Computer Vision)",
+						"چطور می‌توان مدل‌ها را کوچک‌تر و سریع‌تر کرد و همچنان به پیش‌بینی‌هایشان اعتماد داشت؟",
+					res_1_title: "یادگیری ماشین قابل‌اعتماد و کارآمد",
 					res_1_desc:
-						"یادگیری بازنمایی بصری عمیق، تشخیص اشیاء، قطعه‌بندی معنایی و استخراج ویژگی‌های مقاوم برای داده‌های تصویری دنیای واقعی.",
-					res_2_title: "تصویربرداری پزشکی (Medical Imaging)",
+						"بررسی رابطهٔ دقت، هزینهٔ محاسبات و قابلیت اعتماد مدل‌ها در شرایط متغیر.",
+					res_2_title: "تشخیص ناهنجاری و تقطیر دانش",
 					res_2_desc:
-						"پایپ‌لاین‌های تشخیص خودکار، تحلیل تصاویر شبکیه چشم (تشخیص رتینوپاتی دیابتی) و مدل‌های یادگیری عمیق قابل اعتماد در سلامت.",
-					res_3_title: "مدل‌های بینایی-زبان (VLMs)",
+						"بررسی توانایی مدل‌های کوچک در یادگیری و شناسایی الگوهای غیرعادی در داده‌های جدولی.",
+					res_3_title: "بینایی ماشین و تحلیل تصاویر پزشکی",
 					res_3_desc:
-						"هم‌ترازی چندوجهی میان ادراک بصری و پردازش زبان طبیعی برای پاسخگویی بصری و گزارش‌دهی هوشمند پزشکی.",
-					res_4_title: "هوش مصنوعی عاملی (Agentic AI)",
+						"درجه‌بندی رتینوپاتی دیابتی از روی تصاویر شبکیه و بررسی هم‌خوانی میزان اطمینان مدل با دقت آن.",
+					res_4_title: "یادگیری چندوجهی و مدل‌های بینایی و زبان",
 					res_4_desc:
-						"گردش‌کارهای خودمختار هوش مصنوعی، برنامه‌ریزی چندمرحله‌ای، عامل‌های مجهز به ابزار و سیستم‌های هوشمند مشارکتی.",
+						"مطالعهٔ نحوهٔ ارتباط داده‌های تصویری و متن برای تفسیر تصاویر و پاسخ به پرسش‌ها.",
 					sec_proj_tag: "02 // سیستم‌ها و پروژه‌های شاخص",
-					sec_proj_title: "سیستم‌ها و پروژه‌های برگزیده",
-					filter_all: "همه سیستم‌ها",
+					sec_proj_title: "پروژه‌ها و دموها",
+					filter_all: "همهٔ پروژه‌ها",
 					filter_med: "هوش مصنوعی پزشکی و CV",
 					filter_agentic: "هوش مصنوعی عاملی",
 					filter_ml: "یادگیری ماشین",
 					filter_backend: "بک‌اند و دوآپس",
 					proj_status_active: "در حال گذراندن",
-					proj_repo_link: "مشاهده سورس پروژه در گیت‌هاب",
-					proj1_badge: "هوش مصنوعی پزشکی · v1.1.0",
+					proj_repo_link: "گیت‌هاب",
+					proj1_badge: "هوش مصنوعی پزشکی · بینایی ماشین",
 					proj1_title:
 						"پلتفرم هوش مصنوعی پزشکی (Medical AI Platform)",
 					proj1_sub:
-						"درجه‌بندی ۵کلاسه رتینوپاتی دیابتی، کالیبراسیون و XAI",
-					metric_precision: "Precision غیرارجاعی",
+						"درجه‌بندی رتینوپاتی دیابتی در پنج سطح",
+					metric_precision: "دقت پیش‌بینی عدم ارجاع",
 					proj1_b1:
-						"توسعه پلتفرم ماژولار PyTorch برای درجه‌بندی ۵کلاسه رتینوپاتی دیابتی در ۹ آزمایش کنترل‌شده (ResNet50، DenseNet121، EfficientNet-B0)؛ بهترین مدل ResNet50 (Focal Loss) به امتیاز QWK برابر ۰.۸۹۸، دقت ۹۵.۶٪ در موارد غیرارجاعی و Recall برابر ۹۳.۶٪ در موارد ارجاعی رسید.",
+						"۹ پیکربندی مدل را مقایسه کردم. مدل ResNet-50 روی ۷۳۳ تصویر آزمون به کاپای وزن‌دار درجه‌دو ۰٫۸۹۸ رسید.",
 					proj1_b2:
-						"تنظیم دقیق (کالیبراسیون) درصد اطمینان پیش‌بینی‌های مدل با Temperature Scaling و کاهش ۸.۸۸٪ خطای برآورد احتمال روی تصاویر تست دیده‌نشده، تا موارد مشکوک یا پرریسک به‌صورت خودکار برای بررسی پزشک متخصص ارجاع داده شوند.",
+						"مدل ۲۷۹ مورد از ۲۹۸ مورد نیازمند ارجاع را شناسایی کرد و به حساسیت ۹۳٫۶٪ و ویژگی ۹۴٫۷٪ رسید.",
 					proj1_b3:
-						"پیاده‌سازی موتورهای قابل استفاده مجدد Grad-CAM / Grad-CAM++ برای تحلیل خطاهای بالینی و استقرار کانتینری با Docker همراه با تست خودکار.",
-					resv_badge: "هوش مصنوعی بالینی و عاملی · متن‌باز",
+						"با تنظیم دما، خطای مورد انتظار کالیبراسیون را ۸٫۹٪ کاهش دادم و برای تحلیل خطا، نقشه‌های حرارتی Grad-CAM++ را اضافه کردم.",
+					resv_badge: "عامل‌های هوش مصنوعی · متن‌باز",
 					resv_title:
-						"Resolve: عامل پشتیبان مبتنی بر شواهد و گردش‌کار ارجاع بالینی",
+						"Resolve، خودکارسازی پشتیبانی و ارجاع بالینی",
 					resv_sub:
-						"آبشار عصبی-نمادین، Logprobs و Conformal Risk Control، Outbox مقاوم با Lease/CAS و زنجیره ممیزی SHA-256",
+						"رفع خطا با تأیید کاربر و گردش کار جداگانه برای ارجاع‌های ساختگی",
 					resv_b1:
-						"ساخت عامل اتوماسیون پشتیبانی و گردش‌کار ساختگی ارجاع بالینی در ۶ زبان (فارسی و عربی RTL، ارجاع کدپوینت Unicode و مقاوم‌سازی متقارن Cf در پایتون/تایپ‌اسکریپت)، قراردادهای سخت‌گیرانه TypeScript/Zod/SHA-256 (۴۵۵ کلید UI) و پرونده ایمنی ISO 14971 تاییدشده با AST (HAZ-01 تا HAZ-12، ۲۹ کنترل کد، ۴۰ تست).",
+						"عاملی ساختم که خطای بارگذاری فایل CSV را بررسی می‌کند و راه‌حل را برای تأیید به کاربر پیشنهاد می‌دهد. گردش کار جداگانه‌ای هم برای ارجاع‌های بالینی ساختگی به شش زبان ساختم.",
 					resv_b2:
-						"طراحی آبشار عصبی-نمادین با بازه‌های مجزای بین‌فیلدی، logprobs توکن‌محور، آزمون جایگشتی دقیق 2^G و Split Conformal Risk Control روی Qwen2.5-1.5B محلی: حذف ۵/۵ خطای بحرانی جابه‌جایی نقش روی c4_v1 (امتناع ایمن ۱۰۰٪، دقت ۹۹.۱٪، Recall ۸۳.۰٪ با +۲۸/۰، کاهش ۷۸.۹٪ NLL عصبی و کران Split CRC معادل ۰.۰۲۰۴) و کاهش ۸۰٪ فراخوانی مدل روی challenge_v2، ضمن حفظ صادقانه runtime بدون مدل.",
+						"با ترکیب قواعد و یک مدل زبانی محلی، اطلاعات ارجاع را در ۹۶ نمونه با دقت مثبت ۹۹٫۱٪ و بازیابی ۸۳٪ استخراج کردم. در ۳۶ نمونهٔ چالش‌برانگیز تعداد فراخوانی‌های مدل از ۳۰ به ۶ رسید.",
 					resv_b3:
-						"پیاده‌سازی خروجی FHIR R4 (4.0.1)، آشتی‌دهی دوفازی Outbox با Lease زمان‌دار و Fencing Token CAS روی سندباکس TCP با حافظه کران‌مند LRU (آزمون ۲۵ مرحله‌ای)، زنجیره ممیزی SHA-256 سازمانی با Triggerهای PostgreSQL و راستی‌آزمایی در مرورگر، محدودسازی نرخ DRF مبتنی بر Redis و ضد XFF، و پایپ‌لاین DevSecOps گیت‌هاب با ۴۰۰ تست PostgreSQL، ۱۱ تست Node، ۴۶ چک Docker/TLS، Ruff SAST، pip-audit و npm audit.",
+						"خروجی FHIR R4، ثبت سوابق با قابلیت تشخیص دستکاری و ۴۱۱ آزمون خودکار در GitHub Actions را اضافه کردم.",
 					agent_badge: "هوش مصنوعی عاملی · در حال توسعه",
 					agent_title:
 						"فریم‌ورک اجرای قابل اعتماد عامل‌های هوش مصنوعی",
 					agent_sub:
-						"اعتبارسنجی زمان اجرا و ارکستراسیون ایمن عامل‌های ابزارمحور",
+						"کاهش فراخوانی‌های مدل در فرایندهای چندمرحله‌ای",
 					agent_b1:
-						"طراحی یک چارچوب ماژولار پایتون برای عامل‌های LLM مجهز به ابزار با تمرکز بر بهبود کارایی و قابلیت اطمینان در گردش‌کارهای چندمرحله‌ای.",
+						"عامل‌های چندمرحله‌ای را برای تصمیم‌گیری دربارهٔ بازپرداخت، ارجاع تیکت و ارسال کالا ارزیابی کردم.",
 					agent_b2:
-						"پیاده‌سازی مکانیزم‌های خودکار اعتبارسنجی زمان اجرا و ایمنی جهت شناسایی ورودی‌های نامطمئن یا غیرمنتظره و مدیریت ایمن حالت‌های لبه (Edge Cases).",
+						"در ۱۸۰ هزار درخواست شبیه‌سازی‌شده، دقت انجام وظایف به ۹۶٫۶٪ رسید و نسبت به فراخوانی مدل برای هر درخواست، تعداد فراخوانی‌ها ۳۶٪ کمتر شد.",
 					agent_b3:
-						"ارزیابی و محک‌زنی در سناریوهای چنددامنه‌ای و دیتاست‌های خارجی با تست خودکار، همراه با کاهش چشمگیر مصرف LLM ضمن حفظ پایداری بالای اجرا.",
-					agent_status: "مخزن خصوصی",
+						"پس از تغییر ناگهانی سیاست‌ها، نرخ خطاهای شناسایی‌نشده در مقایسه با روش پایهٔ ثابت ۵۸٪ کاهش یافت.",
+					agent_status: "پژوهش در حال انجام",
 					proj2_badge: "پایپ‌لاین یادگیری ماشین",
 					proj2_title: "تشخیص تقلب در تراکنش‌های کارت اعتباری",
 					proj2_sub:
-						"طبقه‌بندی داده‌های نامتوازن و بهینه‌سازی آستانه تصمیم‌گیری",
+						"تشخیص تقلب در ۵۶٬۹۶۲ تراکنش آزمون",
 					proj2_b1:
-						"توسعه پایپ‌لاین‌های یادگیری ماشین برای تشخیص تقلب با مهندسی ویژگی و مدل‌های طبقه‌بندی.",
+						"مدل LightGBM از ۹۸ مورد تقلب، ۸۱ مورد را پیدا کرد و ۱۰ هشدار اشتباه داد.",
 					proj2_b2:
-						"بهینه‌سازی آستانه تصمیم‌گیری (Decision Thresholds) بر اساس مصالحه دقت و فراخوانی (Precision-Recall).",
+						"رگرسیون لجستیک ۷۶ مورد را پیدا کرد و ۲۶ هشدار اشتباه داد.",
 					proj2_b3:
-						"مقایسه جامع مدل‌های Logistic Regression و LightGBM با معیارهای F1-score، ROC-AUC، Precision و Recall.",
+						"برای مقایسهٔ مدل‌ها و انتخاب آستانه، دقت پیش‌بینی مثبت، بازیابی، F1 و ROC-AUC را بررسی کردم.",
 					proj2_b4:
-						"مصورسازی عملکرد مدل با استفاده از منحنی‌های ROC/PR و ماتریس درهم‌ریختگی (Confusion Matrix).",
+						"برای مقایسهٔ خطاها از ماتریس درهم‌ریختگی و منحنی دقت و بازیابی استفاده کردم.",
 					proj3_badge: "بک‌اند و داکر",
 					proj3_title: "پلتفرم وبلاگ با Django و DRF",
 					proj3_sub:
-						"معماری RESTful کانتینری به همراه صف پردازش ناهمگام",
+						"رابط انتشار نوشته با پردازش پس‌زمینه",
 					proj3_b1:
-						"توسعه پلتفرم وبلاگ مبتنی بر معماری RESTful با استفاده از Django و Django REST Framework.",
+						"با Django REST Framework و PostgreSQL یک API برای وبلاگ ساختم.",
 					proj3_b2:
-						"کانتینرسازی کامل اپلیکیشن با Docker Compose و هماهنگ‌سازی PostgreSQL، Redis، Gunicorn و Nginx.",
+						"برای استقرار برنامه از Docker Compose،‏ Gunicorn و Nginx استفاده کردم.",
 					proj3_b3:
-						"پیکربندی Celery و Redis برای اجرای ناهمگام (Asynchronous) تسک‌های پس‌زمینه و عملیات‌های زمان‌بر.",
-					sec_skills_tag: "03 // ماتریس استک مهندسی",
-					sec_skills_title: "ماتریس مهارت‌ها و تکنولوژی‌ها",
+						"با Celery و Redis کارهای زمان‌بر را در پس‌زمینه اجرا کردم تا کاربر برای تکمیل آن‌ها منتظر نماند.",
+					sec_skills_tag: "۰۳ // مهارت‌ها",
+					sec_skills_title: "مهارت‌های فنی",
 					sec_skills_desc:
 						"از آزمایش‌های یادگیری عمیق و فریم‌ورک‌های عاملی تا سیستم‌های بک‌اند کانتینری و ناهمگام.",
 					skill_l1: "زبان‌های برنامه‌نویسی",
@@ -4000,9 +3653,9 @@
 					sec_edu_title: "تحصیلات آکادمیک",
 					edu_msc_date: "آبان ۱۴۰۵ – اکنون",
 					edu_msc_degree:
-						"کارشناسی ارشد علوم کامپیوتر - گرایش محاسبات نرم و هوش مصنوعی",
+						"کارشناسی ارشد علوم کامپیوتر، گرایش محاسبات نرم و هوش مصنوعی",
 					edu_msc_uni: "دانشگاه تهران، تهران، ایران",
-					edu_msc_badge: "پژوهشگر تحصیلات تکمیلی",
+					edu_msc_badge: "دانشجوی کارشناسی ارشد",
 					edu_bsc_date: "مهر ۱۴۰۰ – شهریور ۱۴۰۴",
 					edu_bsc_degree: "کارشناسی علوم کامپیوتر",
 					edu_bsc_uni: "دانشگاه بجنورد، بجنورد، ایران",
@@ -4045,7 +3698,7 @@
 					sec_contact_title:
 						"آماده همکاری‌های پژوهشی و پروژه‌های هوش مصنوعی",
 					sec_contact_desc:
-						"در صورت تمایل به گفتگو درباره همکاری‌های پژوهشی در زمینه بینایی ماشین، تصویربرداری پزشکی، مدل‌های بینایی-زبان (VLMs)، هوش مصنوعی عاملی و یا مهندسی نرم‌افزار، از طریق ایمیل یا لینکدین با من در ارتباط باشید.",
+						"برای گفتگو دربارهٔ یادگیری ماشین قابل‌اعتماد، تشخیص ناهنجاری، تصویربرداری پزشکی، مدل‌های چندوجهی یا مهندسی هوش مصنوعی با من در تماس باشید.",
 					btn_copy: "کپی",
 					btn_call: "تماس",
 					footer_copy: "© ۱۴۰۵ محمدجواد زارع. تمامی حقوق محفوظ است.",
@@ -4060,12 +3713,11 @@
 			function savePreference(key, value) {
 				try { window.localStorage.setItem(key, value); } catch (error) {}
 			}
-			let currentLang = readPreference("mjz_lang") === "fa" ? "fa" : "en";
+			let currentLang = getTabLanguage();
 
 			function applyLanguage(lang) {
 				lang = translations[lang] ? lang : "en";
 				currentLang = lang;
-				savePreference("mjz_lang", lang);
 
 				const htmlEl = document.documentElement;
 				const toggleText = document.getElementById("langToggleText");
@@ -4084,6 +3736,8 @@
 				}
 
 				const dict = translations[lang];
+				document.title = dict.hero_name + " | " + dict.hero_subtitle;
+
 				document.querySelectorAll("[data-i18n]").forEach((el) => {
 					const key = el.getAttribute("data-i18n");
 					if (dict[key]) el.innerHTML = dict[key];
@@ -4099,6 +3753,7 @@
 
 			function toggleLanguage() {
 				applyLanguage(currentLang === "en" ? "fa" : "en");
+				saveTabLanguage(currentLang);
 			}
 
 			/* =====================================================================
@@ -4107,12 +3762,8 @@
 			function initTheme() {
 				const savedTheme = readPreference("mjz_theme");
 				const htmlEl = document.documentElement;
-				const icon = document.getElementById("themeIcon");
 				const isDark = savedTheme !== "light";
 				htmlEl.classList.toggle("dark", isDark);
-				if (icon) icon.className = isDark
-					? "fa-solid fa-sun text-[#B0E4CC] text-sm"
-					: "fa-solid fa-moon text-[#285A48] text-sm";
 				updateThemeButton(isDark);
 			}
 
@@ -4132,15 +3783,10 @@
 
 			function toggleTheme() {
 				const htmlEl = document.documentElement;
-				const icon = document.getElementById("themeIcon");
 				const isDark = htmlEl.classList.toggle("dark");
 				savePreference("mjz_theme", isDark ? "dark" : "light");
 				updateThemeButton(isDark);
-				if (icon) icon.className = isDark
-					? "fa-solid fa-sun text-[#B0E4CC] text-sm"
-					: "fa-solid fa-moon text-[#285A48] text-sm";
 			}
-
 
 			/* =====================================================================
          3. CALIBRATION MODE TOGGLE (REAL RESNET50 EXPERIMENTAL TELEMETRY)
@@ -4207,7 +3853,7 @@
 					const count = category === "all" ? cards.length : cards.filter((card) =>
 						(card.getAttribute("data-categories") || "").split(/\s+/).includes(category)
 					).length;
-					countEl.textContent = count;
+					countEl.textContent = count.toLocaleString(currentLang);
 				});
 
 				const activeFilter = document.querySelector('.proj-filter-btn[aria-pressed="true"]')?.getAttribute("data-filter") || "all";
@@ -4216,7 +3862,7 @@
 				).length;
 				const status = document.getElementById("projectFilterStatus");
 				if (status) {
-					status.textContent = translations[currentLang].filter_results.replace("{count}", visibleCount);
+					status.textContent = translations[currentLang].filter_results.replace("{count}", visibleCount.toLocaleString(currentLang));
 				}
 			}
 
@@ -4262,7 +3908,7 @@
 					});
 					const status = document.getElementById("projectFilterStatus");
 					if (status) status.textContent = translations[currentLang].filter_results.replace(
-						"{count}", visibleCount
+						"{count}", visibleCount.toLocaleString(currentLang)
 					);
 					requestAnimationFrame(() => {
 						cards.forEach((card) => {
@@ -4277,53 +3923,6 @@
 			/* =====================================================================
          5. MOBILE DRAWER, CLIPBOARD COPY, SCROLLSPY, REVEAL & SPOTLIGHT
          ===================================================================== */
-			function updateMobileMenuButton(isOpen) {
-				const icon = document.getElementById("mobileMenuIcon");
-				const button = document.getElementById("mobileMenuBtn");
-				if (icon) icon.className = isOpen ? "fa-solid fa-xmark text-base" : "fa-solid fa-bars text-sm";
-				if (button) {
-					button.setAttribute("aria-expanded", String(isOpen));
-					button.setAttribute("aria-label", translations[currentLang][isOpen ? "mobile_menu_close" : "mobile_menu_open"]);
-				}
-			}
-
-			function closeMobileMenu() {
-				const menu = document.getElementById("mobileMenu");
-				if (!menu) return;
-				menu.classList.add("hidden");
-				updateMobileMenuButton(false);
-			}
-
-			function toggleMobileMenu() {
-				const menu = document.getElementById("mobileMenu");
-				if (!menu) return;
-				const isOpen = menu.classList.toggle("hidden") === false;
-				updateMobileMenuButton(isOpen);
-			}
-
-			document.addEventListener("keydown", (e) => {
-				if (e.key !== "Escape") return;
-				const wasOpen = document.getElementById("mobileMenuBtn")?.getAttribute("aria-expanded") === "true";
-				closeMobileMenu();
-				if (wasOpen) document.getElementById("mobileMenuBtn")?.focus();
-			});
-			window.addEventListener("resize", () => {
-				if (window.innerWidth >= 1024) closeMobileMenu();
-			}, { passive: true });
-
-			document.addEventListener("click", (e) => {
-				const header = document.getElementById("siteHeader");
-				const menu = document.getElementById("mobileMenu");
-				if (
-					menu &&
-					!menu.classList.contains("hidden") &&
-					header &&
-					!header.contains(e.target)
-				) {
-					closeMobileMenu();
-				}
-			});
-
 			let toastTimeout = null;
 			async function copyText(textToCopy, triggerBtn) {
 				let copied = false;
@@ -4380,7 +3979,6 @@
 				return copied;
 			}
 
-
 			function scrollToTop() {
 				const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 				window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
@@ -4406,11 +4004,13 @@
 						? Math.min(100, (scrollTop / docHeight) * 100)
 						: 0;
 
+				updateActiveSection(docHeight > 0 && scrollTop >= docHeight - 2);
 				const bar = document.getElementById("readingProgressBar");
 				if (bar) bar.style.width = `${progress}%`;
 
 				const backToTop = document.getElementById("floatingBackToTop");
 				if (backToTop) {
+					backToTop.tabIndex = scrollTop > 400 ? 0 : -1;
 					if (scrollTop > 400) {
 						backToTop.classList.remove(
 							"opacity-0",
@@ -4427,33 +4027,20 @@
 				}
 			}
 
-			function initScrollSpy() {
-				const sections = document.querySelectorAll("main section[id]");
-				const navLinks = document.querySelectorAll(
-					"#desktopNav .nav-link"
-				);
-				if (!sections.length || !navLinks.length) return;
-
-				const setActive = (id) => {
-					navLinks.forEach((link) => {
-						link.classList.toggle(
-							"active",
-							link.getAttribute("data-section") === id
-						);
-					});
-				};
-
-				if ("IntersectionObserver" in window) {
-					const observer = new IntersectionObserver(
-						(entries) => {
-							entries.forEach((entry) => {
-								if (entry.isIntersecting)
-									setActive(entry.target.id);
-							});
-						},
-						{ rootMargin: "-25% 0px -60% 0px", threshold: 0.05 }
-					);
-					sections.forEach((sec) => observer.observe(sec));
+			const sections = [...document.querySelectorAll("main section[id]")];
+			const navLinks = [...document.querySelectorAll('#desktopNav .nav-link, #mobileMenu a[href^="#"]')];
+			let activeSection;
+			function updateActiveSection(atEnd) {
+				const marker = Math.max(125, window.innerHeight * 0.28);
+				const target = atEnd ? sections.at(-1) :
+					sections.filter(section => section.getBoundingClientRect().top <= marker).at(-1);
+				if (!target || target.id === activeSection) return;
+				activeSection = target.id;
+				for (const link of navLinks) {
+					const active = link.hash === "#" + activeSection;
+					link.classList.toggle("active", active);
+					if (active) link.setAttribute("aria-current", "location");
+					else link.removeAttribute("aria-current");
 				}
 			}
 
@@ -4479,7 +4066,7 @@
 							}
 						});
 					},
-					{ threshold: 0.08, rootMargin: "0px 0px -36px 0px" }
+					{ threshold: 0, rootMargin: "0px 0px -36px 0px" }
 				);
 				revealEls.forEach((el) => obs.observe(el));
 			}
@@ -4682,13 +4269,19 @@
 				refreshGraph();
 			}
 
-
+			window.addEventListener("pageshow", event => {
+				if (event.persisted) {
+					initTheme();
+					applyLanguage(getTabLanguage());
+					scheduleScrollUI();
+				}
+			});
 			document.addEventListener("DOMContentLoaded", () => {
 				initTheme();
 				applyLanguage(currentLang);
 				updateProjectCounts();
 				initNeuralCanvas();
-				initScrollSpy();
+				window.addEventListener("resize", scheduleScrollUI, { passive:true });
 				initScrollReveal();
 				initCardSpotlights();
 				handleScrollUI();

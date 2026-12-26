@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en" dir="ltr" class="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AI agent efficiency | Mohammad Javad Zare</title>
+  <meta name="description" content="Estimate model calls for a workload using the rounded results of 180,000 simulated requests across three domains.">
+  <link rel="stylesheet" href="../styles/utilities.css">
+  <link rel="stylesheet" href="../styles/navigation.css">
+  <!-- Soft, Rounded & Modern Typography: Outfit, Plus Jakarta Sans, DM Mono, Vazirmatn & Shabnam -->
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Vazirmatn:wght@300;400;500;600;700&display=swap"
+			rel="stylesheet"
+		/>
+		<link
+			href="https://cdn.jsdelivr.net/gh/rastikerdar/shabnam-font@v5.0.1/dist/font-face.css"
+			rel="stylesheet"
+			type="text/css"
+		/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script>
+    try {
+      document.documentElement.classList.toggle("dark",localStorage.getItem("mjz_theme")!=="light");
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="demo.css">
+  <script defer src="common.js"></script>
+  <script defer src="agents.js"></script>
+</head>
+<body>
+<div class="contours" aria-hidden="true"></div>
+<header
+			id="siteHeader"
+			class="sticky top-0 z-40 w-full border-b border-[#285A48]/15 dark:border-[#285A48]/45 bg-[#f4f9f6]/85 dark:bg-[#091413]/85 glass-surface transition-colors duration-300"
+		 data-demo><a href="../index.html">Mohammad Javad Zare</a></header>
+<script src="../styles/navigation.js"></script>
+<main class="wrap">
+  <a class="back" href="../index.html#project-agents"><span data-fa="→ بازگشت به پروژه‌ها">← Back to projects</span></a>
+  <div class="intro"><div>
+    <div class="label"><span data-fa="دموی تعاملی  /  ۲">Interactive demo  /  02</span></div>
+    <h1><span data-fa="کارایی عامل‌های هوش مصنوعی">AI agent efficiency</span></h1>
+    <p><span data-fa="با جابه‌جا کردن نوار، میزان کاهش فراخوانی مدل را تخمین بزنید. این نرخ‌ها از شبیه‌سازی ۱۸۰ هزار درخواست در سه حوزه به دست آمده‌اند.">Move the slider to estimate how many model calls you could avoid. The rates come from 180,000 simulated requests in three domains.</span></p>
+  </div>
+    <div class="readout"><strong id="liveValue"></strong><span id="liveLabel"></span></div>
+  </div>
+  <noscript>Enable JavaScript to interact with this demo. برای اجرای دمو جاوااسکریپت را فعال کنید.</noscript>
+<div class="metrics">
+    <div class="metric"><strong>36%</strong><span data-fa="کاهش فراخوانی مدل">Fewer model calls</span></div>
+    <div class="metric"><strong>96.6%</strong><span data-fa="دقت انجام وظایف">Task accuracy</span></div>
+    <div class="metric"><strong>58%</strong><span data-fa="کاهش خطاهای پنهان پس از تغییر قواعد">Fewer undetected errors after a rule change</span></div>
+  </div>
+  <div class="grid">
+    <section class="panel">
+      <h2><span data-fa="فراخوانی‌های مدل">Model calls</span></h2>
+      <div class="row"><label for="requests"><span data-fa="درخواست‌های شبیه‌سازی‌شده">Simulated requests</span></label><output id="volume" for="requests"></output></div>
+      <input dir="ltr" type="range" min="1000" max="180000" step="1000" value="50000" id="requests">
+      <div>
+        <div class="row"><span data-fa="یک فراخوانی به ازای هر درخواست">One call per request</span><output id="baseline"></output></div>
+        <div class="track base"><i style="width:100%"></i></div>
+        <div class="row"><span data-fa="چارچوب اجرای عامل">Agent framework</span><output id="reduced"></output></div>
+        <div class="track"><i style="width:64%"></i></div>
+      </div>
+      <div class="note" aria-live="polite"><strong id="saved" class="number"></strong><span data-fa="برآورد فراخوانی‌های حذف‌شده">Estimated calls avoided</span></div><p class="hint"><span data-fa="مبنای محاسبه، یک فراخوانی برای هر درخواست و کاهش ۳۶ درصدی آن است. واحد این تخمین، تعداد فراخوانی مدل است.">This estimate assumes one call per request before the 36% reduction. The unit is model calls.</span></p>
+    </section>
+    <section class="panel">
+      <h2><span data-fa="وقتی قواعد تغییر می‌کنند">When rules change</span></h2>
+      <p><span data-fa="برآورد کنید پس از تغییر ناگهانی سیاست، در مقایسه با یک روش ثابت چند خطا ممکن است شناسایی نشوند.">Explore how many errors might go undetected after an abrupt policy change, relative to a static baseline.</span></p>
+      <label for="errors"><span data-fa="خطاهای شناسایی‌نشده در روش ثابت">Undetected errors in the static baseline</span></label>
+      <input id="errors" type="text" inputmode="numeric" aria-describedby="errorHint" maxlength="12" value="100">
+      <p class="hint" id="errorHint"></p>
+      <div class="note" aria-live="polite"><strong id="remaining" class="number"></strong><span data-fa="برآورد خطاهای شناسایی‌نشده با چارچوب جدید">Estimated undetected errors with the framework</span></div>
+      <p class="hint divider"><span data-fa="این تخمین‌ها مبتنی بر نتایج تجمیعی بازپرداخت، ارجاع تیکت و ارسال کالا هستند. اینجا مدلی اجرا نمی‌شود.">These projections use aggregate benchmarks for refunds, ticket routing and inventory dispatch. No model runs here.</span></p>
+    </section>
+  </div>
+  <footer><nav><a href="resolve.html"><span data-fa="Resolve">Resolve</span></a><a href="agents.html" aria-current="page"><span data-fa="عامل‌های هوش مصنوعی">AI agents</span></a><a href="medical.html"><span data-fa="هوش مصنوعی پزشکی">Medical AI</span></a><a href="fraud.html"><span data-fa="کشف تقلب">Fraud detection</span></a><a href="blog.html"><span data-fa="وبلاگ">Blog API</span></a></nav><small><span data-fa="پژوهش در حال انجام">Research in progress</span></small></footer>
+</main>
+</body>
+</html>

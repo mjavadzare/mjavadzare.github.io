@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en" dir="ltr" class="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Diabetic retinopathy grading | Mohammad Javad Zare</title>
+  <meta name="description" content="Explore ResNet-50 predictions on 733 test images. Compare five severity grades or group the results by referral status.">
+  <link rel="stylesheet" href="../styles/utilities.css">
+  <link rel="stylesheet" href="../styles/navigation.css">
+  <!-- Soft, Rounded & Modern Typography: Outfit, Plus Jakarta Sans, DM Mono, Vazirmatn & Shabnam -->
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Vazirmatn:wght@300;400;500;600;700&display=swap"
+			rel="stylesheet"
+		/>
+		<link
+			href="https://cdn.jsdelivr.net/gh/rastikerdar/shabnam-font@v5.0.1/dist/font-face.css"
+			rel="stylesheet"
+			type="text/css"
+		/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script>
+    try {
+      document.documentElement.classList.toggle("dark",localStorage.getItem("mjz_theme")!=="light");
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="demo.css">
+  <script defer src="common.js"></script>
+  <script defer src="medical.js"></script>
+</head>
+<body>
+<div class="contours" aria-hidden="true"></div>
+<header
+			id="siteHeader"
+			class="sticky top-0 z-40 w-full border-b border-[#285A48]/15 dark:border-[#285A48]/45 bg-[#f4f9f6]/85 dark:bg-[#091413]/85 glass-surface transition-colors duration-300"
+		 data-demo><a href="../index.html">Mohammad Javad Zare</a></header>
+<script src="../styles/navigation.js"></script>
+<main class="wrap">
+  <a class="back" href="../index.html#project-medical"><span data-fa="→ بازگشت به پروژه‌ها">← Back to projects</span></a>
+  <div class="intro"><div>
+    <div class="label"><span data-fa="دموی تعاملی  /  ۳">Interactive demo  /  03</span></div>
+    <h1><span data-fa="درجه‌بندی رتینوپاتی دیابتی">Diabetic retinopathy grading</span></h1>
+    <p><span data-fa="پیش‌بینی مدل ResNet-50 برای ۷۳۳ تصویر شبکیه چقدر با برچسب‌های آزمون همخوان بود؟ یک خانه را انتخاب کنید تا موارد درست و اشتباه را ببینید.">How often did ResNet-50 agree with the labels on 733 retinal images? Select a cell to see which cases it got right or confused.</span></p>
+  </div>
+    <div class="readout"><strong id="liveValue"></strong><span id="liveLabel"></span></div>
+  </div>
+  <noscript>Enable JavaScript to interact with this demo. برای اجرای دمو جاوااسکریپت را فعال کنید.</noscript>
+<div class="metrics">
+    <div class="metric"><strong>0.898</strong><span data-fa="کاپای وزن‌دار درجه‌دو">Quadratic weighted kappa</span></div>
+    <div class="metric"><strong>93.6%</strong><span data-fa="حساسیت">Sensitivity</span></div>
+    <div class="metric"><strong>94.7%</strong><span data-fa="ویژگی">Specificity</span></div>
+  </div>
+  <div class="grid">
+    <section class="panel">
+      <h2><span data-fa="پیش‌بینی در برابر برچسب واقعی">Predictions vs. labels</span></h2>
+      <div class="tabs"><button id="grade"><span data-fa="پنج سطح">Five grades</span></button><button id="referral"><span data-fa="وضعیت ارجاع">Referral status</span></button></div>
+      <p class="hint"><span data-fa="هر سطر یک گروه واقعی و هر ستون پیش‌بینی مدل است. خانه‌های روی قطر، پیش‌بینی‌های درست‌اند.">Rows are actual labels. Columns are model predictions. The diagonal shows correct predictions.</span></p>
+      <div class="matrix" id="matrix"></div>
+      <div aria-live="polite" id="selection" class="note"></div>
+    </section>
+    <section class="panel">
+      <h2><span data-fa="میزان اطمینان مدل">Model confidence</span></h2>
+      <p><span data-fa="اگر اطمینان مدل به‌خوبی تنظیم شده باشد، از هر ۱۰۰ پیش‌بینی با اطمینان ۸۰ درصد، حدود ۸۰ پیش‌بینی درست است. خطای کمتر بهتر است.">A well-calibrated model is correct about 80% of the time when it reports 80% confidence. Lower calibration error is better.</span></p>
+      <div class="tabs"><button id="raw"><span data-fa="خام">Raw</span></button><button id="scaled"><span data-fa="کالیبره">Calibrated</span></button></div>
+      <div aria-live="polite"><strong class="number" dir="ltr" id="ece"></strong><span data-fa="خطای مورد انتظار کالیبراسیون">Expected calibration error</span><div class="track"><i id="confidenceBar"></i></div></div>
+      <p class="hint"><span data-fa="تنظیم دما خطا را ۸٫۹٪ کاهش داد و سطح پیش‌بینی‌شده تغییر نکرد. این داده‌ها فقط نتایج آزمون هستند.">Temperature scaling reduced this error by 8.9%. Predicted grades stayed the same. These are test results only.</span></p>
+      <h3 class="divider"><span data-fa="راهنمای نتایج">Reading the results</span></h3><p class="hint"><span data-fa="کاپا میزان توافق بین پنج سطح را می‌سنجد. حساسیت و ویژگی برای دو گروه محاسبه شده‌اند. در این آزمون، سطح‌های ۲ تا ۴ در گروه نیازمند ارجاع قرار دارند.">DR means diabetic retinopathy. Mod. means moderate and PDR means proliferative DR. Kappa measures agreement across five grades. Sensitivity and specificity use two groups. For this test, grades 2 to 4 count as referable.</span></p>
+    </section>
+  </div>
+  <footer><nav><a href="resolve.html"><span data-fa="Resolve">Resolve</span></a><a href="agents.html"><span data-fa="عامل‌های هوش مصنوعی">AI agents</span></a><a href="medical.html" aria-current="page"><span data-fa="هوش مصنوعی پزشکی">Medical AI</span></a><a href="fraud.html"><span data-fa="کشف تقلب">Fraud detection</span></a><a href="blog.html"><span data-fa="وبلاگ">Blog API</span></a></nav><a href="https://github.com/mjavadzare/medical-ai-platform" target="_blank" rel="noopener noreferrer">GitHub ↗</a></footer>
+</main>
+</body>
+</html>
