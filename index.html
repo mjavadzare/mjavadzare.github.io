@@ -473,8 +473,8 @@
 				#siteHeader #langToggleBtn { padding-inline:8px; }
 			}
 
-			[dir=rtl] #projects :is(.grid-cols-2 [dir=ltr], [data-i18n^=sec_]) { text-align:right; }
-			[dir=rtl] :is(#research,#projects) [data-i18n^=sec_] { direction: rtl; }
+			[dir=rtl] #projects .grid-cols-2 [dir=ltr], [dir=rtl] [data-i18n^="sec_"][data-i18n$="_tag"] { text-align:right; }
+			[dir=rtl] [data-i18n^="sec_"][data-i18n$="_tag"] { direction: rtl; }
 			#siteHeader .nav-link {font-size:13px}
 			@media(max-width:639px) {
 				#siteHeader [data-i18n="nav_name"]{font-size:13px}
@@ -630,7 +630,6 @@
 						>
 							<a
 								href="./Mohammad-Javad-Zare-CV.pdf"
-								target="_blank"
 								download
 								class="group w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-[#408A71] hover:bg-[#285A48] text-white font-semibold text-sm shadow-lg shadow-[#285A48]/25 transition-all"
 							>
@@ -1842,7 +1841,7 @@
 									class="fa-solid fa-lock text-[11px] text-[#408A71]"
 								></i>
 								<span data-i18n="agent_status"
-									>Research in progress</span
+									>Research in progress · Code to be released with manuscript</span
 								>
 							</div>
 						<a href="./demos/agents.html" class="demo-link">
@@ -2611,6 +2610,41 @@
 						</div>
 					</div>
 				</div>
+
+				<!-- Honors & Achievements -->
+				<div class="lab-card corner-brackets rounded-2xl p-6 sm:p-8">
+					<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+						<div class="flex items-start gap-4 min-w-0">
+							<div
+								class="w-12 h-12 rounded-2xl bg-[#408A71]/15 dark:bg-[#285A48]/45 border border-[#408A71]/30 text-[#285A48] dark:text-[#B0E4CC] flex items-center justify-center text-xl shrink-0 mt-0.5"
+							>
+								<i class="fa-solid fa-trophy" aria-hidden="true"></i>
+							</div>
+							<div class="min-w-0 space-y-1">
+								<h3
+									class="text-lg sm:text-xl font-bold text-[#091413] dark:text-white"
+									data-i18n="honor_title"
+								>
+									Honors &amp; Achievements
+								</h3>
+								<p
+									class="text-sm sm:text-[15px] text-slate-600 dark:text-slate-300 leading-relaxed"
+									data-i18n="honor_desc"
+								>
+									Ranked <strong>74th nationwide (top 3%)</strong> in Iran’s 2026 MSc Computer Science entrance exam.
+								</p>
+							</div>
+						</div>
+						<div class="md:text-right shrink-0">
+							<span
+								class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-[#e9f5ef] dark:bg-[#102420] border border-[#408A71]/30 text-[#285A48] dark:text-[#B0E4CC] text-xs font-mono font-semibold"
+								data-i18n="honor_badge"
+							>
+								74th · Top 3%
+							</span>
+						</div>
+					</div>
+				</div>
 			</section>
 
 			<!-- ================= 05 & 06. VOLUNTEERING & CERTIFICATIONS (#certifications) ================= -->
@@ -2753,6 +2787,7 @@
 						<span
 							class="font-mono text-xs text-slate-400 dark:text-[#88a99b]"
 							dir="ltr"
+							data-i18n="cert_count_badge"
 							>8 CREDENTIALS</span
 						>
 					</div>
@@ -2777,12 +2812,12 @@
 										class="fa-solid fa-robot text-[#408A71] dark:text-[#B0E4CC]"
 									></i>
 								</div>
-								<h4
+								<h3
 									class="font-bold text-[#091413] dark:text-white text-sm sm:text-[15px]"
 									data-i18n="cert_1_title"
 								>
 									Agentic AI
-								</h4>
+								</h3>
 							</div>
 							<div
 								class="mt-4 pt-3 border-t border-[#285A48]/15 dark:border-[#285A48]/45 flex items-center justify-between text-xs"
@@ -2794,7 +2829,7 @@
 								>
 								<span
 									class="text-[#408A71] dark:text-[#B0E4CC] font-mono text-[11px]"
-									data-i18n="proj_status_active"
+									data-i18n="cert_status_active"
 									>In Progress</span
 								>
 							</div>
@@ -2818,12 +2853,12 @@
 										class="fa-solid fa-chart-pie text-[#408A71] dark:text-[#B0E4CC]"
 									></i>
 								</div>
-								<h4
+								<h3
 									class="font-bold text-[#091413] dark:text-white group-hover:text-[#408A71] dark:group-hover:text-[#B0E4CC] transition-colors text-sm sm:text-[15px]"
 									data-i18n="cert_2_title"
 								>
 									Data Analysis and Preparation with Python
-								</h4>
+								</h3>
 							</div>
 							<div
 								class="mt-4 pt-3 border-t border-[#285A48]/15 dark:border-[#285A48]/45 flex items-center justify-between text-xs"
@@ -2862,12 +2897,12 @@
 										class="fa-solid fa-network-wired text-[#408A71] dark:text-[#B0E4CC]"
 									></i>
 								</div>
-								<h4
+								<h3
 									class="font-bold text-[#091413] dark:text-white group-hover:text-[#408A71] dark:group-hover:text-[#B0E4CC] transition-colors text-sm sm:text-[15px]"
 									data-i18n="cert_3_title"
 								>
 									Fundamentals of Deep Learning
-								</h4>
+								</h3>
 							</div>
 							<div
 								class="mt-4 pt-3 border-t border-[#285A48]/15 dark:border-[#285A48]/45 flex items-center justify-between text-xs"
@@ -2906,12 +2941,12 @@
 										class="fa-solid fa-brain text-[#408A71] dark:text-[#B0E4CC]"
 									></i>
 								</div>
-								<h4
+								<h3
 									class="font-bold text-[#091413] dark:text-white group-hover:text-[#408A71] dark:group-hover:text-[#B0E4CC] transition-colors text-sm sm:text-[15px]"
 									data-i18n="cert_4_title"
 								>
 									Machine Learning Fundamentals with Python
-								</h4>
+								</h3>
 							</div>
 							<div
 								class="mt-4 pt-3 border-t border-[#285A48]/15 dark:border-[#285A48]/45 flex items-center justify-between text-xs"
@@ -2950,12 +2985,12 @@
 										class="fa-solid fa-server text-[#408A71] dark:text-[#B0E4CC]"
 									></i>
 								</div>
-								<h4
+								<h3
 									class="font-bold text-[#091413] dark:text-white group-hover:text-[#408A71] dark:group-hover:text-[#B0E4CC] transition-colors text-sm sm:text-[15px]"
 									data-i18n="cert_5_title"
 								>
 									Advanced Django
-								</h4>
+								</h3>
 							</div>
 							<div
 								class="mt-4 pt-3 border-t border-[#285A48]/15 dark:border-[#285A48]/45 flex items-center justify-between text-xs"
@@ -2994,12 +3029,12 @@
 										class="fa-solid fa-layer-group text-[#408A71] dark:text-[#B0E4CC]"
 									></i>
 								</div>
-								<h4
+								<h3
 									class="font-bold text-[#091413] dark:text-white group-hover:text-[#408A71] dark:group-hover:text-[#B0E4CC] transition-colors text-sm sm:text-[15px]"
 									data-i18n="cert_6_title"
 								>
 									Django 3.2
-								</h4>
+								</h3>
 							</div>
 							<div
 								class="mt-4 pt-3 border-t border-[#285A48]/15 dark:border-[#285A48]/45 flex items-center justify-between text-xs"
@@ -3038,12 +3073,12 @@
 										class="fa-brands fa-python text-[#408A71] dark:text-[#B0E4CC]"
 									></i>
 								</div>
-								<h4
+								<h3
 									class="font-bold text-[#091413] dark:text-white group-hover:text-[#408A71] dark:group-hover:text-[#B0E4CC] transition-colors text-sm sm:text-[15px]"
 									data-i18n="cert_7_title"
 								>
 									Advanced Python Programming
-								</h4>
+								</h3>
 							</div>
 							<div
 								class="mt-4 pt-3 border-t border-[#285A48]/15 dark:border-[#285A48]/45 flex items-center justify-between text-xs"
@@ -3082,12 +3117,12 @@
 										class="fa-solid fa-code text-[#408A71] dark:text-[#B0E4CC]"
 									></i>
 								</div>
-								<h4
+								<h3
 									class="font-bold text-[#091413] dark:text-white group-hover:text-[#408A71] dark:group-hover:text-[#B0E4CC] transition-colors text-sm sm:text-[15px]"
 									data-i18n="cert_8_title"
 								>
 									Python Programming for Beginners
-								</h4>
+								</h3>
 							</div>
 							<div
 								class="mt-4 pt-3 border-t border-[#285A48]/15 dark:border-[#285A48]/45 flex items-center justify-between text-xs"
@@ -3373,7 +3408,12 @@
 					filter_agentic: "Agentic AI",
 					filter_ml: "Machine Learning",
 					filter_backend: "Backend & DevOps",
-					proj_status_active: "In Progress",
+					cert_status_active: "In Progress",
+					cert_count_badge: "8 CREDENTIALS",
+					honor_title: "Honors & Achievements",
+					honor_desc:
+						"Ranked <strong>74th nationwide (top 3%)</strong> in Iran’s 2026 MSc Computer Science entrance exam.",
+					honor_badge: "74th · Top 3%",
 					proj_repo_link: "GitHub",
 					proj1_badge: "Medical AI · Computer Vision",
 					proj1_title: "Medical AI Platform",
@@ -3407,7 +3447,7 @@
 						"Achieved 96.6% task accuracy on 180,000 simulated requests with 36% fewer LLM calls than calling the model on every request.",
 					agent_b3:
 						"After abrupt policy changes, the rate of undetected errors fell by 58% relative to a static baseline.",
-					agent_status: "Research in progress",
+					agent_status: "Research in progress · Code to be released with manuscript",
 					proj2_badge: "ML Pipeline",
 					proj2_title: "Credit Card Fraud Detection",
 					proj2_sub:
@@ -3559,7 +3599,7 @@
 					btn_download_cv: "دانلود رزومه (PDF)",
 					btn_view_projects: "مشاهده پروژه‌ها",
 					console_calib_title: "حالت کالیبراسیون",
-					sec_research_tag: "01 // حوزه‌های پژوهشی",
+					sec_research_tag: "۰۱ // حوزه‌های پژوهشی",
 					sec_research_title: "علایق پژوهشی",
 					sec_research_desc:
 						"چطور می‌توان مدل‌ها را کوچک‌تر و سریع‌تر کرد و همچنان به پیش‌بینی‌هایشان اعتماد داشت؟",
@@ -3575,14 +3615,19 @@
 					res_4_title: "یادگیری چندوجهی و مدل‌های بینایی و زبان",
 					res_4_desc:
 						"مطالعهٔ نحوهٔ ارتباط داده‌های تصویری و متن برای تفسیر تصاویر و پاسخ به پرسش‌ها.",
-					sec_proj_tag: "02 // سیستم‌ها و پروژه‌های شاخص",
+					sec_proj_tag: "۰۲ // سیستم‌ها و پروژه‌های شاخص",
 					sec_proj_title: "پروژه‌ها و دموها",
 					filter_all: "همهٔ پروژه‌ها",
 					filter_med: "هوش مصنوعی پزشکی و CV",
 					filter_agentic: "هوش مصنوعی عاملی",
 					filter_ml: "یادگیری ماشین",
 					filter_backend: "بک‌اند و دوآپس",
-					proj_status_active: "در حال گذراندن",
+					cert_status_active: "در حال گذراندن",
+					cert_count_badge: "۸ گواهینامه و دوره",
+					honor_title: "افتخارات و دستاوردها",
+					honor_desc:
+						"کسب <strong>رتبهٔ ۷۴ کشوری (۳٪ برتر)</strong> در آزمون کارشناسی ارشد علوم کامپیوتر ۱۴۰۵.",
+					honor_badge: "رتبهٔ ۷۴ · ۳٪ برتر",
 					proj_repo_link: "گیت‌هاب",
 					proj1_badge: "هوش مصنوعی پزشکی · بینایی ماشین",
 					proj1_title:
@@ -3618,7 +3663,7 @@
 						"در ۱۸۰ هزار درخواست شبیه‌سازی‌شده، دقت انجام وظایف به ۹۶٫۶٪ رسید و نسبت به فراخوانی مدل برای هر درخواست، تعداد فراخوانی‌ها ۳۶٪ کمتر شد.",
 					agent_b3:
 						"پس از تغییر ناگهانی سیاست‌ها، نرخ خطاهای شناسایی‌نشده در مقایسه با روش پایهٔ ثابت ۵۸٪ کاهش یافت.",
-					agent_status: "پژوهش در حال انجام",
+					agent_status: "پژوهش در حال انجام · انتشار کد همراه با مقاله",
 					proj2_badge: "پایپ‌لاین یادگیری ماشین",
 					proj2_title: "تشخیص تقلب در تراکنش‌های کارت اعتباری",
 					proj2_sub:
@@ -3641,7 +3686,7 @@
 						"برای استقرار برنامه از Docker Compose،‏ Gunicorn و Nginx استفاده کردم.",
 					proj3_b3:
 						"با Celery و Redis کارهای زمان‌بر را در پس‌زمینه اجرا کردم تا کاربر برای تکمیل آن‌ها منتظر نماند.",
-					sec_skills_tag: "۰۳ // مهارت‌ها",
+					sec_skills_tag: "۰۳ // مهارت‌های فنی",
 					sec_skills_title: "مهارت‌های فنی",
 					sec_skills_desc:
 						"از آزمایش‌های یادگیری عمیق و فریم‌ورک‌های عاملی تا سیستم‌های بک‌اند کانتینری و ناهمگام.",
@@ -3649,7 +3694,7 @@
 					skill_l2: "هوش مصنوعی، یادگیری ماشین و عامل‌ها",
 					skill_l3: "بک‌اند و سیستم‌های داده",
 					skill_l4: "زیرساخت و ابزارهای پژوهش",
-					sec_edu_tag: "04 // سوابق تحصیلی",
+					sec_edu_tag: "۰۴ // سوابق تحصیلی",
 					sec_edu_title: "تحصیلات آکادمیک",
 					edu_msc_date: "آبان ۱۴۰۵ – اکنون",
 					edu_msc_degree:
@@ -3659,12 +3704,12 @@
 					edu_bsc_date: "مهر ۱۴۰۰ – شهریور ۱۴۰۴",
 					edu_bsc_degree: "کارشناسی علوم کامپیوتر",
 					edu_bsc_uni: "دانشگاه بجنورد، بجنورد، ایران",
-					edu_bsc_gpa: "معدل کل: ۱۵.۴۱ از ۲۰",
+					edu_bsc_gpa: "معدل کل: ۱۵٫۴۱ از ۲۰",
 					edu_coursework_title: "دروس شاخص و نمرات برتر:",
 					course_db: "پایگاه داده‌ها",
 					course_dsa: "ساختمان داده‌ها و الگوریتم‌ها",
 					course_la: "مبانی ماتریس‌ها و جبر خطی",
-					sec_vol_tag: "05 // فعالیت‌های داوطلبانه و اجرایی",
+					sec_vol_tag: "۰۵ // فعالیت‌های داوطلبانه و اجرایی",
 					sec_vol_title: "فعالیت‌های داوطلبانه",
 					act_role: "عضو شورای مرکزی (هیئت اجرایی)",
 					act_org:
@@ -3674,7 +3719,7 @@
 					act_b2: "برگزاری و هماهنگی اجرایی <strong>دومین دوره مسابقات برنامه‌نویسی الگوریتمی UBPC</strong>.",
 					act_b3: "طراحی، توسعه و استقرار وب‌سایت ثبت‌نام برای <strong>دوره‌های اول و دوم</strong> مسابقات UBPC و استقرار داوطلبانه وب‌سایت <strong>دوره سوم</strong> پس از پایان دوره عضویت.",
 					act_b4: "مشارکت در برنامه‌ریزی و هماهنگی رویدادهای علمی با اساتید مشاور و اعضای هیئت اجرایی.",
-					sec_cert_tag: "06 // گواهینامه‌ها و دوره‌ها",
+					sec_cert_tag: "۰۶ // گواهینامه‌ها و دوره‌ها",
 					sec_cert_title: "گواهینامه‌ها و دوره‌های تخصصی",
 					cert_in_progress: "۱۴۰۵ · در حال گذراندن",
 					cert_verify: "مشاهده گواهینامه",
@@ -3694,7 +3739,7 @@
 					date_may_2023: "اردیبهشت ۱۴۰۲",
 					date_oct_2022: "مهر ۱۴۰۱",
 					date_aug_2022: "مرداد ۱۴۰۱",
-					sec_contact_tag: "07 // ارتباط با من",
+					sec_contact_tag: "۰۷ // ارتباط با من",
 					sec_contact_title:
 						"آماده همکاری‌های پژوهشی و پروژه‌های هوش مصنوعی",
 					sec_contact_desc:
@@ -3726,12 +3771,18 @@
 				if (lang === "fa") {
 					htmlEl.setAttribute("lang", "fa");
 					htmlEl.setAttribute("dir", "rtl");
-					if (toggleText) toggleText.textContent = "English";
+					if (toggleText) {
+						toggleText.textContent = "English";
+						toggleText.setAttribute("lang", "en");
+					}
 					if (languageButton) languageButton.setAttribute("aria-label", translations.fa.language_to_en);
 				} else {
 					htmlEl.setAttribute("lang", "en");
 					htmlEl.setAttribute("dir", "ltr");
-					if (toggleText) toggleText.textContent = "فارسی";
+					if (toggleText) {
+						toggleText.textContent = "فارسی";
+						toggleText.setAttribute("lang", "fa");
+					}
 					if (languageButton) languageButton.setAttribute("aria-label", translations.en.language_to_fa);
 				}
 

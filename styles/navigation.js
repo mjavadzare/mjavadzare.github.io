@@ -32,9 +32,9 @@ function saveTabLanguage(lang) {
     <a href="${home}#certifications" data-section="certifications" class="nav-link lg:whitespace-nowrap shrink-0 px-2.5 xl:px-3 py-1.5 rounded-full" data-i18n="nav_certs">Volunteering &amp; Certs</a>
     <a href="${home}#contact" data-section="contact" class="nav-link lg:whitespace-nowrap shrink-0 px-2.5 xl:px-3 py-1.5 rounded-full" data-i18n="nav_contact">Contact</a>
   </nav><div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-    <button id="langToggleBtn" type="button" onclick="toggleLanguage()" class="shrink-0 h-9 sm:h-10 px-2.5 sm:px-3 rounded-xl border border-[#285A48]/20 dark:border-[#285A48]/60 bg-white dark:bg-[#0d1d1b] hover:border-[#408A71] text-xs font-semibold text-[#091413] dark:text-[#B0E4CC] flex items-center gap-1.5 transition-all" aria-label="Switch to Persian"><i class="fa-solid fa-earth-americas text-[#408A71] dark:text-[#B0E4CC]"></i><span id="langToggleText">فارسی</span></button>
+    <button id="langToggleBtn" type="button" onclick="toggleLanguage()" class="shrink-0 h-9 sm:h-10 px-2.5 sm:px-3 rounded-xl border border-[#285A48]/20 dark:border-[#285A48]/60 bg-white dark:bg-[#0d1d1b] hover:border-[#408A71] text-xs font-semibold text-[#091413] dark:text-[#B0E4CC] flex items-center gap-1.5 transition-all" aria-label="Switch to Persian"><i class="fa-solid fa-earth-americas text-[#408A71] dark:text-[#B0E4CC]" aria-hidden="true"></i><span id="langToggleText" lang="fa">فارسی</span></button>
     <button aria-label="Dark theme" aria-pressed="true" id="themeToggleBtn" type="button" onclick="toggleTheme()" class="shrink-0 w-9 h-9 sm:w-10 sm:h-10 rounded-xl border border-[#285A48]/20 dark:border-[#285A48]/60 bg-white dark:bg-[#0d1d1b] hover:border-[#408A71] text-[#091413] dark:text-[#B0E4CC] flex items-center justify-center transition-all"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="moon" fill="currentColor" stroke="none" d="M15 2a10 10 0 1 0 7 16A10.6 10.6 0 0 1 15 2"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></g></svg></button>
-    <a href="${base}Mohammad-Javad-Zare-CV.pdf" target="_blank" download class="hidden sm:inline-flex items-center gap-2 lg:whitespace-nowrap shrink-0 h-9 sm:h-10 px-3.5 lg:px-4 rounded-xl bg-[#408A71] hover:bg-[#285A48] text-white text-xs font-semibold shadow-sm shadow-[#285A48]/25 transition-all"><i class="fa-solid fa-file-pdf text-[#B0E4CC]"></i><span data-i18n="nav_cv_btn">Resume (PDF)</span></a>
+    <a href="${base}Mohammad-Javad-Zare-CV.pdf" download class="hidden sm:inline-flex items-center gap-2 lg:whitespace-nowrap shrink-0 h-9 sm:h-10 px-3.5 lg:px-4 rounded-xl bg-[#408A71] hover:bg-[#285A48] text-white text-xs font-semibold shadow-sm shadow-[#285A48]/25 transition-all"><i class="fa-solid fa-file-pdf text-[#B0E4CC]" aria-hidden="true"></i><span data-i18n="nav_cv_btn">Resume (PDF)</span></a>
     <button id="mobileMenuBtn" type="button"  aria-expanded="false" aria-controls="mobileMenu" class="xl:hidden shrink-0 w-9 h-9 sm:w-10 sm:h-10 rounded-xl border border-[#285A48]/20 dark:border-[#285A48]/60 bg-white dark:bg-[#0d1d1b] text-[#091413] dark:text-[#B0E4CC] flex items-center justify-center transition-all" aria-label="Open Navigation Menu"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="bars" d="M4 6H20 M4 12H20 M4 18H20"/><path class="close" d="M5 5L19 19 M5 19L19 5"/></svg></button></div></div>
   <nav id="mobileMenu" data-i18n-aria-label="primary_nav_label" class="hidden xl:hidden w-full border-t border-[#285A48]/15 dark:border-[#285A48]/45 bg-white/95 dark:bg-[#0d1d1b]/95 glass-surface px-4 pt-3 pb-5 space-y-1 shadow-2xl">
     <a href="${home}#about"  class="block px-3.5 py-2.5 rounded-xl text-sm font-medium text-[#1e4236] dark:text-slate-200 hover:bg-[#e9f5ef] dark:hover:bg-[#102420]" data-i18n="nav_about">About</a>
@@ -44,7 +44,7 @@ function saveTabLanguage(lang) {
     <a href="${home}#education"  class="block px-3.5 py-2.5 rounded-xl text-sm font-medium text-[#1e4236] dark:text-slate-200 hover:bg-[#e9f5ef] dark:hover:bg-[#102420]" data-i18n="nav_education">Education</a>
     <a href="${home}#certifications"  class="block px-3.5 py-2.5 rounded-xl text-sm font-medium text-[#1e4236] dark:text-slate-200 hover:bg-[#e9f5ef] dark:hover:bg-[#102420]" data-i18n="nav_certs">Volunteering &amp; Certs</a>
     <a href="${home}#contact"  class="block px-3.5 py-2.5 rounded-xl text-sm font-medium text-[#1e4236] dark:text-slate-200 hover:bg-[#e9f5ef] dark:hover:bg-[#102420]" data-i18n="nav_contact">Contact</a><div class="pt-3">
-    <a href="${base}Mohammad-Javad-Zare-CV.pdf" target="_blank" download  class="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#408A71] hover:bg-[#285A48] text-white text-xs font-semibold shadow-sm"><i class="fa-solid fa-file-arrow-down text-[#B0E4CC]"></i><span data-i18n="btn_download_cv">Download CV (PDF)</span></a></div>
+    <a href="${base}Mohammad-Javad-Zare-CV.pdf" download class="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#408A71] hover:bg-[#285A48] text-white text-xs font-semibold shadow-sm"><i class="fa-solid fa-file-arrow-down text-[#B0E4CC]" aria-hidden="true"></i><span data-i18n="btn_download_cv">Download CV (PDF)</span></a></div>
   </nav>`;
   const active = header.querySelector(demo ? '[data-section="projects"]' : '[data-section="about"]');
   active?.classList.add("active");
@@ -57,6 +57,11 @@ function saveTabLanguage(lang) {
   header.addEventListener("focusout",e=>{
     if (e.relatedTarget && !header.contains(e.relatedTarget)) closeMobileMenu();
   });
+}
+function setBackgroundInert(isInert) {
+	document.querySelectorAll("body > main, body > footer, #floatingBackToTop").forEach((el) => {
+		el.inert = isInert;
+	});
 }
 function updateMobileMenuButton(isOpen) {
 	const button = document.getElementById("mobileMenuBtn");
@@ -74,6 +79,7 @@ function closeMobileMenu() {
 	const menu = document.getElementById("mobileMenu");
 	if (!menu) return;
 	menu.classList.add("hidden");
+	setBackgroundInert(false);
 	updateMobileMenuButton(false);
 }
 
@@ -81,6 +87,7 @@ function toggleMobileMenu() {
 	const menu = document.getElementById("mobileMenu");
 	if (!menu) return;
 	const isOpen = menu.classList.toggle("hidden") === false;
+	setBackgroundInert(isOpen);
 	updateMobileMenuButton(isOpen);
 }
 

@@ -14,6 +14,7 @@
 I'm an MSc student in Computer Science at the **University of Tehran**, specializing in Soft Computing and Artificial Intelligence. I study how to make machine learning models more efficient while keeping their predictions reliable. I also build tools for medical image analysis and AI agents that work with external software.
 
 - **MSc in Computer Science (Soft Computing and Artificial Intelligence)**, University of Tehran, Iran · Oct 2026 to present
+- **Honors** · Ranked 74th nationwide (top 3%) in Iran's 2026 MSc Computer Science entrance exam
 - **BSc in Computer Science**, University of Bojnord, Iran · Oct 2021 to Sep 2025 · GPA 15.41/20
 - **Languages** · Persian (native) and English (B2)
 

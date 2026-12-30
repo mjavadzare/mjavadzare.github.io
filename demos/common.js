@@ -83,7 +83,9 @@ function displayTheme(){
 function localize() {
   root.dir=fa?"rtl":"ltr";
   root.lang=fa?"fa":"en";
-  $("langToggleText").textContent=fa?"English":"فارسی";
+  const toggleText = $("langToggleText");
+  toggleText.textContent=fa?"English":"فارسی";
+  toggleText.setAttribute("lang", fa ? "en" : "fa");
   $("langToggleBtn").setAttribute("aria-label",lang(...navLabels[fa?"language_to_en":"language_to_fa"]));
   for(const el of document.querySelectorAll("#siteHeader [data-i18n]")){
     el.textContent=lang(...navLabels[el.dataset.i18n]);
