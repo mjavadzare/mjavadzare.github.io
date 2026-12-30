@@ -112,6 +112,8 @@ function readout(value,en,persian){
   $("liveLabel").textContent=lang(en,persian);
 }
 root.classList.toggle("dark", pref("mjz_theme") !== "light");
+$("langToggleBtn")?.addEventListener("click", toggleLanguage);
+$("themeToggleBtn")?.addEventListener("click", toggleTheme);
 localize();
 
 function selectTab(ids, index) {

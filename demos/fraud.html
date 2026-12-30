@@ -2,11 +2,12 @@
 <html lang="en" dir="ltr" class="dark">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Credit card fraud detection | Mohammad Javad Zare</title>
   <meta name="description" content="Compare two classifiers on 56,962 test transactions, including 98 fraudulent transactions. Try different costs for missed fraud and false alarms.">
-  <link rel="stylesheet" href="../styles/utilities.css">
-  <link rel="stylesheet" href="../styles/navigation.css">
+  <link rel="stylesheet" href="../assets/css/utilities.css">
+  <link rel="stylesheet" href="../assets/css/navigation.css">
   <!-- Soft, Rounded & Modern Typography: Outfit, Plus Jakarta Sans, DM Mono, Vazirmatn & Shabnam -->
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -20,11 +21,7 @@
 			type="text/css"
 		/>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <script>
-    try {
-      document.documentElement.classList.toggle("dark",localStorage.getItem("mjz_theme")!=="light");
-    } catch {}
-  </script>
+  <script src="../assets/js/theme-init.js"></script>
   <link rel="stylesheet" href="demo.css">
   <script defer src="common.js"></script>
   <script defer src="fraud.js"></script>
@@ -35,7 +32,7 @@
 			id="siteHeader"
 			class="sticky top-0 z-40 w-full border-b border-[#285A48]/15 dark:border-[#285A48]/45 bg-[#f4f9f6]/85 dark:bg-[#091413]/85 glass-surface transition-colors duration-300"
 		 data-demo><a href="../index.html">Mohammad Javad Zare</a></header>
-<script src="../styles/navigation.js"></script>
+<script src="../assets/js/navigation.js"></script>
 <main class="wrap">
   <a class="back" href="../index.html#project-fraud"><span data-fa="→ بازگشت به پروژه‌ها">← Back to projects</span></a>
   <div class="intro"><div>
