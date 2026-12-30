@@ -187,11 +187,26 @@ for (const metric of SHARED_METRICS) {
   }
 }
 
+// 7. Verify bundled open-source font licenses exist for all self-hosted font families
+const REQUIRED_FONT_LICENSES = [
+  "assets/fonts/licenses/Outfit-OFL.txt",
+  "assets/fonts/licenses/PlusJakartaSans-OFL.txt",
+  "assets/fonts/licenses/DMMono-OFL.txt",
+  "assets/fonts/licenses/Shabnam-OFL.txt",
+];
+for (const licPath of REQUIRED_FONT_LICENSES) {
+  if (!fs.existsSync(licPath)) {
+    fail(`Missing font license file: ${licPath}`);
+  } else if (!fs.readFileSync(licPath, "utf8").includes("SIL OPEN FONT LICENSE Version 1.1")) {
+    fail(`Font license file does not contain SIL OFL 1.1 text: ${licPath}`);
+  }
+}
+
 if (errors.length) {
   console.error("Consistency checks FAILED:\n" + errors.map((e) => `  - ${e}`).join("\n"));
   process.exit(1);
 }
 
 console.log(
-  `All consistency checks passed (${HTML_FILES.length} HTML files, ${seenClasses.size} CSS classes, ${SHARED_METRICS.length} synced metrics).`
+  `All consistency checks passed (${HTML_FILES.length} HTML files, ${seenClasses.size} CSS classes, ${SHARED_METRICS.length} synced metrics, ${REQUIRED_FONT_LICENSES.length} font licenses).`
 );
