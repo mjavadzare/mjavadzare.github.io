@@ -541,3 +541,71 @@ html [class~="bg-[#408A71]"].text-white {
     height: 38px;
   }
 }
+
+/* Hero Evaluation Panel: Real Per-Grade Recall Chart & Honest Calibration Controls */
+.calib-btn {
+  color: #9cbdaf;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+.calib-btn:hover {
+  color: #d5f7e7;
+}
+.calib-btn[aria-pressed="true"] {
+  background-color: #28634e;
+  color: #ffffff;
+  font-weight: 600;
+}
+.grade-bar-btn {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr) 4.75rem;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.375rem 0.5rem;
+  border-radius: 0.625rem;
+  border: 1px solid transparent;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease;
+}
+.grade-bar-btn:hover {
+  background-color: rgba(40, 90, 72, 0.28);
+}
+.grade-bar-btn[aria-pressed="true"] {
+  background-color: rgba(40, 90, 72, 0.42);
+  border-color: rgba(176, 228, 204, 0.38);
+}
+.grade-bar-track {
+  position: relative;
+  height: 0.5rem;
+  border-radius: 9999px;
+  background-color: #102420;
+  overflow: hidden;
+}
+.grade-bar-ref {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  border-radius: 9999px;
+  background-color: rgba(64, 138, 113, 0.4);
+}
+.grade-bar-exact {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #408a71 0%, #b0e4cc 100%);
+}
+.ece-bar-fill {
+  width: 91.2%;
+  background: linear-gradient(90deg, #408a71 0%, #b0e4cc 100%);
+}
+.ece-bar-fill[data-mode="raw"] {
+  width: 100%;
+  background: linear-gradient(90deg, #285a48 0%, #649b87 100%);
+}

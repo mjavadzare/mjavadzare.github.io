@@ -270,79 +270,145 @@
 						</div>
 					</div>
 
-					<!-- Right Column (5 cols): Interactive AI Model Evaluation Console -->
+					<!-- Right Column (5 cols): Real ResNet-50 Test-Set Evaluation Summary -->
 					<div class="lg:col-span-5 min-w-0">
 						<div
 							class="corner-brackets rounded-3xl bg-[#091413] border border-[#285A48] shadow-2xl shadow-[#091413]/35 overflow-hidden text-slate-100"
 							dir="ltr"
 						>
-							<!-- Console Header Bar (University Email: mjavadzare@ut.ac.ir) -->
+							<!-- Panel Header Bar -->
 							<div
 								class="px-4 py-3 bg-[#0d1d1b] border-b border-[#285A48]/70 flex items-center justify-between gap-2"
 							>
 								<div class="flex items-center gap-2 min-w-0">
+									<span class="w-2.5 h-2.5 rounded-full bg-[#285A48]"></span>
+									<span class="w-2.5 h-2.5 rounded-full bg-[#408A71]"></span>
+									<span class="w-2.5 h-2.5 rounded-full bg-[#B0E4CC]"></span>
 									<span
-										class="w-2.5 h-2.5 rounded-full bg-[#285A48]"
-									></span>
-									<span
-										class="w-2.5 h-2.5 rounded-full bg-[#408A71]"
-									></span>
-									<span
-										class="w-2.5 h-2.5 rounded-full bg-[#B0E4CC]"
-									></span>
-									<span
-										class="ml-1.5 font-mono text-[11px] text-[#88a99b] truncate"
+										class="ml-1.5 font-mono text-xs text-[#9cbdaf] truncate"
+										data-i18n="console_header"
 									>
-										mjavadzare@ut.ac.ir:
-										~/medical-ai-platform
+										ResNet-50 · 733 held-out images
 									</span>
 								</div>
-								<span
-									class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-[#285A48]/45 border border-[#408A71]/40 font-mono text-[10px] text-[#B0E4CC] shrink-0"
+								<a
+									href="./demos/medical.html"
+									class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#285A48]/50 hover:bg-[#408A71] border border-[#408A71]/45 font-mono text-[11px] text-[#B0E4CC] hover:text-white transition-colors shrink-0"
+									data-i18n="console_matrix_link"
 								>
-									<span
-										class="w-1.5 h-1.5 rounded-full bg-[#B0E4CC] animate-pulse"
-									></span>
-									MODEL_READY
-								</span>
+									Matrix ↗
+								</a>
 							</div>
 
-							<!-- Console Body -->
+							<!-- Panel Body -->
 							<div class="p-4 sm:p-5 space-y-4">
-								<!-- Live HiDPI Animated 4-Layer Neural Network Canvas -->
+								<!-- Real 5-Class Held-Out Recall Breakdown (n = 733) -->
 								<div
-									id="neuralCanvasContainer"
-									class="relative h-44 sm:h-48 rounded-2xl bg-[#07100f] border border-[#285A48]/60 overflow-hidden cursor-crosshair select-none"
+									class="rounded-2xl bg-[#07100f] border border-[#285A48]/60 p-3.5 space-y-2.5"
 								>
-									<canvas
-										id="neuralCanvas"
-										aria-hidden="true"
-										class="absolute inset-0 w-full h-full"
-									></canvas>
 									<div
-										class="absolute top-2.5 left-3 right-3 flex items-center justify-between pointer-events-none font-mono text-[10px] text-[#88a99b]"
+										class="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-[#9cbdaf]"
 									>
 										<span
-											>RESNET50 · FOCAL_LOSS ·
-											DR_5CLS</span
+											class="text-[#B0E4CC] font-medium"
+											data-i18n="console_chart_title"
 										>
-										<span class="text-[#B0E4CC]" data-i18n="canvas_visualization">MODEL VISUALIZATION</span>
+											PER-GRADE ACCURACY (n = 733)
+										</span>
+										<span data-i18n="console_chart_legend">
+											Exact · Referral group
+										</span>
 									</div>
+
 									<div
-										class="absolute bottom-2 left-3 right-3 flex items-center justify-between pointer-events-none font-mono text-[9.5px] text-[#88a99b]/85"
+										id="drGradeChart"
+										class="space-y-1"
+										role="group"
+										aria-label="Per-grade test accuracy on 733 retinal images"
+										data-i18n-aria-label="console_chart_aria"
 									>
-										<span>RETINAL_IN</span>
-										<span>HIDDEN_FEATURES</span>
-										<span>5-CLASS_OUT</span>
+										<button
+											type="button"
+											class="grade-bar-btn"
+											data-grade-idx="0"
+											aria-pressed="false"
+										>
+											<span class="font-mono text-xs text-[#e4f3ec] truncate">0 · No DR</span>
+											<span class="grade-bar-track" aria-hidden="true">
+												<span class="grade-bar-ref w-[99.7%]"></span>
+												<span class="grade-bar-exact w-[97.8%]"></span>
+											</span>
+											<span class="font-mono text-[11px] text-[#B0E4CC] text-right">353/361</span>
+										</button>
+										<button
+											type="button"
+											class="grade-bar-btn"
+											data-grade-idx="1"
+											aria-pressed="false"
+										>
+											<span class="font-mono text-xs text-[#e4f3ec] truncate">1 · Mild</span>
+											<span class="grade-bar-track" aria-hidden="true">
+												<span class="grade-bar-ref w-[70.3%]"></span>
+												<span class="grade-bar-exact w-[64.9%]"></span>
+											</span>
+											<span class="font-mono text-[11px] text-[#B0E4CC] text-right">48/74</span>
+										</button>
+										<button
+											type="button"
+											class="grade-bar-btn"
+											data-grade-idx="2"
+											aria-pressed="true"
+										>
+											<span class="font-mono text-xs text-[#e4f3ec] truncate">2 · Mod.</span>
+											<span class="grade-bar-track" aria-hidden="true">
+												<span class="grade-bar-ref w-[92%]"></span>
+												<span class="grade-bar-exact w-[85%]"></span>
+											</span>
+											<span class="font-mono text-[11px] text-[#B0E4CC] text-right">170/200</span>
+										</button>
+										<button
+											type="button"
+											class="grade-bar-btn"
+											data-grade-idx="3"
+											aria-pressed="false"
+										>
+											<span class="font-mono text-xs text-[#e4f3ec] truncate">3 · Severe</span>
+											<span class="grade-bar-track" aria-hidden="true">
+												<span class="grade-bar-ref w-full"></span>
+												<span class="grade-bar-exact w-[43.6%]"></span>
+											</span>
+											<span class="font-mono text-[11px] text-[#B0E4CC] text-right">17/39</span>
+										</button>
+										<button
+											type="button"
+											class="grade-bar-btn"
+											data-grade-idx="4"
+											aria-pressed="false"
+										>
+											<span class="font-mono text-xs text-[#e4f3ec] truncate">4 · PDR</span>
+											<span class="grade-bar-track" aria-hidden="true">
+												<span class="grade-bar-ref w-[94.9%]"></span>
+												<span class="grade-bar-exact w-[49.2%]"></span>
+											</span>
+											<span class="font-mono text-[11px] text-[#B0E4CC] text-right">29/59</span>
+										</button>
 									</div>
+
+									<p
+										id="gradeInsight"
+										aria-live="polite"
+										class="pt-2 border-t border-[#285A48]/45 text-xs text-[#cbe8db] leading-relaxed"
+									>
+										Moderate (referable): 170/200 exact (85.0%) · 184/200 flagged referable (92.0%).
+									</p>
 								</div>
 
-								<!-- Interactive Calibration Mode Switch & Real Experimental Telemetry -->
+								<!-- Temperature Scaling Comparison & Measured Test Metrics -->
 								<div
 									class="rounded-2xl bg-[#0d1d1b] border border-[#285A48]/60 p-3.5 space-y-3"
-					role="group"
-					aria-label="Calibration mode"
-					data-i18n-aria-label="calibration_mode_label"
+									role="group"
+									aria-label="Calibration mode"
+									data-i18n-aria-label="calibration_mode_label"
 								>
 									<div
 										class="flex flex-wrap items-center justify-between gap-2"
@@ -354,30 +420,30 @@
 											CALIBRATION MODE
 										</span>
 										<div
-											class="inline-flex rounded-lg bg-[#091413] p-0.5 border border-[#285A48]/70 font-mono text-[10.5px]"
+											class="inline-flex rounded-lg bg-[#091413] p-0.5 border border-[#285A48]/70 font-mono text-[11px]"
 										>
 											<button
 												type="button"
 												id="calibRawBtn"
 												aria-pressed="false"
 												data-calib-mode="raw"
-												class="px-2.5 py-1 rounded-md text-[#88a99b] hover:text-[#B0E4CC] transition-all"
+												class="calib-btn px-2.5 py-1 rounded-md"
 											>
-												Raw Logits
+												Raw (T=1.00)
 											</button>
 											<button
 												type="button"
 												id="calibScaledBtn"
 												aria-pressed="true"
 												data-calib-mode="scaled"
-												class="px-2.5 py-1 rounded-md bg-[#408A71] text-white font-semibold transition-all"
+												class="calib-btn px-2.5 py-1 rounded-md"
 											>
-												Calibrated (v1.1.0)
+												Temp. Scaled
 											</button>
 										</div>
 									</div>
 
-									<!-- 2x2 Real Experimental Telemetry Grid -->
+									<!-- 2x2 Real Experimental Metrics Grid -->
 									<div
 										class="grid grid-cols-2 gap-2.5 font-mono"
 									>
@@ -385,20 +451,14 @@
 										<div
 											class="rounded-xl bg-[#091413]/85 border border-[#285A48]/50 p-2.5"
 										>
-											<div
-												class="text-[10px] text-[#88a99b]"
-											>
+											<div class="text-[11px] text-[#9cbdaf]">
 												QWK · Test Acc
 											</div>
-											<div
-												class="text-base font-semibold text-[#f2faf6] mt-0.5"
-											>
+											<div class="text-base font-semibold text-[#f2faf6] mt-0.5">
 												0.898
 											</div>
-											<div
-												class="text-[10px] text-[#88a99b] mt-0.5"
-											>
-												84.17% Accuracy
+											<div class="text-[11px] text-[#9cbdaf] mt-0.5">
+												84.2% (617/733)
 											</div>
 										</div>
 
@@ -406,19 +466,13 @@
 										<div
 											class="rounded-xl bg-[#091413]/85 border border-[#285A48]/50 p-2.5"
 										>
-											<div
-												class="text-[10px] text-[#88a99b]"
-											>
+											<div class="text-[11px] text-[#9cbdaf]">
 												Referable Recall
 											</div>
-											<div
-												class="text-base font-semibold text-[#f2faf6] mt-0.5"
-											>
+											<div class="text-base font-semibold text-[#f2faf6] mt-0.5">
 												93.6%
 											</div>
-											<div
-												class="text-[10px] text-[#88a99b] mt-0.5"
-											>
+											<div class="text-[11px] text-[#9cbdaf] mt-0.5">
 												94.7% Specificity
 											</div>
 										</div>
@@ -427,20 +481,14 @@
 										<div
 											class="rounded-xl bg-[#091413]/85 border border-[#285A48]/50 p-2.5"
 										>
-											<div
-												class="text-[10px] text-[#88a99b]"
-											>
+											<div class="text-[11px] text-[#9cbdaf]">
 												Non-Ref Precision
 											</div>
-											<div
-												class="text-base font-semibold text-[#f2faf6] mt-0.5"
-											>
+											<div class="text-base font-semibold text-[#f2faf6] mt-0.5">
 												95.6%
 											</div>
-											<div
-												class="text-[10px] text-[#88a99b] mt-0.5"
-											>
-												9 Controlled Ablations
+											<div class="text-[11px] text-[#9cbdaf] mt-0.5">
+												9 Configurations
 											</div>
 										</div>
 
@@ -448,10 +496,8 @@
 										<div
 											class="rounded-xl bg-[#091413]/85 border border-[#408A71]/50 p-2.5"
 										>
-											<div
-												class="text-[10px] text-[#88a99b]"
-											>
-												Held-out Test ECE
+											<div class="text-[11px] text-[#9cbdaf]">
+												Held-out ECE
 											</div>
 											<div
 												id="valEce"
@@ -461,43 +507,35 @@
 											</div>
 											<div
 												id="valEceSub"
-												class="text-[10px] text-[#B0E4CC] mt-0.5"
+												class="text-[11px] text-[#B0E4CC] mt-0.5"
 											>
-												-8.88% · T = 0.9196
+												-8.9% · T = 0.9196
 											</div>
 										</div>
 									</div>
 
-									<!-- Triage Gate Status Bar -->
+									<!-- Proportional ECE Scale Bar (0.0435 / 0.0477 = 91.2% of raw error) -->
 									<div class="space-y-1.5 pt-1">
 										<div
-											class="flex flex-wrap items-center justify-between gap-1 font-mono text-[10.5px]"
+											class="flex flex-wrap items-center justify-between gap-1 font-mono text-[11px]"
 										>
-											<span class="text-[#88a99b]"
-												>Triage Gate</span
-											>
+											<span class="text-[#9cbdaf]" data-i18n="console_ece_label">
+												Calibration error (lower is better)
+											</span>
 											<span
-												id="triageStatus"
+												id="eceBarStatus"
 												class="text-[#B0E4CC] font-medium"
 											>
-												Active Specialist Routing (T =
-												0.9196)
+												91.2% of raw ECE · Grades unchanged
 											</span>
 										</div>
 										<div
-											class="h-1.5 rounded-full bg-[#102420] overflow-hidden"
+											class="h-2 rounded-full bg-[#102420] overflow-hidden"
 										>
 											<div
-												id="triageBar"
-												class="h-full rounded-full transition-all duration-500"
-												style="
-													width: 91%;
-													background: linear-gradient(
-														90deg,
-														#408a71 0%,
-														#b0e4cc 100%
-													);
-												"
+												id="eceBarFill"
+												data-mode="scaled"
+												class="ece-bar-fill h-full rounded-full transition-all duration-300"
 											></div>
 										</div>
 									</div>
@@ -505,14 +543,14 @@
 
 								<!-- Compact Academic Metadata Footer -->
 								<div
-									class="pt-2 border-t border-[#285A48]/50 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-[#88a99b]"
+									class="pt-2 border-t border-[#285A48]/50 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-[#9cbdaf]"
 								>
-									<span
-										 data-i18n="academic_info">University of Tehran · Soft Computing and Artificial Intelligence</span
-									>
-									<span class="text-[#B0E4CC]"
-										 data-i18n="lang_info">Persian (Native) · English (B2)</span
-									>
+									<span data-i18n="academic_info">
+										University of Tehran · Soft Computing and Artificial Intelligence
+									</span>
+									<span class="text-[#B0E4CC]" data-i18n="lang_info">
+										Persian (Native) · English (B2)
+									</span>
 								</div>
 							</div>
 						</div>
@@ -663,6 +701,25 @@
 						<span class="text-xs font-mono text-[#285A48] dark:text-[#B0E4CC]" data-i18n="study_badge">Manuscript in preparation</span>
 						<h3 class="text-xl sm:text-2xl font-bold" data-i18n="study_title">Knowledge Distillation for Tabular Anomaly Detection</h3>
 						<p class="text-sm leading-relaxed text-slate-600 dark:text-slate-300" data-i18n="study_desc">I compared two models on 16 ODDS datasets using 10 random seeds per dataset. Relative to a published baseline, my model improved average precision on 13 datasets and ROC-AUC on 14.</p>
+						<div class="pt-1 flex flex-wrap items-center gap-3">
+							<button
+								type="button"
+								data-copy="@unpublished{zare2026kd_tad,
+  author = {Mohammad Javad Zare},
+  title  = {Knowledge Distillation for Tabular Anomaly Detection},
+  note   = {Manuscript in preparation, University of Tehran},
+  year   = {2026}
+}"
+								data-toast-key="toast_bibtex_copied"
+								class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl lab-card hover:bg-[#e9f5ef] dark:hover:bg-[#102420] text-xs font-mono font-semibold text-[#285A48] dark:text-[#B0E4CC] transition-all"
+							>
+								<svg data-copy-icon class="svg-icon text-xs shrink-0" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true" focusable="false"><path d="M448 296c0 66.3-53.7 120-120 120l-8 0c-17.7 0-32-14.3-32-32s14.3-32 32-32l8 0c30.9 0 56-25.1 56-56l0-8-64 0c-35.3 0-64-28.7-64-64l0-64c0-35.3 28.7-64 64-64l64 0c35.3 0 64 28.7 64 64l0 32 0 32 0 72zm-256 0c0 66.3-53.7 120-120 120l-8 0c-17.7 0-32-14.3-32-32s14.3-32 32-32l8 0c30.9 0 56-25.1 56-56l0-8-64 0c-35.3 0-64-28.7-64-64l0-64c0-35.3 28.7-64 64-64l64 0c35.3 0 64 28.7 64 64l0 32 0 32 0 72z"/></svg>
+								<span data-i18n="study_cite_btn">Copy BibTeX</span>
+							</button>
+							<span class="text-xs font-mono text-slate-500 dark:text-[#88a99b]" data-i18n="study_meta">
+								16 ODDS datasets · 10 seeds each
+							</span>
+						</div>
 					</div>
 					<div class="lg:col-span-2 grid grid-cols-2 gap-3">
 						<div class="lab-card rounded-xl p-4">
@@ -675,6 +732,28 @@
 						</div>
 					</div>
 				</article>
+
+				<!-- Recent Milestones -->
+				<div class="lab-card rounded-2xl p-5 sm:p-6">
+					<div class="flex items-center gap-2 mb-4">
+						<svg class="svg-icon text-sm text-[#408A71] dark:text-[#B0E4CC]" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true" focusable="false"><path d="M96 32l0 32L48 64C21.5 64 0 85.5 0 112l0 48 448 0 0-48c0-26.5-21.5-48-48-48l-48 0 0-32c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 32L160 64l0-32c0-17.7-14.3-32-32-32S96 14.3 96 32zM448 192L0 192 0 464c0 26.5 21.5 48 48 48l352 0c26.5 0 48-21.5 48-48l0-272z"/></svg>
+						<h3 class="text-sm sm:text-base font-bold text-[#091413] dark:text-white" data-i18n="news_title">Recent Updates</h3>
+					</div>
+					<ul class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-[13px] text-slate-600 dark:text-slate-300 leading-relaxed">
+						<li class="p-3.5 rounded-xl bg-[#f4f9f6] dark:bg-[#091413]/70 border border-[#285A48]/12 dark:border-[#285A48]/45 space-y-1">
+							<span class="block font-mono text-[11px] font-semibold text-[#285A48] dark:text-[#B0E4CC]" data-i18n="news_1_date">Oct 2026</span>
+							<span data-i18n="news_1_text">Started MSc in Computer Science (Soft Computing &amp; AI) at the University of Tehran.</span>
+						</li>
+						<li class="p-3.5 rounded-xl bg-[#f4f9f6] dark:bg-[#091413]/70 border border-[#285A48]/12 dark:border-[#285A48]/45 space-y-1">
+							<span class="block font-mono text-[11px] font-semibold text-[#285A48] dark:text-[#B0E4CC]" data-i18n="news_2_date">2026</span>
+							<span data-i18n="news_2_text">Ranked 74th nationwide (top 3%) in Iran’s 2026 MSc Computer Science entrance exam.</span>
+						</li>
+						<li class="p-3.5 rounded-xl bg-[#f4f9f6] dark:bg-[#091413]/70 border border-[#285A48]/12 dark:border-[#285A48]/45 space-y-1">
+							<span class="block font-mono text-[11px] font-semibold text-[#285A48] dark:text-[#B0E4CC]" data-i18n="news_3_date">2026</span>
+							<span data-i18n="news_3_text">Preparing manuscript on Knowledge Distillation for Tabular Anomaly Detection (+35.4% macro AP).</span>
+						</li>
+					</ul>
+				</div>
 			</section>
 
 			<!-- ================= 02. FEATURED AI SYSTEMS & PROJECTS (#projects) ================= -->

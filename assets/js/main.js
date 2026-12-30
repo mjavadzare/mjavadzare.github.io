@@ -216,6 +216,25 @@ const translations = {
 "© 2026 Mohammad Javad Zare. All rights reserved.",
     footer_top: "Back to top",
     toast_copied: "Email copied to clipboard!",
+    toast_bibtex_copied: "BibTeX copied to clipboard!",
+    console_header: "ResNet-50 · 733 held-out images",
+    console_matrix_link: "Matrix ↗",
+    console_chart_title: "PER-GRADE ACCURACY (n = 733)",
+    console_chart_legend: "Exact · Referral group",
+    console_chart_aria: "Per-grade test accuracy on 733 retinal images",
+    console_ece_label: "Calibration error (lower is better)",
+    study_cite_btn: "Copy BibTeX",
+    study_meta: "16 ODDS datasets · 10 seeds each",
+    news_title: "Recent Updates",
+    news_1_date: "Oct 2026",
+    news_1_text:
+      "Started MSc in Computer Science (Soft Computing & AI) at the University of Tehran.",
+    news_2_date: "2026",
+    news_2_text:
+      "Ranked 74th nationwide (top 3%) in Iran’s 2026 MSc Computer Science entrance exam.",
+    news_3_date: "2026",
+    news_3_text:
+      "Preparing manuscript on Knowledge Distillation for Tabular Anomaly Detection (+35.4% macro AP).",
   },
   fa: {
     copy_personal: "کپی ایمیل شخصی",
@@ -430,6 +449,25 @@ const translations = {
     footer_copy: "© ۱۴۰۵ محمدجواد زارع. تمامی حقوق محفوظ است.",
     footer_top: "بازگشت به بالا",
     toast_copied: "آدرس ایمیل کپی شد!",
+    toast_bibtex_copied: "ارجاع BibTeX کپی شد!",
+    console_header: "ResNet-50 · ۷۳۳ تصویر آزمون",
+    console_matrix_link: "ماتریس ↗",
+    console_chart_title: "دقت به تفکیک درجه (۷۳۳ تصویر)",
+    console_chart_legend: "دقیق · گروه ارجاع",
+    console_chart_aria: "دقت آزمون به تفکیک پنج سطح روی ۷۳۳ تصویر شبکیه",
+    console_ece_label: "خطای کالیبراسیون (کمتر بهتر است)",
+    study_cite_btn: "کپی BibTeX",
+    study_meta: "۱۶ مجموعه‌دادهٔ ODDS · هرکدام ۱۰ بذر تصادفی",
+    news_title: "به‌روزرسانی‌های اخیر",
+    news_1_date: "آبان ۱۴۰۵",
+    news_1_text:
+      "شروع دورهٔ کارشناسی ارشد علوم کامپیوتر (گرایش محاسبات نرم و هوش مصنوعی) در دانشگاه تهران.",
+    news_2_date: "۱۴۰۵",
+    news_2_text:
+      "کسب رتبهٔ ۷۴ کشوری (۳٪ برتر) در آزمون کارشناسی ارشد علوم کامپیوتر ۱۴۰۵.",
+    news_3_date: "۱۴۰۵",
+    news_3_text:
+      "آماده‌سازی مقالهٔ تقطیر دانش برای تشخیص ناهنجاری در داده‌های جدولی (+۳۵٫۴٪ بهبود میانگین AP).",
   },
 };
 
@@ -493,6 +531,8 @@ function applyLanguage(lang) {
     document.getElementById("mobileMenuBtn")?.getAttribute("aria-expanded") === "true"
   );
   updateProjectCounts();
+  renderGradeInsight();
+  setCalibrationMode(currentCalibMode);
 }
 
 function toggleLanguage() {
@@ -530,43 +570,46 @@ function toggleTheme() {
 }
 
 /* =====================================================================
-   3. CALIBRATION MODE TOGGLE (REAL RESNET50 EXPERIMENTAL TELEMETRY)
+   3. CALIBRATION MODE TOGGLE (REAL RESNET50 HELD-OUT ECE: 0.0477 -> 0.0435)
    ===================================================================== */
+let currentCalibMode = "scaled";
+
 function setCalibrationMode(mode) {
+  currentCalibMode = mode === "raw" ? "raw" : "scaled";
   const rawBtn = document.getElementById("calibRawBtn");
   const scaledBtn = document.getElementById("calibScaledBtn");
   const valEce = document.getElementById("valEce");
   const valEceSub = document.getElementById("valEceSub");
-  const triageStatus = document.getElementById("triageStatus");
-  const triageBar = document.getElementById("triageBar");
-  if (!rawBtn || !scaledBtn || !valEce || !valEceSub || !triageStatus || !triageBar) {
+  const eceBarStatus = document.getElementById("eceBarStatus");
+  const eceBarFill = document.getElementById("eceBarFill");
+  if (!rawBtn || !scaledBtn || !valEce || !valEceSub || !eceBarStatus || !eceBarFill) {
     return;
   }
-  rawBtn.setAttribute("aria-pressed", String(mode === "raw"));
-  scaledBtn.setAttribute("aria-pressed", String(mode !== "raw"));
+  const isRaw = currentCalibMode === "raw";
+  rawBtn.setAttribute("aria-pressed", String(isRaw));
+  scaledBtn.setAttribute("aria-pressed", String(!isRaw));
+  eceBarFill.setAttribute("data-mode", currentCalibMode);
 
-  if (mode === "raw") {
-    rawBtn.className = "px-2.5 py-1 rounded-md bg-[#285A48] text-[#B0E4CC] font-semibold transition-all";
-    scaledBtn.className = "px-2.5 py-1 rounded-md text-[#88a99b] hover:text-[#B0E4CC] transition-all";
+  if (isRaw) {
     valEce.textContent = "0.0477";
     valEce.className = "text-base font-semibold text-slate-300 mt-0.5";
     valEceSub.textContent = "Uncalibrated · T = 1.0000";
-    valEceSub.className = "text-[10px] text-[#88a99b] mt-0.5";
-    triageStatus.textContent = "Raw Softmax (Unscaled T = 1.00)";
-    triageStatus.className = "text-[#88a99b] font-medium";
-    triageBar.style.width = "62%";
-    triageBar.style.background = "linear-gradient(90deg, #285a48 0%, #408a71 100%)";
+    valEceSub.className = "text-[11px] text-[#9cbdaf] mt-0.5";
+    eceBarStatus.textContent =
+      currentLang === "fa"
+        ? "۱۰۰٪ خطای خام (مبنا · T = 1.00)"
+        : "100% raw baseline (T = 1.0000)";
+    eceBarStatus.className = "text-[#9cbdaf] font-medium";
   } else {
-    scaledBtn.className = "px-2.5 py-1 rounded-md bg-[#408A71] text-white font-semibold transition-all";
-    rawBtn.className = "px-2.5 py-1 rounded-md text-[#88a99b] hover:text-[#B0E4CC] transition-all";
     valEce.textContent = "0.0435";
     valEce.className = "text-base font-semibold text-[#B0E4CC] mt-0.5";
-    valEceSub.textContent = "-8.88% · T = 0.9196";
-    valEceSub.className = "text-[10px] text-[#B0E4CC] mt-0.5";
-    triageStatus.textContent = "Active Specialist Routing (T = 0.9196)";
-    triageStatus.className = "text-[#B0E4CC] font-medium";
-    triageBar.style.width = "91%";
-    triageBar.style.background = "linear-gradient(90deg, #408a71 0%, #b0e4cc 100%)";
+    valEceSub.textContent = "-8.9% · T = 0.9196";
+    valEceSub.className = "text-[11px] text-[#B0E4CC] mt-0.5";
+    eceBarStatus.textContent =
+      currentLang === "fa"
+        ? "۹۱٫۲٪ خطای خام · بدون تغییر در درجه‌ها"
+        : "91.2% of raw ECE · Grades unchanged";
+    eceBarStatus.className = "text-[#B0E4CC] font-medium";
   }
 }
 
@@ -706,8 +749,10 @@ async function copyText(textToCopy, triggerBtn) {
   const toastMsg = document.getElementById("toastMessage");
   const toastIcon = toast?.querySelector("svg");
   if (toast && toastMsg) {
+    const okKey = triggerBtn?.getAttribute("data-toast-key") || "toast_copied";
     toastMsg.textContent =
-      translations[currentLang][copied ? "toast_copied" : "toast_copy_failed"];
+      translations[currentLang][copied ? okKey : "toast_copy_failed"] ||
+      translations[currentLang].toast_copied;
     if (toastIcon) {
       toastIcon.setAttribute("viewBox", copied ? "0 0 512 512" : "0 0 512 512");
       toastIcon.innerHTML = copied ? '<path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM369 209L241 337c-9.4 9.4-24.6 9.4-33.9 0l-64-64c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l47 47L335 175c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9z"/>' : '<path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zm0-384c13.3 0 24 10.7 24 24V264c0 13.3-10.7 24-24 24s-24-10.7-24-24V152c0-13.3 10.7-24 24-24zM224 352a32 32 0 1 1 64 0 32 32 0 1 1 -64 0z"/>';
@@ -809,200 +854,90 @@ function initCardSpotlights() {
 }
 
 /* =====================================================================
-   6. HiDPI INTERACTIVE 4-LAYER NEURAL NETWORK CANVAS
+   6. REAL 5-CLASS RESNET-50 EVALUATION BREAKDOWN (n = 733 HELD-OUT IMAGES)
    ===================================================================== */
-function initNeuralCanvas() {
-  const canvas = document.getElementById("neuralCanvas");
-  const container = document.getElementById("neuralCanvasContainer");
-  if (!canvas || !container) return;
+const DR_GRADES = [
+  {
+    en: "No DR (non-referable)",
+    fa: "بدون عارضه (بدون ارجاع)",
+    exact: 353,
+    total: 361,
+    groupCorrect: 360,
+    referable: false,
+  },
+  {
+    en: "Mild (non-referable)",
+    fa: "خفیف (بدون ارجاع)",
+    exact: 48,
+    total: 74,
+    groupCorrect: 52,
+    referable: false,
+  },
+  {
+    en: "Moderate (referable)",
+    fa: "متوسط (نیازمند ارجاع)",
+    exact: 170,
+    total: 200,
+    groupCorrect: 184,
+    referable: true,
+  },
+  {
+    en: "Severe (referable)",
+    fa: "شدید (نیازمند ارجاع)",
+    exact: 17,
+    total: 39,
+    groupCorrect: 39,
+    referable: true,
+  },
+  {
+    en: "PDR (referable)",
+    fa: "تکثیری PDR (نیازمند ارجاع)",
+    exact: 29,
+    total: 59,
+    groupCorrect: 56,
+    referable: true,
+  },
+];
 
-  const ctx = canvas.getContext("2d");
-  if (!ctx) return;
-  const layersConfig = [4, 6, 6, 5];
-  const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
-  let reducedMotion = motionPreference.matches;
-  const pointer = { x: null, y: null, active: false };
-  let nodes = [];
-  let edges = [];
-  let pulses = [];
-  let frameId = null;
-  let isInView = !("IntersectionObserver" in window);
-  let graphWidth = 0;
-  let graphHeight = 0;
-  let tick = 0;
+let selectedGradeIdx = 2;
 
-  function buildGraph() {
-    const rect = container.getBoundingClientRect();
-    const w = rect.width;
-    const h = rect.height;
-    if (!w || !h || (w === graphWidth && h === graphHeight)) return false;
-    graphWidth = w;
-    graphHeight = h;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = Math.round(w * dpr);
-    canvas.height = Math.round(h * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    nodes = [];
-    edges = [];
-    pulses = [];
-    const padX = w * 0.13;
-    const padYTop = 34;
-    const padYBottom = 26;
-    const usableW = w - padX * 2;
-    const usableH = Math.max(0, h - padYTop - padYBottom);
-    const layerNodes = [];
+function renderGradeInsight() {
+  const insight = document.getElementById("gradeInsight");
+  if (!insight) return;
+  const g = DR_GRADES[selectedGradeIdx] || DR_GRADES[2];
+  const exactPct = ((100 * g.exact) / g.total).toFixed(1);
+  const groupPct = ((100 * g.groupCorrect) / g.total).toFixed(1);
 
-    layersConfig.forEach((count, layerIndex) => {
-      const x = padX + (usableW / (layersConfig.length - 1)) * layerIndex;
-      const column = [];
-      for (let i = 0; i < count; i++) {
-        const y = count === 1 ? padYTop + usableH / 2 : padYTop + (usableH / (count - 1)) * i;
-        const node = {
-          x,
-          y,
-          baseY: y,
-          phase: Math.random() * Math.PI * 2,
-          r: layerIndex === layersConfig.length - 1 ? 3.5 : 3,
-        };
-        nodes.push(node);
-        column.push(node);
-      }
-      layerNodes.push(column);
-    });
-
-    for (let layer = 0; layer < layerNodes.length - 1; layer++) {
-      layerNodes[layer].forEach((a) => {
-        layerNodes[layer + 1].forEach((b) => edges.push({ a, b }));
-      });
-    }
-    for (let i = 0; i < 14; i++) {
-      pulses.push({
-        edge: edges[Math.floor(Math.random() * edges.length)],
-        t: Math.random(),
-        speed: 0.008 + Math.random() * 0.011,
-      });
-    }
-    return true;
-  }
-
-  function drawFrame(animateMotion) {
-    if (!graphWidth || !graphHeight) return;
-    ctx.clearRect(0, 0, graphWidth, graphHeight);
-    if (animateMotion) tick += 0.02;
-    nodes.forEach((node) => {
-      node.y = node.baseY + (animateMotion ? Math.sin(tick + node.phase) * 2 : 0);
-    });
-
-    edges.forEach(({ a, b }) => {
-      let alpha = 0.17;
-      if (pointer.active && pointer.x !== null) {
-        const distance = Math.hypot((a.x + b.x) / 2 - pointer.x, (a.y + b.y) / 2 - pointer.y);
-        if (distance < 85) alpha = 0.17 + (1 - distance / 85) * 0.45;
-      }
-      ctx.strokeStyle = `rgba(64, 138, 113, ${alpha})`;
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.moveTo(a.x, a.y);
-      ctx.lineTo(b.x, b.y);
-      ctx.stroke();
-    });
-
-    pulses.forEach((pulse) => {
-      if (animateMotion) {
-        pulse.t += pulse.speed;
-        if (pulse.t >= 1) {
-          pulse.t = 0;
-          pulse.edge = edges[Math.floor(Math.random() * edges.length)];
-        }
-      }
-      const x = pulse.edge.a.x + (pulse.edge.b.x - pulse.edge.a.x) * pulse.t;
-      const y = pulse.edge.a.y + (pulse.edge.b.y - pulse.edge.a.y) * pulse.t;
-      ctx.fillStyle = "rgba(176, 228, 204, 0.95)";
-      ctx.beginPath();
-      ctx.arc(x, y, 2, 0, Math.PI * 2);
-      ctx.fill();
-    });
-
-    nodes.forEach((node) => {
-      const glow =
-        pointer.active &&
-        pointer.x !== null &&
-        Math.hypot(node.x - pointer.x, node.y - pointer.y) < 55;
-      ctx.fillStyle = glow ? "#B0E4CC" : "#408A71";
-      ctx.beginPath();
-      ctx.arc(node.x, node.y, glow ? node.r + 1.2 : node.r, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = "#B0E4CC";
-      ctx.beginPath();
-      ctx.arc(node.x, node.y, 1.25, 0, Math.PI * 2);
-      ctx.fill();
-    });
-  }
-
-  function stopAnimation() {
-    if (frameId !== null) cancelAnimationFrame(frameId);
-    frameId = null;
-  }
-
-  function startAnimation() {
-    if (reducedMotion || document.hidden || !isInView || frameId !== null) return;
-    frameId = requestAnimationFrame(() => {
-      frameId = null;
-      drawFrame(true);
-      startAnimation();
-    });
-  }
-
-  function refreshGraph() {
-    if (buildGraph()) drawFrame(false);
-    startAnimation();
-  }
-
-  if (motionPreference.addEventListener) {
-    motionPreference.addEventListener("change", (event) => {
-      reducedMotion = event.matches;
-      if (reducedMotion) {
-        stopAnimation();
-        drawFrame(false);
-      } else {
-        startAnimation();
-      }
-    });
-  }
-
-  container.addEventListener("pointermove", (event) => {
-    const rect = container.getBoundingClientRect();
-    pointer.x = event.clientX - rect.left;
-    pointer.y = event.clientY - rect.top;
-    pointer.active = true;
-    if (reducedMotion) drawFrame(false);
-  });
-  container.addEventListener("pointerleave", () => {
-    pointer.active = false;
-    if (reducedMotion) drawFrame(false);
-  });
-  document.addEventListener("visibilitychange", () => {
-    if (document.hidden) stopAnimation();
-    else startAnimation();
+  document.querySelectorAll("#drGradeChart .grade-bar-btn").forEach((btn) => {
+    const isSelected = Number(btn.getAttribute("data-grade-idx")) === selectedGradeIdx;
+    btn.setAttribute("aria-pressed", String(isSelected));
   });
 
-  if ("IntersectionObserver" in window) {
-    const visibilityObserver = new IntersectionObserver(([entry]) => {
-      isInView = entry.isIntersecting;
-      if (isInView) startAnimation();
-      else stopAnimation();
-    });
-    visibilityObserver.observe(container);
-  }
-
-  if ("ResizeObserver" in window) {
-    const resizeObserver = new ResizeObserver(refreshGraph);
-    resizeObserver.observe(container);
+  if (currentLang === "fa") {
+    const fmt = (n) => n.toLocaleString("fa-IR");
+    const fmtPct = (v) => Number(v).toLocaleString("fa-IR", { minimumFractionDigits: 1 }) + "٪";
+    const groupLabel = g.referable ? "در گروه ارجاع تشخیص داده شد" : "در گروه بدون ارجاع ماند";
+    insight.setAttribute("dir", "rtl");
+    insight.textContent = `${g.fa}: ${fmt(g.exact)} از ${fmt(g.total)} دقیق (${fmtPct(exactPct)}) · ${fmt(g.groupCorrect)} از ${fmt(g.total)} ${groupLabel} (${fmtPct(groupPct)}).`;
   } else {
-    window.addEventListener("resize", refreshGraph, { passive: true });
+    const groupLabel = g.referable ? "flagged referable" : "kept non-referable";
+    insight.setAttribute("dir", "ltr");
+    insight.textContent = `${g.en}: ${g.exact}/${g.total} exact (${exactPct}%) · ${g.groupCorrect}/${g.total} ${groupLabel} (${groupPct}%).`;
   }
+}
 
-  refreshGraph();
+function initEvaluationChart() {
+  const buttons = document.querySelectorAll("#drGradeChart .grade-bar-btn");
+  buttons.forEach((btn) => {
+    const idx = Number(btn.getAttribute("data-grade-idx"));
+    const select = () => {
+      selectedGradeIdx = idx;
+      renderGradeInsight();
+    };
+    btn.addEventListener("click", select);
+    btn.addEventListener("mouseenter", select);
+  });
+  renderGradeInsight();
 }
 
 /* =====================================================================
@@ -1043,7 +978,7 @@ document.addEventListener(
     initTheme();
     applyLanguage(currentLang);
     updateProjectCounts();
-    initNeuralCanvas();
+    initEvaluationChart();
     window.addEventListener("resize", scheduleScrollUI, { passive: true });
     initScrollReveal();
     initCardSpotlights();
