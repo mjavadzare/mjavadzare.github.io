@@ -13,6 +13,7 @@
   --shade:0 18px 36px -24px #000a;
 }
 * {box-sizing:border-box}
+html,body {max-width:100%;overflow-x:clip}
 body {margin:0;min-height:100vh;color:var(--fg);font: 15px/1.65 "Plus Jakarta Sans",Arial,sans-serif;
   background:radial-gradient(ellipse at 78% 10%,#408a711a,transparent 51%),var(--bg)}
 body:before {content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(#408a712e 1px,transparent 1px) 0 0/32px 32px;mask-image:linear-gradient(black,transparent 90%)}

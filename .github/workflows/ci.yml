@@ -1,0 +1,71 @@
+name: Portfolio CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Build, Lint & Consistency
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - run: npm ci
+
+      - name: Rebuild static pages and Tailwind CSS
+        run: npm run build
+
+      - name: Ensure generated artifacts are up to date
+        run: git diff --exit-code index.html fa/index.html 404.html assets/css/utilities.css assets/js/nav-labels.js demos/
+
+      - name: Run consistency, CSS coverage & metric parity checks
+        run: npm run check
+
+      - name: Validate HTML
+        run: npm run lint:html
+
+      - name: Check formatting with Prettier
+        run: npm run format:check
+
+  links:
+    name: External Link Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check links with lychee
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --verbose
+            --no-progress
+            --exclude "linkedin\.com"
+            --exclude "^mailto:"
+            --exclude "^tel:"
+            index.html fa/index.html README.md demos/*.html
+          fail: true
+
+  lighthouse:
+    name: Lighthouse CI Audit
+    runs-on: ubuntu-latest
+    needs: validate
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run Lighthouse CI
+        run: npx -y @lhci/cli@0.14.x autorun

@@ -24,6 +24,7 @@ const NAV_LABEL_KEYS = [
   "language_to_fa",
   "language_to_en",
   "primary_nav_label",
+  "mobile_nav_label",
 ];
 
 function escapeAttr(str) {
@@ -34,23 +35,30 @@ function escapeAttr(str) {
     .replaceAll('"', "&quot;");
 }
 
+function encodeBareAmpersands(str) {
+  return String(str).replace(/&(?!amp;|lt;|gt;|quot;|apos;|nbsp;|#\d+;|#x[0-9a-f]+;)/gi, "&amp;");
+}
+
 /**
  * Substitute data-i18n innerHTML and data-i18n-aria-label attributes using a balanced tag walk.
  */
 function localizeHtml(html, dict) {
   // 1. Replace data-i18n-aria-label targets
-  html = html.replace(/<([a-z0-9-]+)\b([^>]*\bdata-i18n-aria-label="([^"]+)"[^>]*)>/gi, (full, tag, attrs, key) => {
-    const val = dict[key];
-    if (!val) throw new Error(`Missing aria-label translation key: ${key}`);
-    const escaped = escapeAttr(val);
-    let updatedAttrs;
-    if (/\baria-label="[^"]*"/i.test(attrs)) {
-      updatedAttrs = attrs.replace(/\baria-label="[^"]*"/i, `aria-label="${escaped}"`);
-    } else {
-      updatedAttrs = `${attrs} aria-label="${escaped}"`;
+  html = html.replace(
+    /<([a-z0-9-]+)\b([^>]*\bdata-i18n-aria-label="([^"]+)"[^>]*)>/gi,
+    (full, tag, attrs, key) => {
+      const val = dict[key];
+      if (!val) throw new Error(`Missing aria-label translation key: ${key}`);
+      const escaped = escapeAttr(val);
+      let updatedAttrs;
+      if (/\baria-label="[^"]*"/i.test(attrs)) {
+        updatedAttrs = attrs.replace(/\baria-label="[^"]*"/i, `aria-label="${escaped}"`);
+      } else {
+        updatedAttrs = `${attrs} aria-label="${escaped}"`;
+      }
+      return `<${tag}${updatedAttrs}>`;
     }
-    return `<${tag}${updatedAttrs}>`;
-  });
+  );
 
   // 2. Replace data-i18n inner content (leaf or simple inline HTML like <strong>)
   let out = "";
@@ -87,7 +95,7 @@ function localizeHtml(html, dict) {
       if (depth === 0) closeMatch = next;
     }
 
-    out += openTag + val + closeMatch[0];
+    out += openTag + encodeBareAmpersands(val) + closeMatch[0];
     pos = closeMatch.index + closeMatch[0].length;
   }
 
@@ -253,14 +261,14 @@ function syncDemoHeaders() {
     if (/  <!-- SEO_START -->[\s\S]*?<!-- SEO_END -->/.test(html)) {
       html = html.replace(/  <!-- SEO_START -->[\s\S]*?<!-- SEO_END -->/, seoBlock);
     } else {
-      html = html.replace(
-        /(<meta name="description" content="[^"]*">)/,
-        `$1\n${seoBlock}`
-      );
+      html = html.replace(/(<meta name="description" content="[^"]*">)/, `$1\n${seoBlock}`);
     }
 
     // Remove any body-level navigation.js script tag so deferred head order is authoritative
-    html = html.replace(/\s*<script(?:\s+defer)?\s+src="\.\.\/assets\/js\/navigation\.js"><\/script>/g, "");
+    html = html.replace(
+      /\s*<script(?:\s+defer)?\s+src="\.\.\/assets\/js\/navigation\.js"><\/script>/g,
+      ""
+    );
 
     // Ensure navigation.js and nav-labels.js load in order before common.js
     html = html.replace(/\s*<script defer src="\.\.\/assets\/js\/nav-labels\.js"><\/script>/g, "");
@@ -371,4 +379,3 @@ buildPortfolio("en", en, "index.html");
 buildPortfolio("fa", fa, "fa/index.html");
 syncDemoHeaders();
 buildNotFoundPage();
-

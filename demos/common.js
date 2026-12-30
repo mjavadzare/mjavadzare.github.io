@@ -29,10 +29,12 @@ function displayTheme() {
 
 function updateHomeLinks() {
   const homePrefix = fa ? "../fa/" : "../";
-  document.querySelectorAll("#siteHeader a[data-section], #siteHeader a[data-home-link]").forEach((a) => {
-    const hash = a.hash || "#top";
-    a.setAttribute("href", homePrefix + hash);
-  });
+  document
+    .querySelectorAll("#siteHeader a[data-section], #siteHeader a[data-home-link]")
+    .forEach((a) => {
+      const hash = a.hash || "#top";
+      a.setAttribute("href", homePrefix + hash);
+    });
   const backLink = document.querySelector("main a.back");
   if (backLink && backLink.hash) {
     backLink.setAttribute("href", homePrefix + backLink.hash);
@@ -49,16 +51,24 @@ function localize() {
   }
   const langBtn = $("langToggleBtn");
   if (langBtn && navLabels.language_to_en && navLabels.language_to_fa) {
-    langBtn.setAttribute("aria-label", lang(...navLabels[fa ? "language_to_en" : "language_to_fa"]));
+    langBtn.setAttribute(
+      "aria-label",
+      lang(...navLabels[fa ? "language_to_en" : "language_to_fa"])
+    );
   }
   for (const el of document.querySelectorAll("#siteHeader [data-i18n]")) {
     const entry = navLabels[el.dataset.i18n];
     if (entry) el.textContent = lang(...entry);
   }
   if (navLabels.primary_nav_label) {
-    for (const nav of document.querySelectorAll("#siteHeader nav")) {
-      nav.setAttribute("aria-label", lang(...navLabels.primary_nav_label));
-    }
+    $("desktopNav")?.setAttribute("aria-label", lang(...navLabels.primary_nav_label));
+  }
+  if (navLabels.mobile_nav_label) {
+    $("mobileMenu")?.setAttribute("aria-label", lang(...navLabels.mobile_nav_label));
+  }
+  const footerNav = document.querySelector("footer nav");
+  if (footerNav) {
+    footerNav.setAttribute("aria-label", lang("Interactive demos", "دموهای تعاملی"));
   }
   for (const item of bilingual) item.textContent = item.dataset[root.lang];
   const h1 = document.querySelector("h1");

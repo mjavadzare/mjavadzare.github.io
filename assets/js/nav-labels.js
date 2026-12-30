@@ -60,5 +60,9 @@ window.MJZ_NAV_LABELS = {
   "primary_nav_label": [
     "Primary navigation",
     "ناوبری اصلی"
+  ],
+  "mobile_nav_label": [
+    "Mobile navigation",
+    "ناوبری موبایل"
   ]
 };

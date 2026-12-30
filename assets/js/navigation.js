@@ -80,7 +80,8 @@ document.addEventListener("DOMContentLoaded", initHeaderNavigation, { once: true
 
 document.addEventListener("keydown", (e) => {
   if (e.key !== "Escape") return;
-  const wasOpen = document.getElementById("mobileMenuBtn")?.getAttribute("aria-expanded") === "true";
+  const wasOpen =
+    document.getElementById("mobileMenuBtn")?.getAttribute("aria-expanded") === "true";
   closeMobileMenu();
   if (wasOpen) document.getElementById("mobileMenuBtn")?.focus();
 });

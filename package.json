@@ -8,6 +8,8 @@
     "build:html": "node scripts/build.mjs",
     "build:css": "tailwindcss -i ./src/styles/input.css -o ./assets/css/utilities.css --minify",
     "build": "npm run build:html && npm run build:css",
+    "check": "node scripts/check-consistency.mjs",
+    "lint:html": "html-validate index.html fa/index.html 404.html demos/*.html",
     "format": "prettier --write \"src/**/*.{js,mjs,json,css}\" \"assets/js/**/*.js\" \"demos/**/*.js\" \"scripts/**/*.mjs\"",
     "format:check": "prettier --check \"src/**/*.{js,mjs,json,css}\" \"assets/js/**/*.js\" \"demos/**/*.js\" \"scripts/**/*.mjs\""
   },

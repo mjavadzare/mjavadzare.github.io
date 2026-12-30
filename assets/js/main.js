@@ -383,8 +383,7 @@ function updateActiveSection(atEnd) {
 
 function handleScrollUI() {
   const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
-  const docHeight =
-    document.documentElement.scrollHeight - document.documentElement.clientHeight;
+  const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
   const progress = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
 
   updateActiveSection(docHeight > 0 && scrollTop >= docHeight - 2);

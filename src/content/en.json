@@ -24,6 +24,7 @@
   "academic_info": "University of Tehran · Soft Computing and Artificial Intelligence",
   "skip_main": "Skip to main content",
   "primary_nav_label": "Primary navigation",
+  "mobile_nav_label": "Mobile navigation",
   "project_filter_label": "Filter projects by category",
   "calibration_mode_label": "Calibration mode",
   "back_to_top_label": "Back to top",
