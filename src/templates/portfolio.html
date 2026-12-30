@@ -27,13 +27,71 @@
 		<meta property="og:site_name" content="{{OG_SITE_NAME}}" />
 		<meta property="og:locale" content="{{OG_LOCALE}}" />
 		<meta property="og:locale:alternate" content="{{OG_LOCALE_ALT}}" />
+		<meta property="og:image" content="https://mjavadzare.github.io/assets/images/og-cover.png" />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content="Mohammad Javad Zare — AI Researcher at the University of Tehran" />
 
-		<!-- Inline SVG Favicon (#285A48 background, #B0E4CC monogram) -->
+		<!-- Twitter Card -->
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content="{{OG_TITLE}}" />
+		<meta name="twitter:description" content="{{OG_DESCRIPTION}}" />
+		<meta name="twitter:image" content="https://mjavadzare.github.io/assets/images/og-cover.png" />
+		<meta name="twitter:image:alt" content="Mohammad Javad Zare — AI Researcher at the University of Tehran" />
+
+		<!-- Icons & Web App Manifest -->
 		<link
 			rel="icon"
 			type="image/svg+xml"
 			href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23285A48'/><text x='50%' y='54%' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='bold' font-size='42' fill='%23B0E4CC'>MZ</text></svg>"
 		/>
+		<link rel="apple-touch-icon" sizes="180x180" href="{{BASE}}assets/images/apple-touch-icon.png" />
+		<link rel="manifest" href="{{BASE}}site.webmanifest" />
+
+		<!-- Structured Data (Person + WebSite) -->
+		<script type="application/ld+json">
+		{
+			"@context": "https://schema.org",
+			"@graph": [
+				{
+					"@type": "Person",
+					"name": "Mohammad Javad Zare",
+					"alternateName": "محمدجواد زارع",
+					"url": "https://mjavadzare.github.io/",
+					"image": "https://mjavadzare.github.io/assets/images/og-cover.png",
+					"jobTitle": "MSc Student in Computer Science · AI Researcher",
+					"email": "mailto:mjz589.2018@gmail.com",
+					"affiliation": {
+						"@type": "CollegeOrUniversity",
+						"name": "University of Tehran"
+					},
+					"alumniOf": {
+						"@type": "CollegeOrUniversity",
+						"name": "University of Bojnord"
+					},
+					"knowsAbout": [
+						"Reliable and Efficient Machine Learning",
+						"Tabular Anomaly Detection",
+						"Knowledge Distillation",
+						"Computer Vision",
+						"Medical Image Analysis",
+						"Multimodal Learning",
+						"Agentic AI"
+					],
+					"sameAs": [
+						"https://github.com/mjavadzare",
+						"https://www.linkedin.com/in/mohammad-javad-zare/"
+					]
+				},
+				{
+					"@type": "WebSite",
+					"name": "Mohammad Javad Zare Portfolio",
+					"url": "https://mjavadzare.github.io/",
+					"inLanguage": ["en", "fa"]
+				}
+			]
+		}
+		</script>
 
 		<script src="{{BASE}}assets/js/theme-init.js"></script>
 		<link rel="stylesheet" href="{{BASE}}assets/css/utilities.css" />

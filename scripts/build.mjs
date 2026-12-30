@@ -180,6 +180,37 @@ function buildNavLabelsJs() {
   console.log(`Built assets/js/nav-labels.js (${content.length} bytes)`);
 }
 
+const FAVICON_SVG_HREF =
+  "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23285A48'/><text x='50%' y='54%' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='bold' font-size='42' fill='%23B0E4CC'>MZ</text></svg>";
+
+const DEMO_META = {
+  agents: {
+    title: "AI agent efficiency | Mohammad Javad Zare",
+    description:
+      "Estimate model calls for a workload using the rounded results of 180,000 simulated requests across three domains.",
+  },
+  blog: {
+    title: "Blog publishing workflow | Mohammad Javad Zare",
+    description:
+      "Draft a post, preview it and process a queued background job. This browser simulation keeps posts in memory until you reload the page.",
+  },
+  fraud: {
+    title: "Credit card fraud detection | Mohammad Javad Zare",
+    description:
+      "Compare two classifiers on 56,962 test transactions, including 98 fraudulent transactions. Try different costs for missed fraud and false alarms.",
+  },
+  medical: {
+    title: "Diabetic retinopathy grading | Mohammad Javad Zare",
+    description:
+      "Explore ResNet-50 predictions on 733 test images. Compare five severity grades or group the results by referral status.",
+  },
+  resolve: {
+    title: "Resolve | Mohammad Javad Zare",
+    description:
+      "Investigate a failed CSV upload, inspect the suggested repair and decide whether to retry. This local simulation uses sample orders only.",
+  },
+};
+
 function syncDemoHeaders() {
   const demoHeader = renderHeader({
     lang: "en",
@@ -191,10 +222,42 @@ function syncDemoHeaders() {
     activeSection: "projects",
   });
 
-  const demoNames = ["agents", "blog", "fraud", "medical", "resolve"];
-  for (const name of demoNames) {
+  for (const [name, meta] of Object.entries(DEMO_META)) {
     const filePath = path.join("demos", `${name}.html`);
     let html = fs.readFileSync(filePath, "utf8");
+    const canonical = `${SITE_URL}/demos/${name}.html`;
+
+    // Build canonical, Open Graph, Twitter Card, and icon block cleanly (idempotent)
+    const seoBlock = [
+      "  <!-- SEO_START -->",
+      '  <meta name="theme-color" content="#091413">',
+      `  <link rel="canonical" href="${canonical}">`,
+      `  <meta property="og:title" content="${escapeAttr(meta.title)}">`,
+      `  <meta property="og:description" content="${escapeAttr(meta.description)}">`,
+      `  <meta property="og:url" content="${canonical}">`,
+      '  <meta property="og:type" content="website">',
+      `  <meta property="og:site_name" content="${escapeAttr(en.og_site_name)}">`,
+      `  <meta property="og:image" content="${SITE_URL}/assets/images/og-cover.png">`,
+      '  <meta property="og:image:width" content="1200">',
+      '  <meta property="og:image:height" content="630">',
+      '  <meta name="twitter:card" content="summary_large_image">',
+      `  <meta name="twitter:title" content="${escapeAttr(meta.title)}">`,
+      `  <meta name="twitter:description" content="${escapeAttr(meta.description)}">`,
+      `  <meta name="twitter:image" content="${SITE_URL}/assets/images/og-cover.png">`,
+      `  <link rel="icon" type="image/svg+xml" href="${FAVICON_SVG_HREF}">`,
+      '  <link rel="apple-touch-icon" sizes="180x180" href="../assets/images/apple-touch-icon.png">',
+      '  <link rel="manifest" href="../site.webmanifest">',
+      "  <!-- SEO_END -->",
+    ].join("\n");
+
+    if (/  <!-- SEO_START -->[\s\S]*?<!-- SEO_END -->/.test(html)) {
+      html = html.replace(/  <!-- SEO_START -->[\s\S]*?<!-- SEO_END -->/, seoBlock);
+    } else {
+      html = html.replace(
+        /(<meta name="description" content="[^"]*">)/,
+        `$1\n${seoBlock}`
+      );
+    }
 
     // Remove any body-level navigation.js script tag so deferred head order is authoritative
     html = html.replace(/\s*<script(?:\s+defer)?\s+src="\.\.\/assets\/js\/navigation\.js"><\/script>/g, "");
@@ -215,11 +278,97 @@ function syncDemoHeaders() {
     html = html.replace(headerPattern, demoHeader);
 
     fs.writeFileSync(filePath, html, "utf8");
-    console.log(`Synced static header in ${filePath}`);
+    console.log(`Synced SEO & static header in ${filePath}`);
   }
+}
+
+function buildNotFoundPage() {
+  const headerHtml = renderHeader({
+    lang: "en",
+    dict: en,
+    base: "/",
+    home: "/",
+    altHref: "/fa/",
+    isDemo: false,
+    activeSection: "",
+  });
+
+  const html = `<!DOCTYPE html>
+<html lang="en" dir="ltr" class="dark max-w-full">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 — Page Not Found | Mohammad Javad Zare</title>
+  <meta name="description" content="The requested page could not be found on mjavadzare.github.io." />
+  <meta name="robots" content="noindex" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#091413" />
+  <link rel="icon" type="image/svg+xml" href="${FAVICON_SVG_HREF}" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <script src="/assets/js/theme-init.js"></script>
+  <link rel="stylesheet" href="/assets/css/fonts.css" />
+  <link rel="stylesheet" href="/assets/css/utilities.css" />
+  <link rel="stylesheet" href="/assets/css/navigation.css" />
+  <link rel="stylesheet" href="/assets/css/main.css" />
+  <script defer src="/assets/js/navigation.js"></script>
+  <script defer src="/assets/js/main.js"></script>
+</head>
+<body class="min-h-screen flex flex-col w-full max-w-full transition-colors duration-300 relative">
+  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
+    <div class="absolute inset-0 bg-dot-matrix opacity-70"></div>
+    <div class="contours"></div>
+  </div>
+  ${headerHtml}
+  <main class="relative z-10 flex-1 w-full max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 flex items-center justify-center">
+    <section class="lab-card corner-brackets w-full rounded-3xl p-8 sm:p-12 text-center space-y-6">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#e9f5ef] dark:bg-[#102420] border border-[#408A71]/35 font-mono text-xs font-semibold text-[#285A48] dark:text-[#B0E4CC]">
+        HTTP 404 · NOT FOUND
+      </div>
+      <div class="space-y-3">
+        <h1 class="font-display text-3xl sm:text-4xl font-bold text-[#091413] dark:text-white">
+          Page not found
+        </h1>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-xl mx-auto leading-relaxed">
+          The page you are looking for does not exist or has moved. You can return to the English or Persian portfolio, or browse the interactive demos.
+        </p>
+      </div>
+      <div dir="rtl" lang="fa" class="pt-4 border-t border-[#285A48]/15 dark:border-[#285A48]/45 space-y-2">
+        <h2 class="text-xl sm:text-2xl font-bold text-[#091413] dark:text-white">
+          صفحهٔ مورد نظر پیدا نشد
+        </h2>
+        <p class="text-sm text-slate-600 dark:text-slate-300 max-w-xl mx-auto leading-relaxed">
+          نشانی واردشده وجود ندارد یا جابه‌جا شده است. می‌توانید به صفحهٔ اصلی انگلیسی یا فارسی بازگردید.
+        </p>
+      </div>
+      <div class="pt-2 flex flex-wrap items-center justify-center gap-3">
+        <a href="/" class="inline-flex items-center justify-center px-5 py-3 rounded-xl bg-[#28634e] hover:bg-[#1c493b] text-white text-sm font-semibold transition-colors">
+          Home (English)
+        </a>
+        <a href="/fa/" hreflang="fa" lang="fa" class="inline-flex items-center justify-center px-5 py-3 rounded-xl lab-card hover:bg-[#e9f5ef] dark:hover:bg-[#102420] text-[#091413] dark:text-[#B0E4CC] text-sm font-semibold transition-colors">
+          صفحهٔ اصلی (فارسی)
+        </a>
+        <a href="/#projects" class="inline-flex items-center justify-center px-5 py-3 rounded-xl lab-card hover:bg-[#e9f5ef] dark:hover:bg-[#102420] text-[#091413] dark:text-[#B0E4CC] text-sm font-semibold transition-colors">
+          Projects &amp; Demos
+        </a>
+      </div>
+    </section>
+  </main>
+  <footer class="relative z-10 w-full border-t border-[#285A48]/15 dark:border-[#285A48]/45 py-6 text-center text-xs text-slate-500 dark:text-slate-400">
+    © 2026 Mohammad Javad Zare
+  </footer>
+</body>
+</html>
+`;
+
+  fs.writeFileSync("404.html", html, "utf8");
+  console.log(`Built 404.html (${html.length} bytes)`);
 }
 
 buildNavLabelsJs();
 buildPortfolio("en", en, "index.html");
 buildPortfolio("fa", fa, "fa/index.html");
 syncDemoHeaders();
+buildNotFoundPage();
+
