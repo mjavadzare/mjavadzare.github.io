@@ -5,8 +5,9 @@
   "type": "module",
   "description": "Personal academic portfolio and interactive ML/AI demos for Mohammad Javad Zare",
   "scripts": {
+    "build:html": "node scripts/build.mjs",
     "build:css": "tailwindcss -i ./src/styles/input.css -o ./assets/css/utilities.css --minify",
-    "build": "npm run build:css",
+    "build": "npm run build:html && npm run build:css",
     "format": "prettier --write \"src/**/*.{js,mjs,json,css}\" \"assets/js/**/*.js\" \"demos/**/*.js\" \"scripts/**/*.mjs\"",
     "format:check": "prettier --check \"src/**/*.{js,mjs,json,css}\" \"assets/js/**/*.js\" \"demos/**/*.js\" \"scripts/**/*.mjs\""
   },
