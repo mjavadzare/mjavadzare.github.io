@@ -4,7 +4,7 @@
   --bg:#f4f9f6; --card:#fff; --soft:#e9f5ef; --line:#d1e5dc; --fg:#091413;
   --sub:#476858; --accent:#285a48; --fill:#408a71; --on:#fff; --warn:#9e5410;
   --shade:0 12px 32px -22px #285a4850;
-  --display:Outfit,Shabnam,Vazirmatn,sans-serif; --mono:"DM Mono",monospace;
+  --display:Outfit,Shabnam,sans-serif; --mono:"DM Mono",monospace;
 }
 .dark {
   color-scheme:dark;
@@ -13,7 +13,7 @@
   --shade:0 18px 36px -24px #000a;
 }
 * {box-sizing:border-box}
-body {margin:0;min-height:100vh;color:var(--fg);font: 15px/1.65 "Plus Jakarta Sans",Vazirmatn,Arial,sans-serif;
+body {margin:0;min-height:100vh;color:var(--fg);font: 15px/1.65 "Plus Jakarta Sans",Arial,sans-serif;
   background:radial-gradient(ellipse at 78% 10%,#408a711a,transparent 51%),var(--bg)}
 body:before {content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(#408a712e 1px,transparent 1px) 0 0/32px 32px;mask-image:linear-gradient(black,transparent 90%)}
 .wrap {width:min(1080px,92%);margin:auto;position:relative}
@@ -30,7 +30,7 @@ button:disabled{opacity:.45;cursor:default}
 .primary, main [aria-pressed=true] {color:var(--on);background:var(--accent);border-color:var(--accent)}
 .back {display:inline-block;margin:26px 0;font-size:14px}
 .intro {margin-bottom:28px}
-.label, .tag, small, .number, code, output {font:500 13px/1.6 var(--mono),Vazirmatn;color:var(--accent)}
+.label, .tag, small, .number, code, output {font:500 13px/1.6 var(--mono);color:var(--accent)}
 .label {font-size:12px;letter-spacing:.08em;text-transform:uppercase}
 .label:before{content:"";display:inline-block;background:var(--fill);width:8px;height:8px;border-radius:50%;margin-inline-end:10px;box-shadow:0 0 0 4px #408a7122}
 h1,h2,h3,p {margin:0}
@@ -81,12 +81,12 @@ html[dir=rtl] :is(h1,h2,h3,.label) {letter-spacing:0;line-height:1.5}
 
 :root {
   --ink-muted:#4b6d60;--ink-primary:#091413;
-  --mono:"DM Mono",Shabnam,Vazirmatn,monospace
+  --mono:"DM Mono",Shabnam,monospace
 }
 .dark {--ink-muted:#9cbdaf;--ink-primary:#f2faf6}
 body {background:radial-gradient(ellipse at 80% 12%,#408a7118,transparent 50%),var(--bg)}
-html[dir=rtl] body {font-family:Shabnam,Vazirmatn,sans-serif;line-height:1.85}
-html[dir=rtl] :is(.label,.hint,main button,small,output,.number) {font-family:Shabnam,Vazirmatn,sans-serif}
+html[dir=rtl] body {font-family:Shabnam,sans-serif;line-height:1.85}
+html[dir=rtl] :is(.label,.hint,main button,small,output,.number) {font-family:Shabnam,sans-serif}
 html[dir=rtl] main button {font-size:14px}
 main {--pad:clamp(16px,2.1vw,26px)}
 .wrap {width:min(1120px,92%)}

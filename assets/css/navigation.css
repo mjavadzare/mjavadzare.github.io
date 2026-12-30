@@ -54,7 +54,7 @@ html.dark .nav-link.active {
 }
 html[dir="rtl"] #siteHeader,
 html[dir="rtl"] #siteHeader :is(.font-display, .font-mono) {
-  font-family: Shabnam, Vazirmatn, sans-serif;
+  font-family: Shabnam, sans-serif;
   letter-spacing: 0;
 }
 #siteHeader button[aria-expanded="false"] .close,

@@ -682,12 +682,21 @@ async function copyText(textToCopy, triggerBtn) {
   if (copied && triggerBtn) {
     const iconEl = triggerBtn.querySelector("[data-copy-icon]");
     if (iconEl) {
-      const originalClass = iconEl.dataset.originalClass || iconEl.className;
-      iconEl.dataset.originalClass = originalClass;
-      iconEl.className = "fa-solid fa-check text-[#408A71] dark:text-[#B0E4CC] shrink-0";
+      if (!iconEl.dataset.originalHtml) {
+        iconEl.dataset.originalHtml = iconEl.innerHTML;
+        iconEl.dataset.originalVb = iconEl.getAttribute("viewBox") || "";
+        iconEl.dataset.originalClass = iconEl.getAttribute("class") || "";
+      }
+      iconEl.setAttribute("viewBox", "0 0 448 512");
+      iconEl.setAttribute("class", "svg-icon text-[#408A71] dark:text-[#B0E4CC] shrink-0");
+      iconEl.innerHTML = '<path d="M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z"/>';
       clearTimeout(triggerBtn._copyTimer);
       triggerBtn._copyTimer = setTimeout(() => {
-        iconEl.className = originalClass;
+        iconEl.setAttribute("viewBox", iconEl.dataset.originalVb);
+        iconEl.setAttribute("class", iconEl.dataset.originalClass);
+        iconEl.innerHTML = iconEl.dataset.originalHtml;
+        delete iconEl.dataset.originalHtml;
+        delete iconEl.dataset.originalVb;
         delete iconEl.dataset.originalClass;
       }, 2000);
     }
@@ -695,14 +704,13 @@ async function copyText(textToCopy, triggerBtn) {
 
   const toast = document.getElementById("toastNotification");
   const toastMsg = document.getElementById("toastMessage");
-  const toastIcon = toast?.querySelector("i");
+  const toastIcon = toast?.querySelector("svg");
   if (toast && toastMsg) {
     toastMsg.textContent =
       translations[currentLang][copied ? "toast_copied" : "toast_copy_failed"];
     if (toastIcon) {
-      toastIcon.className = copied
-        ? "fa-solid fa-circle-check text-[#408A71] dark:text-[#285A48] text-base shrink-0"
-        : "fa-solid fa-circle-exclamation text-[#408A71] dark:text-[#285A48] text-base shrink-0";
+      toastIcon.setAttribute("viewBox", copied ? "0 0 512 512" : "0 0 512 512");
+      toastIcon.innerHTML = copied ? '<path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM369 209L241 337c-9.4 9.4-24.6 9.4-33.9 0l-64-64c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l47 47L335 175c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9z"/>' : '<path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zm0-384c13.3 0 24 10.7 24 24V264c0 13.3-10.7 24-24 24s-24-10.7-24-24V152c0-13.3 10.7-24 24-24zM224 352a32 32 0 1 1 64 0 32 32 0 1 1 -64 0z"/>';
     }
     toast.classList.remove("translate-y-16", "opacity-0");
     clearTimeout(toastTimeout);
